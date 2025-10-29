@@ -1,9 +1,17 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:taskora_provider/core/dependency_injection/injector.dart';
 import 'package:taskora_provider/core/router/routes.dart';
 import 'package:taskora_provider/features/auth/login/presentation/pages/login_view.dart';
 import 'package:taskora_provider/features/auth/register/presentation/pages/register_view.dart';
+import 'package:taskora_provider/features/auth/verify_account/presentation/cubits/resend_otp_cubit.dart';
+import 'package:taskora_provider/features/auth/verify_account/presentation/cubits/verify_account_cubit.dart';
 import 'package:taskora_provider/features/auth/verify_account/presentation/pages/verify_account_view.dart';
+import 'package:taskora_provider/features/location/presentation/cubits/add_location/add_location_cubit.dart';
+import 'package:taskora_provider/features/location/presentation/views/add_new_location_view.dart';
+import 'package:taskora_provider/features/location/presentation/views/select_location_view.dart';
+import 'package:taskora_provider/features/location/presentation/views/view_location_on_map_view.dart';
 import 'package:taskora_provider/features/main/settings/presentation/views/about_app_view.dart';
 import 'package:taskora_provider/features/main/settings/presentation/views/privacy_policy_view.dart';
 import 'package:taskora_provider/features/main/settings/presentation/views/technical_support_view.dart';
@@ -24,9 +32,37 @@ class AppRouters {
       case Routes.register:
         return _buildRoute(const RegisterView(), isIOS, settings);
       case Routes.verifyAccount:
-        return _buildRoute(const VerifyAccountView(), isIOS, settings);
+        final phoneNumber = settings.arguments as String? ?? '';
+        return _buildRoute(
+          MultiBlocProvider(
+            providers: [
+              BlocProvider(
+                create: (context) => di<VerifyAccountCubit>(),
+              ),
+              BlocProvider(
+                create: (context) => di<ResendOtpCubit>(),
+              ),
+            ],
+            child: VerifyAccountView(phoneNumber: phoneNumber),
+          ),
+          isIOS,
+          settings,
+        );
+      case Routes.viewLocationOnMap:
+        return _buildRoute(const ViewLocationOnMapView(), isIOS, settings);
+      case Routes.selectLocationView:
+        return _buildRoute(const SelectLocationView(), isIOS, settings);
       case Routes.navBar:
         return _buildRoute(const NavBar(), isIOS, settings);
+      case Routes.addNewLocation:
+        return _buildRoute(
+          BlocProvider(
+            create: (context) => di<AddLocationCubit>(),
+            child: const AddNewLocationView(),
+          ),
+          isIOS,
+          settings,
+        );
       case Routes.aboutApp:
         return _buildRoute(const AboutAppView(), isIOS, settings);
       case Routes.privacyPolicy:

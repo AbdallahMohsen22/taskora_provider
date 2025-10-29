@@ -5,7 +5,12 @@ import 'package:taskora_provider/core/shared/widgets/gaps.dart';
 import 'package:taskora_provider/core/theme/app_text_styles.dart';
 
 class TermsConditionsPolicyRow extends StatefulWidget {
-  const TermsConditionsPolicyRow({super.key});
+  const TermsConditionsPolicyRow({
+    required this.onTermsAccepted,
+    super.key,
+  });
+
+  final Function(bool isAccepted) onTermsAccepted;
 
   @override
   State<TermsConditionsPolicyRow> createState() =>
@@ -24,6 +29,7 @@ class _TermsConditionsPolicyRowState extends State<TermsConditionsPolicyRow> {
             setState(() {
               isChecked = value!;
             });
+            widget.onTermsAccepted(isChecked);
           },
           activeColor: context.customColors.primaryBlue,
           checkColor: Colors.white,

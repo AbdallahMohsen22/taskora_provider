@@ -20,6 +20,34 @@ import 'package:taskora_provider/core/shared/cubits/app_cubit/app_cubit.dart'
     as _i222;
 import 'package:taskora_provider/core/shared/cubits/language_cubit/language_cubit.dart'
     as _i275;
+import 'package:taskora_provider/features/auth/login/data/repositories/login_repository.dart'
+    as _i89;
+import 'package:taskora_provider/features/auth/login/presentation/cubits/login_cubit.dart'
+    as _i332;
+import 'package:taskora_provider/features/auth/register/data/repositories/register_repository.dart'
+    as _i45;
+import 'package:taskora_provider/features/auth/register/presentation/cubits/register_cubit.dart'
+    as _i280;
+import 'package:taskora_provider/features/auth/verify_account/data/repositories/resend_otp_repository.dart'
+    as _i12;
+import 'package:taskora_provider/features/auth/verify_account/data/repositories/verify_account_repository.dart'
+    as _i659;
+import 'package:taskora_provider/features/auth/verify_account/presentation/cubits/resend_otp_cubit.dart'
+    as _i959;
+import 'package:taskora_provider/features/auth/verify_account/presentation/cubits/verify_account_cubit.dart'
+    as _i570;
+import 'package:taskora_provider/features/location/data/repositories/location_update_repository.dart'
+    as _i76;
+import 'package:taskora_provider/features/location/domain/services/location_update_service.dart'
+    as _i1063;
+import 'package:taskora_provider/features/location/presentation/cubits/add_location/add_location_cubit.dart'
+    as _i843;
+import 'package:taskora_provider/features/location/presentation/cubits/location_list/location_list_cubit.dart'
+    as _i579;
+import 'package:taskora_provider/features/notifications/data/repositories/fcm_token_repository.dart'
+    as _i637;
+import 'package:taskora_provider/features/notifications/presentation/cubits/fcm_token_cubit.dart'
+    as _i330;
 
 extension GetItInjectableX on _i174.GetIt {
 // initializes the registration of main-scope dependencies inside of GetIt
@@ -33,7 +61,13 @@ extension GetItInjectableX on _i174.GetIt {
       environmentFilter,
     );
     final appModule = _$AppModule();
+    gh.factory<_i579.LocationListCubit>(() => appModule.locationListCubit);
+    gh.factory<_i843.AddLocationCubit>(() => appModule.addLocationCubit);
     gh.factory<_i275.LanguageCubit>(() => appModule.languageCubit);
+    gh.factory<_i332.LoginCubit>(() => appModule.loginCubit);
+    gh.factory<_i280.RegisterCubit>(() => appModule.registerCubit);
+    gh.factory<_i959.ResendOtpCubit>(() => appModule.resendOtpCubit);
+    gh.factory<_i570.VerifyAccountCubit>(() => appModule.verifyAccountCubit);
     await gh.factoryAsync<_i361.Dio>(
       () => appModule.dio,
       preResolve: true,
@@ -43,10 +77,26 @@ extension GetItInjectableX on _i174.GetIt {
       preResolve: true,
     );
     gh.factory<_i222.AppCubit>(() => appModule.getAppCubit());
+    gh.lazySingleton<_i76.LocationUpdateRepository>(
+        () => appModule.locationUpdateRepository);
+    gh.lazySingleton<_i1063.LocationUpdateService>(
+        () => appModule.locationUpdateService);
     gh.lazySingleton<_i547.LocationService>(
         () => appModule.getLocationService());
     gh.lazySingleton<_i785.ApiClient>(
         () => appModule.getApiClient(gh<_i361.Dio>()));
+    gh.factory<_i89.LoginRepository>(
+        () => _i89.LoginRepository(gh<_i785.ApiClient>()));
+    gh.factory<_i45.RegisterRepository>(
+        () => _i45.RegisterRepository(gh<_i785.ApiClient>()));
+    gh.factory<_i12.ResendOtpRepository>(
+        () => _i12.ResendOtpRepository(gh<_i785.ApiClient>()));
+    gh.factory<_i659.VerifyAccountRepository>(
+        () => _i659.VerifyAccountRepository(gh<_i785.ApiClient>()));
+    gh.factory<_i637.FcmTokenRepository>(
+        () => _i637.FcmTokenRepository(gh<_i785.ApiClient>()));
+    gh.factory<_i330.FcmTokenCubit>(
+        () => _i330.FcmTokenCubit(gh<_i637.FcmTokenRepository>()));
     return this;
   }
 }

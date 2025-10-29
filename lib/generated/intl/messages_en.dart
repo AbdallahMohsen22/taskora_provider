@@ -64,6 +64,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "A_fee_of_SAR_will_be_deducted_from_your_card":
             MessageLookupByLibrary.simpleMessage(
                 "A fee of SAR 3.67 will be deducted from your card to verify it. The amount will be refunded immediately."),
+        "No_results_found":
+            MessageLookupByLibrary.simpleMessage("No results found"),
         "The_best_technician_in_your_area_has_been_found":
             MessageLookupByLibrary.simpleMessage(
                 "The best technician in your area has been found."),
@@ -108,12 +110,16 @@ class MessageLookup extends MessageLookupByLibrary {
         "add_auction": MessageLookupByLibrary.simpleMessage("Add Auction"),
         "add_coupon_code":
             MessageLookupByLibrary.simpleMessage("Add Coupon Code"),
+        "add_new_location":
+            MessageLookupByLibrary.simpleMessage("Add New Location"),
         "add_video": MessageLookupByLibrary.simpleMessage("Add Video"),
         "additionalDetergents":
             MessageLookupByLibrary.simpleMessage("Additional detergents"),
         "additionalNotes":
             MessageLookupByLibrary.simpleMessage("Additional notes"),
         "address": MessageLookupByLibrary.simpleMessage("Address"),
+        "address_location":
+            MessageLookupByLibrary.simpleMessage("Address Location"),
         "advantages": MessageLookupByLibrary.simpleMessage("Advantages"),
         "advertisement": MessageLookupByLibrary.simpleMessage("Advertisement"),
         "advertisements":
@@ -155,6 +161,8 @@ class MessageLookup extends MessageLookupByLibrary {
                 "Are you sure you want to continue ordering?"),
         "areYouSureYouWantToKeepOrdering": MessageLookupByLibrary.simpleMessage(
             "Are you sure you want to keep ordering?"),
+        "are_you_sure_delete_location": MessageLookupByLibrary.simpleMessage(
+            "Are you sure delete location ?"),
         "are_you_sure_you_want_to_exit": MessageLookupByLibrary.simpleMessage(
             "Are you sure you want to exit?"),
         "aromaticScent": MessageLookupByLibrary.simpleMessage("Aromatic scent"),
@@ -188,6 +196,7 @@ class MessageLookup extends MessageLookupByLibrary {
             "Activate the automatic payment feature from the balance"),
         "available": MessageLookupByLibrary.simpleMessage("Available"),
         "back": MessageLookupByLibrary.simpleMessage("Back"),
+        "back_to_home": MessageLookupByLibrary.simpleMessage("Back to Home"),
         "bad": MessageLookupByLibrary.simpleMessage("Bad"),
         "balance": MessageLookupByLibrary.simpleMessage("Balance"),
         "balanceAmount": MessageLookupByLibrary.simpleMessage("Balance amount"),
@@ -266,6 +275,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Commitment to Deadlines"),
         "common_cancel": MessageLookupByLibrary.simpleMessage("Cancel"),
         "common_confirm": MessageLookupByLibrary.simpleMessage("Confirm"),
+        "common_delete": MessageLookupByLibrary.simpleMessage("Delete"),
         "common_error": MessageLookupByLibrary.simpleMessage("Error"),
         "common_next": MessageLookupByLibrary.simpleMessage("Next"),
         "common_no": MessageLookupByLibrary.simpleMessage("No"),
@@ -276,9 +286,15 @@ class MessageLookup extends MessageLookupByLibrary {
         "common_yes": MessageLookupByLibrary.simpleMessage("Yes"),
         "complete_booking":
             MessageLookupByLibrary.simpleMessage("Complete Booking"),
+        "complete_order":
+            MessageLookupByLibrary.simpleMessage("Complete Order"),
         "condition": MessageLookupByLibrary.simpleMessage("Condition"),
         "confirm": MessageLookupByLibrary.simpleMessage("Confirm"),
         "confirmOrder": MessageLookupByLibrary.simpleMessage("Confirm Order"),
+        "confirm_delete":
+            MessageLookupByLibrary.simpleMessage("Confirm Delete"),
+        "confirm_location":
+            MessageLookupByLibrary.simpleMessage("Confirm Location"),
         "confirm_order": MessageLookupByLibrary.simpleMessage("Confirm Order"),
         "confirmation": MessageLookupByLibrary.simpleMessage("Confirmation"),
         "contact_the_advertiser":
@@ -294,6 +310,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "currentOrders": MessageLookupByLibrary.simpleMessage("Current orders"),
         "current_balance":
             MessageLookupByLibrary.simpleMessage("Current Balance"),
+        "current_location":
+            MessageLookupByLibrary.simpleMessage("Current Location"),
         "current_price": MessageLookupByLibrary.simpleMessage("Current Price"),
         "currently": MessageLookupByLibrary.simpleMessage("Currently"),
         "customer_name": MessageLookupByLibrary.simpleMessage("Customer Name"),
@@ -302,6 +320,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "cvv": MessageLookupByLibrary.simpleMessage("CVV"),
         "daily": MessageLookupByLibrary.simpleMessage("Daily"),
         "date": MessageLookupByLibrary.simpleMessage("Date"),
+        "delete_location":
+            MessageLookupByLibrary.simpleMessage("Delete Location"),
         "deliveryDate": MessageLookupByLibrary.simpleMessage("Delivery date"),
         "deliveryFee": MessageLookupByLibrary.simpleMessage("Delivery fee"),
         "descending_auction_fairness": MessageLookupByLibrary.simpleMessage(
@@ -541,10 +561,18 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Location & Facilities"),
         "location_and_public_facilities": MessageLookupByLibrary.simpleMessage(
             "Location and public facilities"),
+        "location_confirmed":
+            MessageLookupByLibrary.simpleMessage("Location Confirmed"),
+        "location_deleted_successfully": MessageLookupByLibrary.simpleMessage(
+            "Location deleted successfully"),
         "location_ex": MessageLookupByLibrary.simpleMessage(
             "Al Yarmouk District, Riyadh, Kingdom of Saudi Arabia"),
         "location_example": MessageLookupByLibrary.simpleMessage(
             "5869 Abi Maali Al-Naqqash Street, Al-Ulaya District, Riyadh, Kingdom of Saudi Arabia"),
+        "location_saved_successfully":
+            MessageLookupByLibrary.simpleMessage("Location saved successfully"),
+        "location_selected":
+            MessageLookupByLibrary.simpleMessage("Location Selected"),
         "login": MessageLookupByLibrary.simpleMessage("Login"),
         "logout": MessageLookupByLibrary.simpleMessage("Logout"),
         "lowest_bid_for_the_advertiser": MessageLookupByLibrary.simpleMessage(
@@ -587,6 +615,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "noNotifications":
             MessageLookupByLibrary.simpleMessage("No notifications"),
         "noOrdersYet": MessageLookupByLibrary.simpleMessage("No orders yet"),
+        "no_saved_locations":
+            MessageLookupByLibrary.simpleMessage("No Saved Locations"),
         "notifications": MessageLookupByLibrary.simpleMessage("Notifications"),
         "offerCode": MessageLookupByLibrary.simpleMessage("Offer code"),
         "offer_description": MessageLookupByLibrary.simpleMessage(
@@ -684,6 +714,11 @@ class MessageLookup extends MessageLookupByLibrary {
             "Please enter your phone number"),
         "pleaseSelectTheWashType":
             MessageLookupByLibrary.simpleMessage("Please select the wash type"),
+        "please_select_a_location_first": MessageLookupByLibrary.simpleMessage(
+            "Please select a location first"),
+        "please_select_location_and_enter_address":
+            MessageLookupByLibrary.simpleMessage(
+                "Please select location and enter address"),
         "plumbing": MessageLookupByLibrary.simpleMessage("Plumbing"),
         "points": MessageLookupByLibrary.simpleMessage("Points"),
         "prepareYourOrder": MessageLookupByLibrary.simpleMessage(
@@ -771,6 +806,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Roaming Auctions"),
         "safety": MessageLookupByLibrary.simpleMessage("Safety & Security"),
         "satellite": MessageLookupByLibrary.simpleMessage("Satellite"),
+        "saved_locations":
+            MessageLookupByLibrary.simpleMessage("Saved Locations"),
         "schedule": MessageLookupByLibrary.simpleMessage("schedule"),
         "schedule_order":
             MessageLookupByLibrary.simpleMessage("Schedule Order"),
@@ -792,6 +829,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Select Price Type"),
         "select_service":
             MessageLookupByLibrary.simpleMessage("Select Service"),
+        "selected_location":
+            MessageLookupByLibrary.simpleMessage("Selected Location"),
         "seller_rating": MessageLookupByLibrary.simpleMessage("Seller Rating"),
         "send": MessageLookupByLibrary.simpleMessage("Send"),
         "sendActivationCode":
@@ -865,7 +904,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "submit": MessageLookupByLibrary.simpleMessage("Submit"),
         "subscribe": MessageLookupByLibrary.simpleMessage("Subscribe"),
         "subtotal": MessageLookupByLibrary.simpleMessage("Sub Total"),
-        "success": MessageLookupByLibrary.simpleMessage("Operation Successful"),
+        "success": MessageLookupByLibrary.simpleMessage("Success"),
         "surName": MessageLookupByLibrary.simpleMessage("Sur Name"),
         "tabsAcCentral": MessageLookupByLibrary.simpleMessage("Central AC"),
         "tabsAcOther": MessageLookupByLibrary.simpleMessage("Other"),
@@ -941,6 +980,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "the_technician_is_checking_now": MessageLookupByLibrary.simpleMessage(
             "The technician is checking now."),
         "third_step": MessageLookupByLibrary.simpleMessage("Third Step"),
+        "this_address_already_exists":
+            MessageLookupByLibrary.simpleMessage("This address already exists"),
         "tiling": MessageLookupByLibrary.simpleMessage("Tiling"),
         "timeAgo_day": m11,
         "timeAgo_hour": m12,
@@ -1001,6 +1042,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "viewYourReceipt":
             MessageLookupByLibrary.simpleMessage("View your receipt"),
         "view_all": MessageLookupByLibrary.simpleMessage("View All"),
+        "view_on_map": MessageLookupByLibrary.simpleMessage("View on Map"),
         "waiting_for_order_confirmation": MessageLookupByLibrary.simpleMessage(
             "Waiting for Order Confirmation"),
         "waiting_for_price": MessageLookupByLibrary.simpleMessage(

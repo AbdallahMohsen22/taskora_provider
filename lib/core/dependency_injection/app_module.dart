@@ -6,6 +6,14 @@ import 'package:taskora_provider/core/service/dio_factory.dart';
 import 'package:taskora_provider/core/service/location_service.dart';
 import 'package:taskora_provider/core/shared/cubits/app_cubit/app_cubit.dart';
 import 'package:taskora_provider/core/shared/cubits/language_cubit/language_cubit.dart';
+import 'package:taskora_provider/features/auth/login/presentation/cubits/login_cubit.dart';
+import 'package:taskora_provider/features/auth/register/presentation/cubits/register_cubit.dart';
+import 'package:taskora_provider/features/auth/verify_account/presentation/cubits/resend_otp_cubit.dart';
+import 'package:taskora_provider/features/auth/verify_account/presentation/cubits/verify_account_cubit.dart';
+import 'package:taskora_provider/features/location/data/repositories/location_update_repository.dart';
+import 'package:taskora_provider/features/location/domain/services/location_update_service.dart';
+import 'package:taskora_provider/features/location/presentation/cubits/add_location/add_location_cubit.dart';
+import 'package:taskora_provider/features/location/presentation/cubits/location_list/location_list_cubit.dart';
 
 @module
 abstract class AppModule {
@@ -15,9 +23,39 @@ abstract class AppModule {
   @lazySingleton
   LocationService getLocationService() => LocationService();
 
+  @injectable
+  LocationListCubit get locationListCubit => LocationListCubit();
+
+  @injectable
+  AddLocationCubit get addLocationCubit => AddLocationCubit();
+
+  @lazySingleton
+  LocationUpdateRepository get locationUpdateRepository =>
+      LocationUpdateRepository();
+
+  @lazySingleton
+  LocationUpdateService get locationUpdateService => LocationUpdateService();
+
+
   /// <!------ Language Cubit ------->
   @injectable
   LanguageCubit get languageCubit => LanguageCubit();
+
+  /// <!------ Login Cubit ------->
+  @injectable
+  LoginCubit get loginCubit => LoginCubit();
+
+  /// <!------ Register Cubit ------->
+  @injectable
+  RegisterCubit get registerCubit => RegisterCubit();
+
+  /// <!------ Resend OTP Cubit ------->
+  @injectable
+  ResendOtpCubit get resendOtpCubit => ResendOtpCubit();
+
+  /// <!------ Verify Account Cubit ------->
+  @injectable
+  VerifyAccountCubit get verifyAccountCubit => VerifyAccountCubit();
 
   /// <!------ APP MODULE ------->
   @factoryMethod

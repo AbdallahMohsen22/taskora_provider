@@ -64,6 +64,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "A_fee_of_SAR_will_be_deducted_from_your_card":
             MessageLookupByLibrary.simpleMessage(
                 "سيتم خصم مبلغ 3.67 ريال سعودي للتحقق من بطاقتك. سيتم استرداد المبلغ على الفور"),
+        "No_results_found":
+            MessageLookupByLibrary.simpleMessage("لم يتم العثور على نتائج"),
         "The_best_technician_in_your_area_has_been_found":
             MessageLookupByLibrary.simpleMessage(
                 "تم العثور على أفضل فني منطقتك"),
@@ -105,12 +107,15 @@ class MessageLookup extends MessageLookupByLibrary {
         "add_auction": MessageLookupByLibrary.simpleMessage("اضافة مزاد"),
         "add_coupon_code":
             MessageLookupByLibrary.simpleMessage("اضف رمز القسيمه"),
+        "add_new_location":
+            MessageLookupByLibrary.simpleMessage("اضافة موقع جديد"),
         "add_video": MessageLookupByLibrary.simpleMessage("اضافة فيديو"),
         "additionalDetergents":
             MessageLookupByLibrary.simpleMessage("منظفات إضافية"),
         "additionalNotes":
             MessageLookupByLibrary.simpleMessage("ملاحظات إضافية"),
         "address": MessageLookupByLibrary.simpleMessage("العنوان"),
+        "address_location": MessageLookupByLibrary.simpleMessage("عنوان موقع"),
         "advantages": MessageLookupByLibrary.simpleMessage("المميزات"),
         "advertisement": MessageLookupByLibrary.simpleMessage("اعلان"),
         "advertisements": MessageLookupByLibrary.simpleMessage("اعلانات"),
@@ -147,6 +152,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("متأكد في استمرار الطلب؟"),
         "areYouSureYouWantToKeepOrdering": MessageLookupByLibrary.simpleMessage(
             "هل أنت متأكد أنك تريد الاستمرار في الطلب؟"),
+        "are_you_sure_delete_location": MessageLookupByLibrary.simpleMessage(
+            "هل انت متاكد انك تريد حذف الموقع؟"),
         "are_you_sure_you_want_to_exit": MessageLookupByLibrary.simpleMessage(
             "هل انت متأكد انك تريد الخروج؟"),
         "aromaticScent": MessageLookupByLibrary.simpleMessage("رائحة عطرية"),
@@ -174,6 +181,8 @@ class MessageLookup extends MessageLookupByLibrary {
             "تفعيل خاصية الدفع الاوتوماتيكي من الرصيد"),
         "available": MessageLookupByLibrary.simpleMessage("متاح"),
         "back": MessageLookupByLibrary.simpleMessage("عودة"),
+        "back_to_home":
+            MessageLookupByLibrary.simpleMessage("العودة إلى الصفحة الرئيسية"),
         "bad": MessageLookupByLibrary.simpleMessage("سيئة"),
         "balance": MessageLookupByLibrary.simpleMessage("الرصيد"),
         "balanceAmount": MessageLookupByLibrary.simpleMessage("مبلغ الرصيد"),
@@ -249,6 +258,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("الالتزام بالمواعيد"),
         "common_cancel": MessageLookupByLibrary.simpleMessage("إلغاء"),
         "common_confirm": MessageLookupByLibrary.simpleMessage("تأكيد"),
+        "common_delete": MessageLookupByLibrary.simpleMessage("حذف"),
         "common_error": MessageLookupByLibrary.simpleMessage("خطأ"),
         "common_next": MessageLookupByLibrary.simpleMessage("التالى"),
         "common_no": MessageLookupByLibrary.simpleMessage("لا"),
@@ -259,9 +269,13 @@ class MessageLookup extends MessageLookupByLibrary {
         "common_yes": MessageLookupByLibrary.simpleMessage("نعم"),
         "complete_booking":
             MessageLookupByLibrary.simpleMessage("اتمام عمليه الحجز"),
+        "complete_order": MessageLookupByLibrary.simpleMessage("اكمال الطلب"),
         "condition": MessageLookupByLibrary.simpleMessage("الحالة"),
         "confirm": MessageLookupByLibrary.simpleMessage("أكيد"),
         "confirmOrder": MessageLookupByLibrary.simpleMessage("اجراء الطلب"),
+        "confirm_delete": MessageLookupByLibrary.simpleMessage("تاكيد الحذف"),
+        "confirm_location":
+            MessageLookupByLibrary.simpleMessage("تاكيد الموقع"),
         "confirm_order": MessageLookupByLibrary.simpleMessage("تأكيد الطلب"),
         "confirmation": MessageLookupByLibrary.simpleMessage("تأكيد"),
         "contact_the_advertiser":
@@ -277,6 +291,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("الطلبات الحالية"),
         "current_balance":
             MessageLookupByLibrary.simpleMessage("الرصيد الحالي"),
+        "current_location":
+            MessageLookupByLibrary.simpleMessage("الموقع الحالي"),
         "current_price": MessageLookupByLibrary.simpleMessage("السعر الحالى"),
         "currently": MessageLookupByLibrary.simpleMessage("حاليا"),
         "customer_name": MessageLookupByLibrary.simpleMessage("اسم العميل"),
@@ -284,6 +300,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "cvv": MessageLookupByLibrary.simpleMessage("CVV"),
         "daily": MessageLookupByLibrary.simpleMessage("يومي"),
         "date": MessageLookupByLibrary.simpleMessage("التاريخ"),
+        "delete_location": MessageLookupByLibrary.simpleMessage("حذف الموقع"),
         "deliveryDate": MessageLookupByLibrary.simpleMessage("تاريخ التسليم"),
         "deliveryFee": MessageLookupByLibrary.simpleMessage("رسوم التوصيل"),
         "descending_auction_fairness":
@@ -515,10 +532,18 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("الموقع والمرافق العامة"),
         "location_and_public_facilities":
             MessageLookupByLibrary.simpleMessage("الموقع والمرافق العامة"),
+        "location_confirmed":
+            MessageLookupByLibrary.simpleMessage("تاكيد الموقع"),
+        "location_deleted_successfully":
+            MessageLookupByLibrary.simpleMessage("تم حذف الموقع بنجاح"),
         "location_ex": MessageLookupByLibrary.simpleMessage(
             " حي اليرموك الرياض، المملكة العربية السعودية"),
         "location_example": MessageLookupByLibrary.simpleMessage(
             "5869 شارع ابي معالي النقاش حي العليا الرياض- المملكة العربية السعودية"),
+        "location_saved_successfully":
+            MessageLookupByLibrary.simpleMessage("تم حفظ الموقع بنجاح"),
+        "location_selected":
+            MessageLookupByLibrary.simpleMessage("تم اختيار الموقع"),
         "login": MessageLookupByLibrary.simpleMessage("سجل الدخول"),
         "logout": MessageLookupByLibrary.simpleMessage("تسجيل الخروج"),
         "lowest_bid_for_the_advertiser":
@@ -562,6 +587,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("لا يوجد اشعارات"),
         "noOrdersYet":
             MessageLookupByLibrary.simpleMessage("لا يوجد طلبات حتى الان"),
+        "no_saved_locations":
+            MessageLookupByLibrary.simpleMessage("لا يوجد مواقع محفوظة"),
         "notifications": MessageLookupByLibrary.simpleMessage("الاشعارات"),
         "offerCode": MessageLookupByLibrary.simpleMessage("كود العرض"),
         "offer_description": MessageLookupByLibrary.simpleMessage(
@@ -654,6 +681,11 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("الرجاء إدخال رقم الهاتف"),
         "pleaseSelectTheWashType":
             MessageLookupByLibrary.simpleMessage("الرجاء اختيار نوع الغسل"),
+        "please_select_a_location_first":
+            MessageLookupByLibrary.simpleMessage("الرجاء اختيار موقع أولا"),
+        "please_select_location_and_enter_address":
+            MessageLookupByLibrary.simpleMessage(
+                "الرجاء اختيار الموقع وادخال العنوان"),
         "plumbing": MessageLookupByLibrary.simpleMessage("سباكة"),
         "points": MessageLookupByLibrary.simpleMessage("نقاط"),
         "prepareYourOrder": MessageLookupByLibrary.simpleMessage(
@@ -738,6 +770,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("المزادات المجوله"),
         "safety": MessageLookupByLibrary.simpleMessage("أمن وسلامة"),
         "satellite": MessageLookupByLibrary.simpleMessage("ستاليت"),
+        "saved_locations":
+            MessageLookupByLibrary.simpleMessage("المواقع المحفوظة"),
         "schedule": MessageLookupByLibrary.simpleMessage("جدوله"),
         "schedule_order": MessageLookupByLibrary.simpleMessage("جدولة الطلب"),
         "search": MessageLookupByLibrary.simpleMessage("بحث..."),
@@ -755,6 +789,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "select_price_type":
             MessageLookupByLibrary.simpleMessage("اختر نوع السعر"),
         "select_service": MessageLookupByLibrary.simpleMessage("حدد الخدمة"),
+        "selected_location":
+            MessageLookupByLibrary.simpleMessage("الموقع المحدد"),
         "seller_rating": MessageLookupByLibrary.simpleMessage("تقييم التاجر"),
         "send": MessageLookupByLibrary.simpleMessage("إرسال"),
         "sendActivationCode":
@@ -821,7 +857,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "submit": MessageLookupByLibrary.simpleMessage("إرسال"),
         "subscribe": MessageLookupByLibrary.simpleMessage("اشتراك"),
         "subtotal": MessageLookupByLibrary.simpleMessage("المجموع الفرعي"),
-        "success": MessageLookupByLibrary.simpleMessage("تمت العملية بنجاح"),
+        "success": MessageLookupByLibrary.simpleMessage("نجاح"),
         "surName": MessageLookupByLibrary.simpleMessage("اسم العائلة"),
         "tabsAcCentral": MessageLookupByLibrary.simpleMessage("تكييف مركزي"),
         "tabsAcOther": MessageLookupByLibrary.simpleMessage("أخرى"),
@@ -893,6 +929,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "the_technician_is_checking_now":
             MessageLookupByLibrary.simpleMessage("الفني يقوم بالفحص الان"),
         "third_step": MessageLookupByLibrary.simpleMessage("خطوه 3"),
+        "this_address_already_exists":
+            MessageLookupByLibrary.simpleMessage("هذا العنوان موجود بالفعل"),
         "tiling": MessageLookupByLibrary.simpleMessage("تبليط"),
         "timeAgo_day": m11,
         "timeAgo_hour": m12,
@@ -951,6 +989,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "very_good": MessageLookupByLibrary.simpleMessage("جيد جدا"),
         "viewYourReceipt": MessageLookupByLibrary.simpleMessage("عرض الإيصال"),
         "view_all": MessageLookupByLibrary.simpleMessage("عرض الكل"),
+        "view_on_map": MessageLookupByLibrary.simpleMessage("عرض على الخريطة"),
         "waiting_for_order_confirmation":
             MessageLookupByLibrary.simpleMessage("في انتظار تأكيد الطلب"),
         "waiting_for_price": MessageLookupByLibrary.simpleMessage(

@@ -19,4 +19,10 @@ class Routes {
   static const String secondStepBooking = '/secondStepBookingView';
   static const String thirdStepBooking = '/thirdStepBookingView';
   static const String sendMoney = '/sendMoneyView';
+  static const String locationsListView = '/locationsListView';
+  static const String addNewLocation = '/addNewLocationView';
+  static const String selectLocationView = '/selectLocationView';
+  static const String viewLocationOnMap = '/viewLocationOnMapView';
+
+
 }

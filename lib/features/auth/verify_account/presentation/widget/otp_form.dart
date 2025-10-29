@@ -8,7 +8,9 @@ import 'package:taskora_provider/core/theme/app_text_styles.dart';
 import 'package:taskora_provider/core/utils/dimensions.dart';
 
 class OtpForm extends StatelessWidget {
-  const OtpForm({super.key});
+  const OtpForm({required this.onCodeChanged, super.key});
+
+  final ValueChanged<String> onCodeChanged;
 
   @override
   Widget build(BuildContext context) {
@@ -28,8 +30,8 @@ class OtpForm extends StatelessWidget {
             horizontal: Dimensions.p16,
           ),
           child: Pinput(
-            length: 5,
-            onChanged: (code) {},
+            length: 6,
+            onChanged: onCodeChanged,
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             crossAxisAlignment: CrossAxisAlignment.center,
             defaultPinTheme: PinTheme(
