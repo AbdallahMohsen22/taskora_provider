@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:taskora_provider/core/extensions/context_extensions.dart';
@@ -9,6 +10,7 @@ import 'package:taskora_provider/core/shared/widgets/gaps.dart';
 import 'package:taskora_provider/core/theme/app_colors.dart';
 import 'package:taskora_provider/core/theme/app_text_styles.dart';
 import 'package:taskora_provider/core/utils/dimensions.dart';
+import 'package:taskora_provider/features/pages/presentation/cubits/contact_us_cubit.dart';
 import 'package:taskora_provider/generated/assets.dart';
 
 class TechnicalSupportView extends StatelessWidget {
@@ -39,79 +41,217 @@ class TechnicalSupportView extends StatelessWidget {
                       ),
                     ),
                     hGap35,
-                    Row(
-                      children: [
-                        Container(
-                          padding: EdgeInsets.symmetric(
-                            horizontal: 10.w,
-                            vertical: 10.h,
-                          ),
-                          decoration: BoxDecoration(
-                            border: Border.all(color: AppColors.primaryBlue),
-                            borderRadius: BorderRadius.circular(5.r),
-                          ),
-                          child: SvgPicture.asset(
-                            Assets.svgsPhone2,
-                            height: 16.h,
-                            width: 16.w,
-                          ),
-                        ),
-                        wGap15,
-                        Text(
-                          '+966 55 768 6624',
-                          style: CustomTextStyle.kTextStyleF14,
-                        ),
-                      ],
-                    ),
-                    hGap15,
-                    Row(
-                      children: [
-                        Container(
-                          padding: EdgeInsets.symmetric(
-                            horizontal: 8.w,
-                            vertical: 10.h,
-                          ),
-                          decoration: BoxDecoration(
-                            border: Border.all(color: AppColors.primaryBlue),
-                            borderRadius: BorderRadius.circular(5.r),
-                          ),
-                          child: SvgPicture.asset(
-                            Assets.svgsMessage,
-                            height: 16.h,
-                            width: 16.w,
-                          ),
-                        ),
-                        wGap15,
-                        Text(
-                          'mohammed@gmail.com',
-                          style: CustomTextStyle.kTextStyleF14,
-                        ),
-                      ],
-                    ),
-                    hGap15,
-                    Row(
-                      children: [
-                        Container(
-                          padding: EdgeInsets.symmetric(
-                            horizontal: 10.w,
-                            vertical: 10.h,
-                          ),
-                          decoration: BoxDecoration(
-                            border: Border.all(color: AppColors.primaryBlue),
-                            borderRadius: BorderRadius.circular(5.r),
-                          ),
-                          child: SvgPicture.asset(
-                            Assets.svgsLocation,
-                            height: 16.h,
-                            width: 16.w,
-                          ),
-                        ),
-                        wGap15,
-                        Text(
-                          'الرياض- الملز- - 12845- طريق صلاح الدين',
-                          style: CustomTextStyle.kTextStyleF14,
-                        ),
-                      ],
+                    BlocBuilder<ContactUsCubit, ContactUsState>(
+                      builder: (context, state) {
+                        if (state is ContactUsLoading) {
+                          return const Center(
+                            child: Padding(
+                              padding: EdgeInsets.all(20.0),
+                              child: CircularProgressIndicator(),
+                            ),
+                          );
+                        } else if (state is ContactUsLoaded) {
+                          return Column(
+                            children: [
+                              // Phone
+                              if (state.contactUsData.phone != null)
+                                Row(
+                                  children: [
+                                    Container(
+                                      padding: EdgeInsets.symmetric(
+                                        horizontal: 10.w,
+                                        vertical: 10.h,
+                                      ),
+                                      decoration: BoxDecoration(
+                                        border: Border.all(
+                                          color: AppColors.primaryBlue,
+                                        ),
+                                        borderRadius: BorderRadius.circular(
+                                          5.r,
+                                        ),
+                                      ),
+                                      child: SvgPicture.asset(
+                                        Assets.svgsPhone2,
+                                        height: 16.h,
+                                        width: 16.w,
+                                      ),
+                                    ),
+                                    wGap15,
+                                    Expanded(
+                                      child: Text(
+                                        state.contactUsData.phone!,
+                                        style: CustomTextStyle.kTextStyleF14,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              if (state.contactUsData.phone != null) hGap15,
+                              // Email
+                              if (state.contactUsData.email != null)
+                                Row(
+                                  children: [
+                                    Container(
+                                      padding: EdgeInsets.symmetric(
+                                        horizontal: 8.w,
+                                        vertical: 10.h,
+                                      ),
+                                      decoration: BoxDecoration(
+                                        border: Border.all(
+                                          color: AppColors.primaryBlue,
+                                        ),
+                                        borderRadius: BorderRadius.circular(
+                                          5.r,
+                                        ),
+                                      ),
+                                      child: SvgPicture.asset(
+                                        Assets.svgsMessage,
+                                        height: 16.h,
+                                        width: 16.w,
+                                      ),
+                                    ),
+                                    wGap15,
+                                    Expanded(
+                                      child: Text(
+                                        state.contactUsData.email!,
+                                        style: CustomTextStyle.kTextStyleF14,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              if (state.contactUsData.email != null) hGap15,
+                              // Address
+                              if (state.contactUsData.address != null)
+                                Row(
+                                  children: [
+                                    Container(
+                                      padding: EdgeInsets.symmetric(
+                                        horizontal: 10.w,
+                                        vertical: 10.h,
+                                      ),
+                                      decoration: BoxDecoration(
+                                        border: Border.all(
+                                          color: AppColors.primaryBlue,
+                                        ),
+                                        borderRadius: BorderRadius.circular(
+                                          5.r,
+                                        ),
+                                      ),
+                                      child: SvgPicture.asset(
+                                        Assets.svgsLocation,
+                                        height: 16.h,
+                                        width: 16.w,
+                                      ),
+                                    ),
+                                    wGap15,
+                                    Expanded(
+                                      child: Text(
+                                        state.contactUsData.address!,
+                                        style: CustomTextStyle.kTextStyleF14,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                            ],
+                          );
+                        } else if (state is ContactUsError) {
+                          return Center(
+                            child: Padding(
+                              padding: const EdgeInsets.all(20.0),
+                              child: Text(
+                                'Error loading contact information',
+                                style: CustomTextStyle.kTextStyleF14.copyWith(
+                                  color: Colors.red,
+                                ),
+                              ),
+                            ),
+                          );
+                        }
+                        // Fallback to static data
+                        return Column(
+                          children: [
+                            Row(
+                              children: [
+                                Container(
+                                  padding: EdgeInsets.symmetric(
+                                    horizontal: 10.w,
+                                    vertical: 10.h,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    border: Border.all(
+                                      color: AppColors.primaryBlue,
+                                    ),
+                                    borderRadius: BorderRadius.circular(5.r),
+                                  ),
+                                  child: SvgPicture.asset(
+                                    Assets.svgsPhone2,
+                                    height: 16.h,
+                                    width: 16.w,
+                                  ),
+                                ),
+                                wGap15,
+                                Text(
+                                  '+966 55 768 6624',
+                                  style: CustomTextStyle.kTextStyleF14,
+                                ),
+                              ],
+                            ),
+                            hGap15,
+                            Row(
+                              children: [
+                                Container(
+                                  padding: EdgeInsets.symmetric(
+                                    horizontal: 8.w,
+                                    vertical: 10.h,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    border: Border.all(
+                                      color: AppColors.primaryBlue,
+                                    ),
+                                    borderRadius: BorderRadius.circular(5.r),
+                                  ),
+                                  child: SvgPicture.asset(
+                                    Assets.svgsMessage,
+                                    height: 16.h,
+                                    width: 16.w,
+                                  ),
+                                ),
+                                wGap15,
+                                Text(
+                                  'mohammed@gmail.com',
+                                  style: CustomTextStyle.kTextStyleF14,
+                                ),
+                              ],
+                            ),
+                            hGap15,
+                            Row(
+                              children: [
+                                Container(
+                                  padding: EdgeInsets.symmetric(
+                                    horizontal: 10.w,
+                                    vertical: 10.h,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    border: Border.all(
+                                      color: AppColors.primaryBlue,
+                                    ),
+                                    borderRadius: BorderRadius.circular(5.r),
+                                  ),
+                                  child: SvgPicture.asset(
+                                    Assets.svgsLocation,
+                                    height: 16.h,
+                                    width: 16.w,
+                                  ),
+                                ),
+                                wGap15,
+                                Text(
+                                  'الرياض- الملز- - 12845- طريق صلاح الدين',
+                                  style: CustomTextStyle.kTextStyleF14,
+                                ),
+                              ],
+                            ),
+                          ],
+                        );
+                      },
                     ),
                     hGap35,
                     Row(

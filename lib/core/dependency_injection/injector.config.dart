@@ -56,6 +56,16 @@ import 'package:taskora_provider/features/notifications/data/repositories/fcm_to
     as _i637;
 import 'package:taskora_provider/features/notifications/presentation/cubits/fcm_token_cubit.dart'
     as _i330;
+import 'package:taskora_provider/features/pages/domain/repositories/pages_repository.dart'
+    as _i406;
+import 'package:taskora_provider/features/pages/presentation/cubits/about_cubit.dart'
+    as _i564;
+import 'package:taskora_provider/features/pages/presentation/cubits/contact_us_cubit.dart'
+    as _i233;
+import 'package:taskora_provider/features/pages/presentation/cubits/faq_cubit.dart'
+    as _i411;
+import 'package:taskora_provider/features/pages/presentation/cubits/privacy_policy_cubit.dart'
+    as _i599;
 import 'package:taskora_provider/features/sliders/data/repositories/sliders_repository.dart'
     as _i16;
 import 'package:taskora_provider/features/sliders/presentation/cubits/sliders_cubit.dart'
@@ -83,6 +93,10 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i755.SlidersCubit>(() => appModule.slidersCubit);
     gh.factory<_i465.StatisticsCubit>(() => appModule.statisticsCubit);
     gh.factory<_i663.OrdersCubit>(() => appModule.ordersCubit);
+    gh.factory<_i564.AboutCubit>(() => appModule.aboutCubit);
+    gh.factory<_i599.PrivacyPolicyCubit>(() => appModule.privacyPolicyCubit);
+    gh.factory<_i411.FaqCubit>(() => appModule.faqCubit);
+    gh.factory<_i233.ContactUsCubit>(() => appModule.contactUsCubit);
     await gh.factoryAsync<_i361.Dio>(
       () => appModule.dio,
       preResolve: true,
@@ -96,6 +110,7 @@ extension GetItInjectableX on _i174.GetIt {
         () => appModule.locationUpdateRepository);
     gh.lazySingleton<_i1063.LocationUpdateService>(
         () => appModule.locationUpdateService);
+    gh.lazySingleton<_i406.PagesRepository>(() => appModule.pagesRepository);
     gh.lazySingleton<_i547.LocationService>(
         () => appModule.getLocationService());
     gh.lazySingleton<_i785.ApiClient>(

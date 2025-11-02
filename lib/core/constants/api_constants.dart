@@ -23,6 +23,12 @@ class ApiConstants {
   /// Location
   static const updateLocationEndPoint = "v1/profile/update-location";
 
+  /// Pages
+  static const aboutEndPoint = "v1/pages/about";
+  static const privacyPolicyEndPoint = "v1/pages/privacy-policy";
+  static const faqsEndPoint = "v1/pages/faqs";
+  static const contactUsEndPoint = "v1/pages/app-setting";
+
   /// Home (statistics)
   static const statisticsEndPoint = "v1/technicians/statistics";
   static const slidersEndPoint = "v1/sliders";

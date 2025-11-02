@@ -43,6 +43,9 @@ class OrdersStatistics {
   @JsonKey(name: 'total_orders')
   final int? totalOrders;
 
+  @JsonKey(name: 'pending_orders')
+  final int? pendingOrders;
+
   @JsonKey(name: 'completed_orders')
   final int? completedOrders;
 
@@ -51,6 +54,7 @@ class OrdersStatistics {
 
   OrdersStatistics({
     this.totalOrders,
+    this.pendingOrders,
     this.completedOrders,
     this.canceledOrders,
   });

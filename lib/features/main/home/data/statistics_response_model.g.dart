@@ -45,6 +45,7 @@ Map<String, dynamic> _$StatisticsDataToJson(StatisticsData instance) =>
 OrdersStatistics _$OrdersStatisticsFromJson(Map<String, dynamic> json) =>
     OrdersStatistics(
       totalOrders: (json['total_orders'] as num?)?.toInt(),
+      pendingOrders: (json['pending_orders'] as num?)?.toInt(),
       completedOrders: (json['completed_orders'] as num?)?.toInt(),
       canceledOrders: (json['canceled_orders'] as num?)?.toInt(),
     );
@@ -52,6 +53,7 @@ OrdersStatistics _$OrdersStatisticsFromJson(Map<String, dynamic> json) =>
 Map<String, dynamic> _$OrdersStatisticsToJson(OrdersStatistics instance) =>
     <String, dynamic>{
       'total_orders': instance.totalOrders,
+      'pending_orders': instance.pendingOrders,
       'completed_orders': instance.completedOrders,
       'canceled_orders': instance.canceledOrders,
     };

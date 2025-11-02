@@ -18,6 +18,8 @@ import 'package:taskora_provider/features/main/settings/presentation/views/techn
 import 'package:taskora_provider/features/main/wallet/presentation/views/send_money_view.dart';
 import 'package:taskora_provider/features/nav_bar/nav_bar.dart';
 import 'package:taskora_provider/features/order_details/presentation/views/order_details_view.dart';
+import 'package:taskora_provider/features/pages/presentation/cubits/about_cubit.dart';
+import 'package:taskora_provider/features/pages/presentation/cubits/contact_us_cubit.dart';
 import 'package:taskora_provider/main_view.dart';
 import 'package:universal_platform/universal_platform.dart';
 
@@ -63,12 +65,30 @@ class AppRouters {
           isIOS,
           settings,
         );
+
       case Routes.aboutApp:
-        return _buildRoute(const AboutAppView(), isIOS, settings);
+        return _buildRoute(
+          BlocProvider(
+            create: (context) => di<AboutCubit>()..getAboutApp(),
+            child: const AboutAppView(),
+          ),
+          isIOS,
+          settings,
+        );
+
       case Routes.privacyPolicy:
         return _buildRoute(const PrivacyPolicyView(), isIOS, settings);
+
       case Routes.technicalSupport:
-        return _buildRoute(const TechnicalSupportView(), isIOS, settings);
+        return _buildRoute(
+          BlocProvider(
+            create: (context) => di<ContactUsCubit>()..getContactUs(),
+            child: const TechnicalSupportView(),
+          ),
+          isIOS,
+          settings,
+        );
+
       case Routes.sendMoney:
         return _buildRoute(const SendMoneyView(), isIOS, settings);
       case Routes.orderDetails:

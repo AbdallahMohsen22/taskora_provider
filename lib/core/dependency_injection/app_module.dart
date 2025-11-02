@@ -18,6 +18,12 @@ import 'package:taskora_provider/features/location/presentation/cubits/location_
 import 'package:taskora_provider/features/main/home/presentation/cubits/statistics_cubit.dart';
 import 'package:taskora_provider/features/main/orders/data/repositories/orders_repository.dart';
 import 'package:taskora_provider/features/main/orders/presentation/cubits/orders_cubit.dart';
+import 'package:taskora_provider/features/pages/data/repositories/pages_repository_impl.dart';
+import 'package:taskora_provider/features/pages/domain/repositories/pages_repository.dart';
+import 'package:taskora_provider/features/pages/presentation/cubits/about_cubit.dart';
+import 'package:taskora_provider/features/pages/presentation/cubits/contact_us_cubit.dart';
+import 'package:taskora_provider/features/pages/presentation/cubits/faq_cubit.dart';
+import 'package:taskora_provider/features/pages/presentation/cubits/privacy_policy_cubit.dart';
 import 'package:taskora_provider/features/sliders/presentation/cubits/sliders_cubit.dart';
 
 @module
@@ -77,6 +83,23 @@ abstract class AppModule {
 
   @injectable
   OrdersCubit get ordersCubit => OrdersCubit(di<OrdersRepository>());
+
+  /// <!------ Pages ------->
+  @lazySingleton
+  PagesRepository get pagesRepository => PagesRepositoryImpl();
+
+  @injectable
+  AboutCubit get aboutCubit => AboutCubit(pagesRepository);
+
+  @injectable
+  PrivacyPolicyCubit get privacyPolicyCubit =>
+      PrivacyPolicyCubit(pagesRepository);
+
+  @injectable
+  FaqCubit get faqCubit => FaqCubit(pagesRepository);
+
+  @injectable
+  ContactUsCubit get contactUsCubit => ContactUsCubit(pagesRepository);
 
   /// <!------ APP MODULE ------->
   @factoryMethod

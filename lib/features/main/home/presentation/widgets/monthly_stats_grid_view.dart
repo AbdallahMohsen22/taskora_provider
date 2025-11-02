@@ -63,7 +63,7 @@ class MonthlyStatsGridView extends StatelessWidget {
       ),
       MonthlyStatModel(
         title: context.tr.pending_orders,
-        value: (orders?.canceledOrders ?? 0).toString(),
+        value: (orders?.pendingOrders ?? 0).toString(),
       ),
     ];
   }
