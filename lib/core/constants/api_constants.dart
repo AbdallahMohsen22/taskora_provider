@@ -22,4 +22,14 @@ class ApiConstants {
 
   /// Location
   static const updateLocationEndPoint = "v1/profile/update-location";
+
+  /// Home (statistics)
+  static const statisticsEndPoint = "v1/technicians/statistics";
+  static const slidersEndPoint = "v1/sliders";
+
+  /// Orders
+  static const getAllOrdersEndPoint = "v1/technicians/orders";
+  static const scheduleOrderEndPoint = "v1/subscriptions/orders/schedule";
+
+
 }

@@ -185,7 +185,7 @@
   "laundryClothesBlankets": "غسيل ملابس/ بطانيات",
   "loyaltyPoints": "نقاط الولاء",
   "redeemPoints": "استخدام النقاط",
-  "service": "الخدمات",
+  "service": "خدمة",
   "orderStatus": "حالة الطلب",
   "noOrdersYet": "لا يوجد طلبات حتى الان",
   "orderNumber": "رقم الطلب",
@@ -454,7 +454,7 @@
   "ended": "منتهي",
   "pending": "معلق",
   "loading": "جاري التحميل",
-  "unknown": "غير معروف",
+  "unknown": "غير محدد",
   "error": "خطأ",
   "search": "بحث...",
   "No_results_found": "لم يتم العثور على نتائج",
@@ -722,5 +722,7 @@
   "location_saved_successfully": "تم حفظ الموقع بنجاح",
   "back_to_home": "العودة إلى الصفحة الرئيسية",
   "complete_order": "اكمال الطلب",
+  "accepted": "تم قبول الطلب",
+  "rejected": "تم رفض الطلب",
   "please_select_location_and_enter_address": "الرجاء اختيار الموقع وادخال العنوان"
 }

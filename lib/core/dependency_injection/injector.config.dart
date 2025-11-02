@@ -44,10 +44,22 @@ import 'package:taskora_provider/features/location/presentation/cubits/add_locat
     as _i843;
 import 'package:taskora_provider/features/location/presentation/cubits/location_list/location_list_cubit.dart'
     as _i579;
+import 'package:taskora_provider/features/main/home/data/repositories/statistics_repository.dart'
+    as _i760;
+import 'package:taskora_provider/features/main/home/presentation/cubits/statistics_cubit.dart'
+    as _i465;
+import 'package:taskora_provider/features/main/orders/data/repositories/orders_repository.dart'
+    as _i981;
+import 'package:taskora_provider/features/main/orders/presentation/cubits/orders_cubit.dart'
+    as _i663;
 import 'package:taskora_provider/features/notifications/data/repositories/fcm_token_repository.dart'
     as _i637;
 import 'package:taskora_provider/features/notifications/presentation/cubits/fcm_token_cubit.dart'
     as _i330;
+import 'package:taskora_provider/features/sliders/data/repositories/sliders_repository.dart'
+    as _i16;
+import 'package:taskora_provider/features/sliders/presentation/cubits/sliders_cubit.dart'
+    as _i755;
 
 extension GetItInjectableX on _i174.GetIt {
 // initializes the registration of main-scope dependencies inside of GetIt
@@ -68,6 +80,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i280.RegisterCubit>(() => appModule.registerCubit);
     gh.factory<_i959.ResendOtpCubit>(() => appModule.resendOtpCubit);
     gh.factory<_i570.VerifyAccountCubit>(() => appModule.verifyAccountCubit);
+    gh.factory<_i755.SlidersCubit>(() => appModule.slidersCubit);
+    gh.factory<_i465.StatisticsCubit>(() => appModule.statisticsCubit);
+    gh.factory<_i663.OrdersCubit>(() => appModule.ordersCubit);
     await gh.factoryAsync<_i361.Dio>(
       () => appModule.dio,
       preResolve: true,
@@ -95,8 +110,16 @@ extension GetItInjectableX on _i174.GetIt {
         () => _i659.VerifyAccountRepository(gh<_i785.ApiClient>()));
     gh.factory<_i637.FcmTokenRepository>(
         () => _i637.FcmTokenRepository(gh<_i785.ApiClient>()));
+    gh.factory<_i16.SlidersRepository>(
+        () => _i16.SlidersRepository(gh<_i785.ApiClient>()));
+    gh.factory<_i760.StatisticsRepository>(
+        () => _i760.StatisticsRepository(gh<_i785.ApiClient>()));
     gh.factory<_i330.FcmTokenCubit>(
         () => _i330.FcmTokenCubit(gh<_i637.FcmTokenRepository>()));
+    gh.factory<_i981.OrdersRepository>(() => appModule.getOrdersRepository(
+          gh<_i785.ApiClient>(),
+          gh<_i361.Dio>(),
+        ));
     return this;
   }
 }

@@ -11,8 +11,12 @@ import 'package:taskora_provider/features/auth/verify_account/data/models/verify
 import 'package:taskora_provider/features/auth/verify_account/data/models/verify_account_response_model.dart';
 import 'package:taskora_provider/features/location/data/models/location_updated_request_body.dart';
 import 'package:taskora_provider/features/location/data/models/location_updated_response_model.dart';
+import 'package:taskora_provider/features/main/home/data/statistics_response_model.dart';
+import 'package:taskora_provider/features/main/orders/data/models/get_all_orders_response_model.dart';
+import 'package:taskora_provider/features/main/orders/data/models/schedule_order_response_model.dart';
 import 'package:taskora_provider/features/notifications/data/models/update_fcm_token_request_model.dart';
 import 'package:taskora_provider/features/notifications/data/models/update_fcm_token_response_model.dart';
+import 'package:taskora_provider/features/sliders/data/models/sliders_response_model.dart';
 
 part 'api_client.g.dart';
 
@@ -23,32 +27,50 @@ abstract class ApiClient {
   /// Auth
   @POST(ApiConstants.registerEndPoint)
   Future<RegisterResponseModel> register(
-      @Body() RegisterRequestModel registerRequestModel,
-      );
+    @Body() RegisterRequestModel registerRequestModel,
+  );
 
   @POST(ApiConstants.loginEndPoint)
   Future<LoginResponseModel> login(
-      @Body() LoginRequestModel loginRequestModel,
-      );
+    @Body() LoginRequestModel loginRequestModel,
+  );
 
   @POST(ApiConstants.resendCodeEndPoint)
   Future<ResendOtpResponseModel> resendOtp(
-      @Body() ResendOtpRequestModel resendOtpRequestModel,
-      );
+    @Body() ResendOtpRequestModel resendOtpRequestModel,
+  );
 
   @POST(ApiConstants.verifyAccountEndPoint)
   Future<VerifyAccountResponseModel> verifyAccount(
-      @Body() VerifyAccountRequestModel verifyAccountRequestModel,
-      );
+    @Body() VerifyAccountRequestModel verifyAccountRequestModel,
+  );
 
   @PATCH(ApiConstants.updateFcmTokenEndPoint)
   Future<UpdateFcmTokenResponseModel> updateFcmToken(
-      @Body() UpdateFcmTokenRequestModel body,
-      );
+    @Body() UpdateFcmTokenRequestModel body,
+  );
 
   /// Location
   @PATCH(ApiConstants.updateLocationEndPoint)
   Future<LocationUpdatedResponseModel> updateLocation(
-      @Body() LocationUpdatedRequestBody locationUpdatedRequestBody,
-      );
+    @Body() LocationUpdatedRequestBody locationUpdatedRequestBody,
+  );
+
+  /// Statistics
+  @GET(ApiConstants.statisticsEndPoint)
+  Future<StatisticsResponseModel> getStatistics();
+
+  @GET(ApiConstants.slidersEndPoint)
+  Future<SlidersResponseModel> getSliders();
+
+  @GET(ApiConstants.getAllOrdersEndPoint)
+  Future<GetAllOrdersResponseModel> getAllOrders(
+    @Query("page") int? page,
+  );
+
+  /// Orders - Schedule
+  @POST(ApiConstants.scheduleOrderEndPoint)
+  Future<ScheduleOrderResponseModel> scheduleOrder(
+    @Body() Map<String, dynamic> dates,
+  );
 }

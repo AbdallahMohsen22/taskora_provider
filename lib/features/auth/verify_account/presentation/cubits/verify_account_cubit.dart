@@ -37,6 +37,15 @@ class VerifyAccountCubit extends Cubit<VerifyAccountState> {
         final token = data?.accessToken;
         final user = data?.user;
 
+        if (user != null && user.role == "technician")
+          {
+            logI("<<<<<<<<<< User role is technician >>>>>>>>>>>>>>>>");
+          }else{
+            logI("<<<<<<<<<< User role is not technician >>>>>>>>>>>>>>>>");
+            emit(const VerifyAccountState.error(message: "User role is not technician"));
+            return;
+          }
+
         if (token != null && token.isNotEmpty) {
           await CacheHelper.setSecuredString(
             ApiConstants.accessTokenKey,

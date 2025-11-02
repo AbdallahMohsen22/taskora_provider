@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:taskora_provider/core/database/user_cache_service.dart';
 import 'package:taskora_provider/core/extensions/context_extensions.dart';
+import 'package:taskora_provider/core/helpers/cache_helper.dart';
 import 'package:taskora_provider/core/router/routes.dart';
 import 'package:taskora_provider/core/shared/cubits/language_cubit/language_cubit.dart';
 
@@ -35,9 +37,18 @@ List<SettingOption> getSettingsOptions(BuildContext context) => [
   ),
   SettingOption(
     title: context.tr.logout,
-    onTap: () => context.pushNamedAndRemoveUntil(
-      Routes.login,
-      predicate: (route) => false,
-    ),
+    onTap: () async {
+      final navigator = Navigator.of(context);
+      // Clear secure storage (tokens), shared prefs and cached user data
+      await CacheHelper.clearAllSecuredData();
+      await CacheHelper.clearData();
+      await UserCacheService.clearAll();
+
+      if (!navigator.mounted) return;
+      await navigator.pushNamedAndRemoveUntil(
+        Routes.login,
+            (route) => false,
+      );
+    },
   ),
 ];

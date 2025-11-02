@@ -185,7 +185,7 @@
   "laundryClothesBlankets": "laundry/clothes/blankets",
   "loyaltyPoints": "loyalty points",
   "redeemPoints": "Redeem points",
-  "service": "Services",
+  "service": "Service",
   "orderStatus": "Order status",
   "noOrdersYet": "No orders yet",
   "orderNumber": "order number",
@@ -722,5 +722,7 @@
   "location_saved_successfully": "Location saved successfully",
   "back_to_home": "Back to Home",
   "complete_order": "Complete Order",
+  "accepted": "Accepted",
+  "rejected": "Rejected",
   "please_select_location_and_enter_address": "Please select location and enter address"
 }

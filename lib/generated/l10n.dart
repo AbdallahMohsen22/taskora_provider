@@ -1569,10 +1569,10 @@ class S {
     );
   }
 
-  /// `Services`
+  /// `Service`
   String get service {
     return Intl.message(
-      'Services',
+      'Service',
       name: 'service',
       desc: '',
       args: [],
@@ -6620,6 +6620,26 @@ class S {
     return Intl.message(
       'Complete Order',
       name: 'complete_order',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Accepted`
+  String get accepted {
+    return Intl.message(
+      'Accepted',
+      name: 'accepted',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Rejected`
+  String get rejected {
+    return Intl.message(
+      'Rejected',
+      name: 'rejected',
       desc: '',
       args: [],
     );

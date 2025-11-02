@@ -14,11 +14,13 @@ class CustomSliverAppBar extends StatelessWidget {
   const CustomSliverAppBar({
     required Future<String> locationFuture,
     this.currentTab,
+    this.balance,
     super.key,
   }) : _locationFuture = locationFuture;
 
   final Future<String> _locationFuture;
   final Tabs? currentTab;
+  final String? balance;
 
   @override
   Widget build(BuildContext context) {
@@ -81,7 +83,7 @@ class CustomSliverAppBar extends StatelessWidget {
                     ),
                     wGap8,
                     Text(
-                      '0.00',
+                      balance ?? '0.00',
                       style: CustomTextStyle.kTextStyleF10.copyWith(
                         color: AppColors.grey,
                         fontWeight: FontWeight.w500,

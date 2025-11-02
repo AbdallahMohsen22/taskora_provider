@@ -82,6 +82,7 @@ class MessageLookup extends MessageLookupByLibrary {
             "\"Taskora Provider\" is a comprehensive app that connects you with a wide range of professional home and technical service providers, all with ease and convenience. Whether you need a plumber, an appliance technician, an electronics expert, or any other service, the app offers a flexible and secure way to book the right service at your preferred time. Ragha Provider aims to simplify your daily life with its user-friendly interface, transparent provider ratings, and real-time order status updates."),
         "about_the_product":
             MessageLookupByLibrary.simpleMessage("About the Product"),
+        "accepted": MessageLookupByLibrary.simpleMessage("Accepted"),
         "account": MessageLookupByLibrary.simpleMessage("Account"),
         "account_number":
             MessageLookupByLibrary.simpleMessage("Account Number"),
@@ -777,6 +778,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "refuse": MessageLookupByLibrary.simpleMessage("refuse"),
         "register_with_application":
             MessageLookupByLibrary.simpleMessage("Register with application"),
+        "rejected": MessageLookupByLibrary.simpleMessage("Rejected"),
         "rememberMe": MessageLookupByLibrary.simpleMessage("Remember Me"),
         "reportAProblem":
             MessageLookupByLibrary.simpleMessage("Report a problem"),
@@ -841,7 +843,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Leave your message"),
         "send_money": MessageLookupByLibrary.simpleMessage("Send Money"),
         "sent": MessageLookupByLibrary.simpleMessage("Sent"),
-        "service": MessageLookupByLibrary.simpleMessage("Services"),
+        "service": MessageLookupByLibrary.simpleMessage("Service"),
         "service1": MessageLookupByLibrary.simpleMessage("1-Service"),
         "service2": MessageLookupByLibrary.simpleMessage("2-Service"),
         "service3": MessageLookupByLibrary.simpleMessage("3-Service"),

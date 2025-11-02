@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:injectable/injectable.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:taskora_provider/core/dependency_injection/injector.dart';
 import 'package:taskora_provider/core/service/api_client.dart';
 import 'package:taskora_provider/core/service/dio_factory.dart';
 import 'package:taskora_provider/core/service/location_service.dart';
@@ -14,6 +15,10 @@ import 'package:taskora_provider/features/location/data/repositories/location_up
 import 'package:taskora_provider/features/location/domain/services/location_update_service.dart';
 import 'package:taskora_provider/features/location/presentation/cubits/add_location/add_location_cubit.dart';
 import 'package:taskora_provider/features/location/presentation/cubits/location_list/location_list_cubit.dart';
+import 'package:taskora_provider/features/main/home/presentation/cubits/statistics_cubit.dart';
+import 'package:taskora_provider/features/main/orders/data/repositories/orders_repository.dart';
+import 'package:taskora_provider/features/main/orders/presentation/cubits/orders_cubit.dart';
+import 'package:taskora_provider/features/sliders/presentation/cubits/sliders_cubit.dart';
 
 @module
 abstract class AppModule {
@@ -56,6 +61,22 @@ abstract class AppModule {
   /// <!------ Verify Account Cubit ------->
   @injectable
   VerifyAccountCubit get verifyAccountCubit => VerifyAccountCubit();
+
+  /// <!------ Sliders Cubit ------->
+  @injectable
+  SlidersCubit get slidersCubit => SlidersCubit();
+
+  /// <!------ Statistics Cubit ------->
+  @injectable
+  StatisticsCubit get statisticsCubit => StatisticsCubit();
+
+  /// <!------ Orders ------->
+  @factoryMethod
+  OrdersRepository getOrdersRepository(ApiClient apiClient, Dio dio) =>
+      OrdersRepository(apiClient, dio);
+
+  @injectable
+  OrdersCubit get ordersCubit => OrdersCubit(di<OrdersRepository>());
 
   /// <!------ APP MODULE ------->
   @factoryMethod

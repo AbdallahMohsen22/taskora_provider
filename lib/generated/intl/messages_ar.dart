@@ -81,6 +81,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "about_app_description": MessageLookupByLibrary.simpleMessage(
             "\"تاسكورا بروفايدر\" هو تطبيق شامل يربطك بمجموعة واسعة من مزودي الخدمات المنزلية والفنية بكل سهولة واحترافية. سواء كنت بحاجة إلى سباك، فني أجهزة منزلية، مختص في الإلكترونيات، أو أي خدمة أخرى، يوفر لك التطبيق تجربة مرنة وآمنة لحجز الخدمة المناسبة في الوقت الذي تختاره. يهدف \"رغوة بروفايدر\" إلى تسهيل حياتك اليومية من خلال واجهة استخدام بسيطة، وتقييمات شفافة لمزودي الخدمة، وتحديثات لحظية لحالة الطلب."),
         "about_the_product": MessageLookupByLibrary.simpleMessage("عن المنتج"),
+        "accepted": MessageLookupByLibrary.simpleMessage("تم قبول الطلب"),
         "account": MessageLookupByLibrary.simpleMessage("الحساب"),
         "account_number": MessageLookupByLibrary.simpleMessage("رقم الحساب"),
         "account_settings":
@@ -742,6 +743,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "refuse": MessageLookupByLibrary.simpleMessage("رفض"),
         "register_with_application":
             MessageLookupByLibrary.simpleMessage("سجل بالتطبيق"),
+        "rejected": MessageLookupByLibrary.simpleMessage("تم رفض الطلب"),
         "rememberMe": MessageLookupByLibrary.simpleMessage("تذكرني"),
         "reportAProblem":
             MessageLookupByLibrary.simpleMessage("الإبلاغ عن مشكلة"),
@@ -800,7 +802,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "send_message": MessageLookupByLibrary.simpleMessage("اترك رسالتك"),
         "send_money": MessageLookupByLibrary.simpleMessage("ارسال نقود"),
         "sent": MessageLookupByLibrary.simpleMessage("تم الارسال"),
-        "service": MessageLookupByLibrary.simpleMessage("الخدمات"),
+        "service": MessageLookupByLibrary.simpleMessage("خدمة"),
         "service1": MessageLookupByLibrary.simpleMessage("1 -الخدمه"),
         "service2": MessageLookupByLibrary.simpleMessage("2 -الخدمه"),
         "service3": MessageLookupByLibrary.simpleMessage("3 -الخدمه"),
@@ -970,7 +972,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "typeOfIroning":
             MessageLookupByLibrary.simpleMessage("نوع الكوي الغترة/الشماغ"),
         "unavailable": MessageLookupByLibrary.simpleMessage("منتهى"),
-        "unknown": MessageLookupByLibrary.simpleMessage("غير معروف"),
+        "unknown": MessageLookupByLibrary.simpleMessage("غير محدد"),
         "up_for_auction": MessageLookupByLibrary.simpleMessage("قيد المزاد"),
         "update_available": MessageLookupByLibrary.simpleMessage("تحديث متاح"),
         "update_availableBody": MessageLookupByLibrary.simpleMessage(

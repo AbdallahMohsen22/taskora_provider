@@ -16,7 +16,7 @@ enum ResponseCode {
   methodNotAllowed(405), // Request was made using unsupported method
   tooManyRequests(
     429,
-  ), // User has sent too many requests in a given amount of time
+  ), // User has sent too many orders in a given amount of time
   unavailableForLegalReasons(
     451,
   ), // Denied access to the resource as a consequence of a legal demand
