@@ -724,5 +724,10 @@
   "complete_order": "Complete Order",
   "accepted": "Accepted",
   "rejected": "Rejected",
+   "retry": "Retry",
+    "cash": "Cash",
+    "additional_services": "Additional services",
+      "price_per_service": "Price per service",
+      "discount": "Discount",
   "please_select_location_and_enter_address": "Please select location and enter address"
 }

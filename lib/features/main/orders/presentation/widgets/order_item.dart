@@ -6,6 +6,7 @@ import 'package:taskora_provider/core/config/app_navigator.dart';
 import 'package:taskora_provider/core/extensions/context_extensions.dart';
 import 'package:taskora_provider/core/extensions/date_extensions.dart';
 import 'package:taskora_provider/core/helpers/app_helper.dart';
+import 'package:taskora_provider/core/router/routes.dart';
 import 'package:taskora_provider/core/theme/app_colors.dart';
 import 'package:taskora_provider/core/theme/app_text_styles.dart';
 import 'package:taskora_provider/features/main/home/data/models/order_model.dart';
@@ -205,9 +206,9 @@ class OrderItem extends StatelessWidget {
           Align(
             alignment: Alignment.centerLeft,
             child: ElevatedButton(
-              onPressed: order.status == 'pending' && order.id != null
+              onPressed: order.status == 'pending' && order.type == "subscription_order" && order.id != null
                   ? () => _showOrderDialog(context)
-                  : null,
+                  : () => context.pushNamed(Routes.orderDetails, arguments: order.id),
               style: ElevatedButton.styleFrom(
                 backgroundColor: AppColors.primary,
                 shape: RoundedRectangleBorder(
@@ -219,7 +220,7 @@ class OrderItem extends StatelessWidget {
                 disabledBackgroundColor: AppColors.grey.shade300,
               ),
               child: Text(
-                order.status == 'pending'
+                order.status == 'pending' && order.type == "subscription_order"
                     ? context.tr.schedule
                     : context.tr.follow_up_on_the_order,
                 style: CustomTextStyle.kTextStyleF10.copyWith(

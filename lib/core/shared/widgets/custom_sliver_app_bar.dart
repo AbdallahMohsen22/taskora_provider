@@ -56,7 +56,7 @@ class CustomSliverAppBar extends StatelessWidget {
             children: [
               GestureDetector(
                 onTap: () {
-                  context.pushNamed(Routes.cart);
+                  //context.pushNamed(Routes.cart);
                 },
                 child: SvgPicture.asset(Assets.svgsCart),
               ),

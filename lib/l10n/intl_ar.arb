@@ -724,5 +724,10 @@
   "complete_order": "اكمال الطلب",
   "accepted": "تم قبول الطلب",
   "rejected": "تم رفض الطلب",
+  "retry": "اعد المحاولة",
+  "cash": "كاش",
+  "additional_services": "خدمات اضافية",
+  "price_per_service": "سعر الخدمة",
+  "discount": "الخصم",
   "please_select_location_and_enter_address": "الرجاء اختيار الموقع وادخال العنوان"
 }

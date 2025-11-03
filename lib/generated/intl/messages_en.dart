@@ -118,6 +118,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Additional detergents"),
         "additionalNotes":
             MessageLookupByLibrary.simpleMessage("Additional notes"),
+        "additional_services":
+            MessageLookupByLibrary.simpleMessage("Additional services"),
         "address": MessageLookupByLibrary.simpleMessage("Address"),
         "address_location":
             MessageLookupByLibrary.simpleMessage("Address Location"),
@@ -232,6 +234,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "cars": MessageLookupByLibrary.simpleMessage("Cars"),
         "cars_wash": MessageLookupByLibrary.simpleMessage("Cars Wash"),
         "cart": MessageLookupByLibrary.simpleMessage("Cart"),
+        "cash": MessageLookupByLibrary.simpleMessage("Cash"),
         "cashOnDelivery":
             MessageLookupByLibrary.simpleMessage("Cash on Delivery"),
         "categories_carpentry":
@@ -330,6 +333,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "details": MessageLookupByLibrary.simpleMessage("Details"),
         "didNotReceiveTheCode": MessageLookupByLibrary.simpleMessage(
             "Didn\'t receive the code? Contact us now."),
+        "discount": MessageLookupByLibrary.simpleMessage("Discount"),
         "discount23": MessageLookupByLibrary.simpleMessage("Discount 23%"),
         "do_you_want_send": MessageLookupByLibrary.simpleMessage(
             "Do you want to send money to"),
@@ -737,6 +741,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Price after inspection"),
         "price_approved": MessageLookupByLibrary.simpleMessage(
             "The price has been approved by the client."),
+        "price_per_service":
+            MessageLookupByLibrary.simpleMessage("Price per service"),
         "price_quality_ratio":
             MessageLookupByLibrary.simpleMessage("Price-Quality Ratio"),
         "price_vs_quality":
@@ -797,6 +803,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "resendOtp": MessageLookupByLibrary.simpleMessage("Resend OTP"),
         "reserve_price": MessageLookupByLibrary.simpleMessage("Reserve Price"),
         "retailPrice": MessageLookupByLibrary.simpleMessage("Retail price"),
+        "retry": MessageLookupByLibrary.simpleMessage("Retry"),
         "returnToHome": MessageLookupByLibrary.simpleMessage("Return to home"),
         "review": MessageLookupByLibrary.simpleMessage("Review"),
         "reviewOrder": MessageLookupByLibrary.simpleMessage("Review Order"),

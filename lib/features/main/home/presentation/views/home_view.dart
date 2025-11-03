@@ -27,57 +27,57 @@ class _HomeViewState extends State<HomeView> {
   @override
   void initState() {
     super.initState();
-    Future.delayed(const Duration(seconds: 5), () {
-      if (mounted) {
-        _showOrderDialog(
-          const OrderModel(
-            customerName: "محمد سالم",
-            phone: "+966 50 123 4567",
-            address:
-                "شارع الروضه، حي الياسمين، الرياض 13525، المملكة العربية السعودية",
-            distance: 3.5,
-            time: "10:00 AM",
-            price: 50,
-          ),
-        );
-      }
-    });
+    // Future.delayed(const Duration(seconds: 5), () {
+    //   if (mounted) {
+    //     _showOrderDialog(
+    //       const OrderModel(
+    //         customerName: "محمد سالم",
+    //         phone: "+966 50 123 4567",
+    //         address:
+    //             "شارع الروضه، حي الياسمين، الرياض 13525، المملكة العربية السعودية",
+    //         distance: 3.5,
+    //         time: "10:00 AM",
+    //         price: 50,
+    //       ),
+    //     );
+    //   }
+    // });
   }
 
-  void _showOrderDialog(OrderModel order) {
-    showDialog(
-      context: context,
-      barrierDismissible: false,
-      builder: (context) {
-        return OrderDialog(
-          order: order,
-          onAccept: () {
-            context.pop(true);
-            setState(() {
-              hasOrder = true;
-              currentOrder = order;
-            });
-            context.pushNamed(Routes.orderDetails, arguments: currentOrder);
-          },
-          onReject: () {
-            context.pop(true);
-            setState(() {
-              hasOrder = false;
-              currentOrder = null;
-            });
-          },
-          onSchedule: () {
-            context.pop(true);
-            pickDate(
-              selectedDate: selectedDate ?? DateTime.now(),
-              context: context,
-              dateController: dateController,
-            );
-          },
-        );
-      },
-    );
-  }
+  // void _showOrderDialog(OrderModel order) {
+  //   showDialog(
+  //     context: context,
+  //     barrierDismissible: false,
+  //     builder: (context) {
+  //       return OrderDialog(
+  //         order: order,
+  //         onAccept: () {
+  //           context.pop(true);
+  //           setState(() {
+  //             hasOrder = true;
+  //             currentOrder = order;
+  //           });
+  //           context.pushNamed(Routes.orderDetails, arguments: currentOrder);
+  //         },
+  //         onReject: () {
+  //           context.pop(true);
+  //           setState(() {
+  //             hasOrder = false;
+  //             currentOrder = null;
+  //           });
+  //         },
+  //         onSchedule: () {
+  //           context.pop(true);
+  //           pickDate(
+  //             selectedDate: selectedDate ?? DateTime.now(),
+  //             context: context,
+  //             dateController: dateController,
+  //           );
+  //         },
+  //       );
+  //     },
+  //   );
+  // }
 
   @override
   Widget build(BuildContext context) {

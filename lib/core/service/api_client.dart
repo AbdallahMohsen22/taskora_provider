@@ -16,6 +16,7 @@ import 'package:taskora_provider/features/main/orders/data/models/get_all_orders
 import 'package:taskora_provider/features/main/orders/data/models/schedule_order_response_model.dart';
 import 'package:taskora_provider/features/notifications/data/models/update_fcm_token_request_model.dart';
 import 'package:taskora_provider/features/notifications/data/models/update_fcm_token_response_model.dart';
+import 'package:taskora_provider/features/order_details/data/models/order_details_response_model.dart';
 import 'package:taskora_provider/features/pages/data/models/about_response_model.dart';
 import 'package:taskora_provider/features/pages/data/models/contact_us_response_model.dart';
 import 'package:taskora_provider/features/pages/data/models/faq_response_model.dart';
@@ -91,4 +92,9 @@ abstract class ApiClient {
   Future<ScheduleOrderResponseModel> scheduleOrder(
     @Body() Map<String, dynamic> dates,
   );
+
+  @GET(ApiConstants.orderDetailsEndPoint)
+  Future<OrderDetailsResponseModel> orderDetails(
+      @Path("orderId") int orderId,
+      );
 }

@@ -1,0 +1,228 @@
+import 'package:json_annotation/json_annotation.dart';
+
+part 'order_details_response_model.g.dart';
+
+@JsonSerializable()
+class OrderDetailsResponseModel {
+  final bool? success;
+  final String? message;
+  final OrderDetailsData? data;
+
+  OrderDetailsResponseModel({
+    this.success,
+    this.message,
+    this.data,
+  });
+
+  factory OrderDetailsResponseModel.fromJson(Map<String, dynamic> json) =>
+      _$OrderDetailsResponseModelFromJson(json);
+
+  Map<String, dynamic> toJson() => _$OrderDetailsResponseModelToJson(this);
+}
+
+@JsonSerializable()
+class OrderDetailsData {
+  final int? id;
+  @JsonKey(name: 'order_number')
+  final int? orderNumber;
+  @JsonKey(name: 'is_paid')
+  final int? isPaid;
+  @JsonKey(name: 'is_scheduled')
+  final int? isScheduled;
+  @JsonKey(name: 'start_date')
+  final String? startDate;
+  @JsonKey(name: 'end_date')
+  final String? endDate;
+  @JsonKey(name: 'service_id')
+  final int? serviceId;
+  @JsonKey(name: 'branch_id')
+  final int? branchId;
+  @JsonKey(name: 'technician_id')
+  final int? technicianId;
+  @JsonKey(name: 'user_id')
+  final int? userId;
+  final String? status;
+  final String? type;
+  @JsonKey(name: 'created_at')
+  final String? createdAt;
+  @JsonKey(name: 'updated_at')
+  final String? updatedAt;
+  @JsonKey(name: 'order_details_attributes_value')
+  final List<dynamic>? orderDetailsAttributesValue;
+  final Service? service;
+  @JsonKey(name: 'additional_services')
+  final List<OrderDetailsAdditionalService>? additionalServices;
+  final dynamic branch;
+  final dynamic technician;
+  final OrderDetails? details;
+
+  OrderDetailsData({
+    this.id,
+    this.orderNumber,
+    this.isPaid,
+    this.isScheduled,
+    this.startDate,
+    this.endDate,
+    this.serviceId,
+    this.branchId,
+    this.technicianId,
+    this.userId,
+    this.status,
+    this.type,
+    this.createdAt,
+    this.updatedAt,
+    this.orderDetailsAttributesValue,
+    this.service,
+    this.additionalServices,
+    this.branch,
+    this.technician,
+    this.details,
+  });
+
+  factory OrderDetailsData.fromJson(Map<String, dynamic> json) =>
+      _$OrderDetailsDataFromJson(json);
+
+  Map<String, dynamic> toJson() => _$OrderDetailsDataToJson(this);
+}
+
+@JsonSerializable()
+class Service {
+  @JsonKey(name: 'name_ar')
+  final String? nameAr;
+  @JsonKey(name: 'name_en')
+  final String? nameEn;
+  final int? id;
+
+  Service({
+    this.nameAr,
+    this.nameEn,
+    this.id,
+  });
+
+  factory Service.fromJson(Map<String, dynamic> json) =>
+      _$ServiceFromJson(json);
+
+  Map<String, dynamic> toJson() => _$ServiceToJson(this);
+}
+
+@JsonSerializable()
+class OrderDetailsAdditionalService {
+  @JsonKey(name: 'name_ar')
+  final String? nameAr;
+  @JsonKey(name: 'name_en')
+  final String? nameEn;
+  final int? id;
+  final OrderDetailsAdditionalServicePivot? pivot;
+
+  OrderDetailsAdditionalService({
+    this.nameAr,
+    this.nameEn,
+    this.id,
+    this.pivot,
+  });
+
+  factory OrderDetailsAdditionalService.fromJson(Map<String, dynamic> json) =>
+      _$OrderDetailsAdditionalServiceFromJson(json);
+
+  Map<String, dynamic> toJson() => _$OrderDetailsAdditionalServiceToJson(this);
+}
+
+@JsonSerializable()
+class OrderDetailsAdditionalServicePivot {
+  @JsonKey(name: 'order_id')
+  final int? orderId;
+  @JsonKey(name: 'additional_service_id')
+  final int? additionalServiceId;
+  final int? quantity;
+  @JsonKey(name: 'price_per_item')
+  final String? pricePerItem;
+
+  OrderDetailsAdditionalServicePivot({
+    this.orderId,
+    this.additionalServiceId,
+    this.quantity,
+    this.pricePerItem,
+  });
+
+  factory OrderDetailsAdditionalServicePivot.fromJson(Map<String, dynamic> json) => _$OrderDetailsAdditionalServicePivotFromJson(json);
+
+  Map<String, dynamic> toJson() => _$OrderDetailsAdditionalServicePivotToJson(this);
+}
+
+// @JsonSerializable()
+// class Branch {
+//   // Since branch is null in the JSON, we'll keep it minimal
+//   final int? id;
+//   final String? name;
+//   final String? address;
+//
+//   Branch({
+//     this.id,
+//     this.name,
+//     this.address,
+//   });
+//
+//   factory Branch.fromJson(Map<String, dynamic> json) => _$BranchFromJson(json);
+//
+//   Map<String, dynamic> toJson() => _$BranchToJson(this);
+// }
+//
+// @JsonSerializable()
+// class Technician {
+//   // Since technician is null in the JSON, we'll keep it minimal
+//   final int? id;
+//   final String? name;
+//   final String? email;
+//
+//   Technician({
+//     this.id,
+//     this.name,
+//     this.email,
+//   });
+//
+//   factory Technician.fromJson(Map<String, dynamic> json) =>
+//       _$TechnicianFromJson(json);
+//
+//   Map<String, dynamic> toJson() => _$TechnicianToJson(this);
+// }
+
+@JsonSerializable()
+class OrderDetails {
+  final int? id;
+  @JsonKey(name: 'item_number')
+  final int? itemNumber;
+  @JsonKey(name: 'discount_value')
+  final double? discountValue;
+  @JsonKey(name: 'added_value')
+  final double? addedValue;
+  @JsonKey(name: 'price_per_service')
+  final String? pricePerService;
+  @JsonKey(name: 'sub_total_price')
+  final String? subTotalPrice;
+  @JsonKey(name: 'total_price')
+  final String? totalPrice;
+  @JsonKey(name: 'accept_price')
+  final String? acceptPrice;
+  @JsonKey(name: 'payment_method')
+  final String? paymentMethod;
+  @JsonKey(name: 'order_id')
+  final int? orderId;
+
+  OrderDetails({
+    this.id,
+    this.itemNumber,
+    this.discountValue,
+    this.addedValue,
+    this.pricePerService,
+    this.subTotalPrice,
+    this.totalPrice,
+    this.acceptPrice,
+    this.paymentMethod,
+    this.orderId,
+  });
+
+  factory OrderDetails.fromJson(Map<String, dynamic> json) =>
+      _$OrderDetailsFromJson(json);
+
+  Map<String, dynamic> toJson() => _$OrderDetailsToJson(this);
+}

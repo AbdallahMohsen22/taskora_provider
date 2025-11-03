@@ -18,6 +18,8 @@ import 'package:taskora_provider/features/location/presentation/cubits/location_
 import 'package:taskora_provider/features/main/home/presentation/cubits/statistics_cubit.dart';
 import 'package:taskora_provider/features/main/orders/data/repositories/orders_repository.dart';
 import 'package:taskora_provider/features/main/orders/presentation/cubits/orders_cubit.dart';
+import 'package:taskora_provider/features/order_details/data/repositories/order_details_repository.dart';
+import 'package:taskora_provider/features/order_details/presentation/cubits/order_details_cubit.dart';
 import 'package:taskora_provider/features/pages/data/repositories/pages_repository_impl.dart';
 import 'package:taskora_provider/features/pages/domain/repositories/pages_repository.dart';
 import 'package:taskora_provider/features/pages/presentation/cubits/about_cubit.dart';
@@ -46,7 +48,6 @@ abstract class AppModule {
 
   @lazySingleton
   LocationUpdateService get locationUpdateService => LocationUpdateService();
-
 
   /// <!------ Language Cubit ------->
   @injectable
@@ -83,6 +84,15 @@ abstract class AppModule {
 
   @injectable
   OrdersCubit get ordersCubit => OrdersCubit(di<OrdersRepository>());
+
+  /// <!------ Order Details ------->
+  @factoryMethod
+  OrderDetailsRepository getOrderDetailsRepository(ApiClient apiClient) =>
+      OrderDetailsRepository(apiClient);
+
+  @injectable
+  OrderDetailsCubit get orderDetailsCubit =>
+      OrderDetailsCubit(di<OrderDetailsRepository>());
 
   /// <!------ Pages ------->
   @lazySingleton

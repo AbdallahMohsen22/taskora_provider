@@ -17,9 +17,11 @@ import 'package:taskora_provider/features/main/settings/presentation/views/priva
 import 'package:taskora_provider/features/main/settings/presentation/views/technical_support_view.dart';
 import 'package:taskora_provider/features/main/wallet/presentation/views/send_money_view.dart';
 import 'package:taskora_provider/features/nav_bar/nav_bar.dart';
+import 'package:taskora_provider/features/order_details/presentation/cubits/order_details_cubit.dart';
 import 'package:taskora_provider/features/order_details/presentation/views/order_details_view.dart';
 import 'package:taskora_provider/features/pages/presentation/cubits/about_cubit.dart';
 import 'package:taskora_provider/features/pages/presentation/cubits/contact_us_cubit.dart';
+import 'package:taskora_provider/features/pages/presentation/cubits/privacy_policy_cubit.dart';
 import 'package:taskora_provider/main_view.dart';
 import 'package:universal_platform/universal_platform.dart';
 
@@ -77,7 +79,14 @@ class AppRouters {
         );
 
       case Routes.privacyPolicy:
-        return _buildRoute(const PrivacyPolicyView(), isIOS, settings);
+        return _buildRoute(
+          BlocProvider(
+            create: (context) => di<PrivacyPolicyCubit>()..getPrivacyPolicy(),
+            child: const PrivacyPolicyView(),
+          ),
+          isIOS,
+          settings,
+        );
 
       case Routes.technicalSupport:
         return _buildRoute(
@@ -92,7 +101,31 @@ class AppRouters {
       case Routes.sendMoney:
         return _buildRoute(const SendMoneyView(), isIOS, settings);
       case Routes.orderDetails:
-        return _buildRoute(const OrderDetailsView(), isIOS, settings);
+        // Handle both int and String orderId arguments
+        int? orderId;
+        final args = settings.arguments;
+        if (args is int) {
+          orderId = args;
+        } else if (args is String) {
+          orderId = int.tryParse(args);
+        } else {
+          orderId = args as int?;
+        }
+
+        if (orderId == null) {
+          return null;
+        }
+
+        final finalOrderId = orderId;
+        return _buildRoute(
+          BlocProvider(
+            create: (context) =>
+                di<OrderDetailsCubit>()..getOrderDetails(finalOrderId),
+            child: OrderDetailsView(orderId: finalOrderId),
+          ),
+          isIOS,
+          settings,
+        );
 
       default:
         return null;

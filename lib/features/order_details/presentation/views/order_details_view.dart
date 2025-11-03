@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:taskora_provider/core/extensions/context_extensions.dart';
 import 'package:taskora_provider/core/helpers/location_provider.dart';
@@ -8,113 +9,152 @@ import 'package:taskora_provider/core/shared/widgets/gaps.dart';
 import 'package:taskora_provider/core/shared/widgets/help_us_improve_our_services_dialog.dart';
 import 'package:taskora_provider/core/theme/app_colors.dart';
 import 'package:taskora_provider/core/utils/dimensions.dart';
-import 'package:taskora_provider/features/main/home/data/models/order_model.dart';
+import 'package:taskora_provider/features/order_details/presentation/cubits/order_details_cubit.dart';
+import 'package:taskora_provider/features/order_details/presentation/cubits/order_details_state.dart';
 import 'package:taskora_provider/features/order_details/presentation/widgets/order_details_widget.dart';
 import 'package:taskora_provider/features/order_details/presentation/widgets/service_pricing_section.dart';
 import 'package:taskora_provider/features/order_details/presentation/widgets/total_service_container.dart';
 import 'package:taskora_provider/features/order_details/presentation/widgets/tracking_order_status_container.dart';
 
-class OrderDetailsView extends StatefulWidget {
-  const OrderDetailsView({super.key});
+class OrderDetailsView extends StatelessWidget {
+  const OrderDetailsView({required this.orderId, super.key});
 
-  @override
-  State<OrderDetailsView> createState() => _OrderDetailsViewState();
-}
+  final int orderId;
 
-class _OrderDetailsViewState extends State<OrderDetailsView> {
-  int currentTrackingStep = 0;
+  /// Maps order status to tracking step
+  /// 0: pending - waiting for order confirmation
+  /// 1: accepted - order confirmed, technician on the way
+  /// 2: in_progress - technician is checking, waiting for service pricing
+  /// 3: completed - price approved, order completed
+  int _getTrackingStepFromStatus(
+    String? status,
+    int? isScheduled,
+    int? isPaid,
+  ) {
+    if (status == null) return 0;
 
-  @override
-  void initState() {
-    super.initState();
-    Future.delayed(const Duration(seconds: 4), () {
-      if (mounted) {
-        setState(() {
-          currentTrackingStep = 1;
-        });
-      }
-    });
-    Future.delayed(const Duration(seconds: 10), () {
-      if (mounted) {
-        setState(() {
-          currentTrackingStep = 2;
-        });
-      }
-    });
-    Future.delayed(const Duration(seconds: 14), () {
-      if (mounted) {
-        setState(() {
-          currentTrackingStep = 3;
-        });
-      }
-    });
+    switch (status.toLowerCase()) {
+      case 'pending':
+        return 0;
+      case 'accepted':
+        return isScheduled == 1 ? 1 : 0;
+      case 'in_progress':
+      case 'in-progress':
+        return 2;
+      case 'completed':
+      case 'done':
+      case 'finished':
+        return 3;
+      default:
+        return 0;
+    }
   }
 
   @override
   Widget build(BuildContext context) {
-    final order = ModalRoute.of(context)!.settings.arguments! as OrderModel;
     return Scaffold(
       body: SafeArea(
-        child: Stack(
-          children: [
-            CustomScrollView(
-              slivers: [
-                CustomSliverAppBar(
-                  locationFuture: LocationProvider.getLocation(),
-                ),
-                SliverToBoxAdapter(
-                  child: Padding(
-                    padding: EdgeInsets.symmetric(horizontal: Dimensions.p16.w),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        hGap30,
-                        TrackingOrderStatusContainer(
-                          currentTrackingStep: currentTrackingStep,
-                        ),
-                        if (currentTrackingStep == 2)
-                          const ServicePricingSection(),
-                        hGap20,
-                        const OrderDetailsWidget(),
-                        hGap20,
-                        if (currentTrackingStep != 3)
-                          TextButton(
-                            onPressed: () {
-                              context.pushNamedAndRemoveUntil(
-                                Routes.navBar,
-                                predicate: (route) => false,
-                              );
-                            },
-                            child: Text(context.tr.cancel_order),
-                          ),
-                        if (currentTrackingStep == 3)
-                          const TotalServiceContainer(),
-                        hGap35,
-                        if (currentTrackingStep == 3)
-                          TextButton(
-                            style: const ButtonStyle(
-                              foregroundColor: WidgetStatePropertyAll(
-                                AppColors.success,
-                              ),
-                            ),
-                            onPressed: () {
-                              showDialog(
-                                barrierDismissible: false,
-                                context: context,
-                                builder: (context) =>
-                                    const HelpUsImproveOurServicesDialog(),
-                              );
-                            },
-                            child: Text(context.tr.customer_rating),
-                          ),
-                        hGap35,
-                      ],
+        child: BlocBuilder<OrderDetailsCubit, OrderDetailsState>(
+          builder: (context, state) {
+            return state.when(
+              initial: () => const Center(child: CircularProgressIndicator()),
+              loading: () => const Center(child: CircularProgressIndicator()),
+              success: (orderDetails) {
+                final currentTrackingStep = _getTrackingStepFromStatus(
+                  orderDetails.status,
+                  orderDetails.isScheduled,
+                  orderDetails.isPaid,
+                );
+
+                return CustomScrollView(
+                  slivers: [
+                    CustomSliverAppBar(
+                      locationFuture: LocationProvider.getLocation(),
                     ),
-                  ),
+                    SliverToBoxAdapter(
+                      child: Padding(
+                        padding: EdgeInsets.symmetric(
+                          horizontal: Dimensions.p16.w,
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            hGap30,
+                            TrackingOrderStatusContainer(
+                              currentTrackingStep: currentTrackingStep,
+                            ),
+                            if (currentTrackingStep == 2)
+                              ServicePricingSection(
+                                orderDetails: orderDetails,
+                              ),
+                            hGap20,
+                            OrderDetailsWidget(
+                              orderDetails: orderDetails,
+                            ),
+                            hGap20,
+                            if (currentTrackingStep != 3)
+                              TextButton(
+                                onPressed: () {
+                                  context.pushNamedAndRemoveUntil(
+                                    Routes.navBar,
+                                    predicate: (route) => false,
+                                  );
+                                },
+                                child: Text(context.tr.cancel_order),
+                              ),
+                            if (currentTrackingStep == 3)
+                              TotalServiceContainer(
+                                orderDetails: orderDetails,
+                              ),
+                            hGap35,
+                            if (currentTrackingStep == 3)
+                              TextButton(
+                                style: const ButtonStyle(
+                                  foregroundColor: WidgetStatePropertyAll(
+                                    AppColors.success,
+                                  ),
+                                ),
+                                onPressed: () {
+                                  showDialog(
+                                    barrierDismissible: false,
+                                    context: context,
+                                    builder: (context) =>
+                                        const HelpUsImproveOurServicesDialog(),
+                                  );
+                                },
+                                child: Text(context.tr.customer_rating),
+                              ),
+                            hGap35,
+                          ],
+                        ),
+                      ),
+                    ),
+                  ],
+                );
+              },
+              error: (message) => Center(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(
+                      message,
+                      style: const TextStyle(color: Colors.red),
+                      textAlign: TextAlign.center,
+                    ),
+                    const SizedBox(height: 16),
+                    ElevatedButton(
+                      onPressed: () {
+                        context.read<OrderDetailsCubit>().getOrderDetails(
+                          orderId,
+                        );
+                      },
+                      child: Text(context.tr.retry ?? 'Retry'),
+                    ),
+                  ],
                 ),
-              ],
-            ),
-          ],
+              ),
+            );
+          },
         ),
       ),
     );

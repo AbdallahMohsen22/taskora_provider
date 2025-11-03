@@ -36,6 +36,8 @@ class ApiConstants {
   /// Orders
   static const getAllOrdersEndPoint = "v1/technicians/orders";
   static const scheduleOrderEndPoint = "v1/subscriptions/orders/schedule";
-
+  static const orderDetailsEndPoint = "v1/orders/{orderId}";
+  static const setPriceEndPoint = "v1/technicians/orders/{orderId}/set-price";
+  static const changeStatusEndPoint = "v1/technicians/orders/{orderId}/change-status/{orderStatus}"; /// pending, accepted, cancelled, completed, technician_inspected, price_set
 
 }

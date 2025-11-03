@@ -115,6 +115,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("منظفات إضافية"),
         "additionalNotes":
             MessageLookupByLibrary.simpleMessage("ملاحظات إضافية"),
+        "additional_services":
+            MessageLookupByLibrary.simpleMessage("خدمات اضافية"),
         "address": MessageLookupByLibrary.simpleMessage("العنوان"),
         "address_location": MessageLookupByLibrary.simpleMessage("عنوان موقع"),
         "advantages": MessageLookupByLibrary.simpleMessage("المميزات"),
@@ -219,6 +221,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "cars": MessageLookupByLibrary.simpleMessage("سيارات"),
         "cars_wash": MessageLookupByLibrary.simpleMessage("غسيل السيارات"),
         "cart": MessageLookupByLibrary.simpleMessage("السلة"),
+        "cash": MessageLookupByLibrary.simpleMessage("كاش"),
         "cashOnDelivery":
             MessageLookupByLibrary.simpleMessage("الدفع عند الاستلام"),
         "categories_carpentry": MessageLookupByLibrary.simpleMessage("نجارة"),
@@ -309,6 +312,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "details": MessageLookupByLibrary.simpleMessage("تفاصيل"),
         "didNotReceiveTheCode": MessageLookupByLibrary.simpleMessage(
             "لم يصلك الرمز؟ قم بالتواصل الان"),
+        "discount": MessageLookupByLibrary.simpleMessage("الخصم"),
         "discount23": MessageLookupByLibrary.simpleMessage("خصم 23 %"),
         "do_you_want_send":
             MessageLookupByLibrary.simpleMessage("هل تريد ارسال النقود الى"),
@@ -704,6 +708,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("السعر الخدمة بعد المعاينة"),
         "price_approved": MessageLookupByLibrary.simpleMessage(
             "تمت الموافقة على السعر من جهة العميل"),
+        "price_per_service": MessageLookupByLibrary.simpleMessage("سعر الخدمة"),
         "price_quality_ratio":
             MessageLookupByLibrary.simpleMessage("السعر مقابل الجودة"),
         "price_vs_quality":
@@ -760,6 +765,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "resendOtp": MessageLookupByLibrary.simpleMessage("اعادة ارسال الكود"),
         "reserve_price": MessageLookupByLibrary.simpleMessage("الحد الأدنى"),
         "retailPrice": MessageLookupByLibrary.simpleMessage("سعر التجزئة"),
+        "retry": MessageLookupByLibrary.simpleMessage("اعد المحاولة"),
         "returnToHome":
             MessageLookupByLibrary.simpleMessage("العودة إلى الصفحة الرئيسية"),
         "review": MessageLookupByLibrary.simpleMessage("تقييم"),

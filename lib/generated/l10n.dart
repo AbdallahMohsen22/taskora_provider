@@ -6645,6 +6645,56 @@ class S {
     );
   }
 
+  /// `Retry`
+  String get retry {
+    return Intl.message(
+      'Retry',
+      name: 'retry',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Cash`
+  String get cash {
+    return Intl.message(
+      'Cash',
+      name: 'cash',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Additional services`
+  String get additional_services {
+    return Intl.message(
+      'Additional services',
+      name: 'additional_services',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Price per service`
+  String get price_per_service {
+    return Intl.message(
+      'Price per service',
+      name: 'price_per_service',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Discount`
+  String get discount {
+    return Intl.message(
+      'Discount',
+      name: 'discount',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Please select location and enter address`
   String get please_select_location_and_enter_address {
     return Intl.message(

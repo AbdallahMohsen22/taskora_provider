@@ -56,6 +56,10 @@ import 'package:taskora_provider/features/notifications/data/repositories/fcm_to
     as _i637;
 import 'package:taskora_provider/features/notifications/presentation/cubits/fcm_token_cubit.dart'
     as _i330;
+import 'package:taskora_provider/features/order_details/data/repositories/order_details_repository.dart'
+    as _i89;
+import 'package:taskora_provider/features/order_details/presentation/cubits/order_details_cubit.dart'
+    as _i677;
 import 'package:taskora_provider/features/pages/domain/repositories/pages_repository.dart'
     as _i406;
 import 'package:taskora_provider/features/pages/presentation/cubits/about_cubit.dart'
@@ -93,6 +97,7 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i755.SlidersCubit>(() => appModule.slidersCubit);
     gh.factory<_i465.StatisticsCubit>(() => appModule.statisticsCubit);
     gh.factory<_i663.OrdersCubit>(() => appModule.ordersCubit);
+    gh.factory<_i677.OrderDetailsCubit>(() => appModule.orderDetailsCubit);
     gh.factory<_i564.AboutCubit>(() => appModule.aboutCubit);
     gh.factory<_i599.PrivacyPolicyCubit>(() => appModule.privacyPolicyCubit);
     gh.factory<_i411.FaqCubit>(() => appModule.faqCubit);
@@ -129,6 +134,8 @@ extension GetItInjectableX on _i174.GetIt {
         () => _i16.SlidersRepository(gh<_i785.ApiClient>()));
     gh.factory<_i760.StatisticsRepository>(
         () => _i760.StatisticsRepository(gh<_i785.ApiClient>()));
+    gh.factory<_i89.OrderDetailsRepository>(
+        () => appModule.getOrderDetailsRepository(gh<_i785.ApiClient>()));
     gh.factory<_i330.FcmTokenCubit>(
         () => _i330.FcmTokenCubit(gh<_i637.FcmTokenRepository>()));
     gh.factory<_i981.OrdersRepository>(() => appModule.getOrdersRepository(
