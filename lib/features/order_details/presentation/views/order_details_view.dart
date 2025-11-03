@@ -24,7 +24,7 @@ class OrderDetailsView extends StatelessWidget {
   /// Maps order status to tracking step
   /// 0: pending - waiting for order confirmation
   /// 1: accepted - order confirmed, technician on the way
-  /// 2: in_progress - technician is checking, waiting for service pricing
+  /// 2: technician_inspected, price_set - technician is checking, waiting for service pricing
   /// 3: completed - price approved, order completed
   int _getTrackingStepFromStatus(
     String? status,
@@ -38,6 +38,8 @@ class OrderDetailsView extends StatelessWidget {
         return 0;
       case 'accepted':
         return isScheduled == 1 ? 1 : 0;
+      case 'technician_inspected':
+      case 'price_set':
       case 'in_progress':
       case 'in-progress':
         return 2;
@@ -45,6 +47,8 @@ class OrderDetailsView extends StatelessWidget {
       case 'done':
       case 'finished':
         return 3;
+      case 'cancelled':
+        return 0; // Cancelled orders stay at initial step
       default:
         return 0;
     }

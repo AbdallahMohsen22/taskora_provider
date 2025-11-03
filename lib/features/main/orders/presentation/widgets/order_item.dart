@@ -63,19 +63,11 @@ class OrderItem extends StatelessWidget {
                   vertical: 8.h,
                 ),
                 decoration: BoxDecoration(
-                  color: order.status == 'pending'
-                      ? AppColors.grey.shade300
-                      : order.status == 'accepted'
-                      ? Colors.green.shade300
-                      : Colors.red.shade300,
+                  color: getOrderStatusColor(order.status ?? 'pending'),
                   borderRadius: BorderRadius.circular(5.r),
                 ),
                 child: Text(
-                  order.status == 'pending'
-                      ? context.tr.waiting_pricing
-                      : order.status == "accepted"
-                      ? 'Accepted'
-                      : 'Rejected',
+                  getOrderStatusText(context, order.status ?? 'pending'),
                   style: CustomTextStyle.kTextStyleF10.copyWith(
                     fontWeight: FontWeight.w400,
                     color: AppColors.white,

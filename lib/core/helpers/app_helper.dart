@@ -3,6 +3,7 @@ import 'dart:collection';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:taskora_provider/core/extensions/date_extensions.dart';
+import 'package:taskora_provider/core/theme/app_colors.dart';
 
 bool isEnglish() {
   if (Intl.getCurrentLocale() == 'en') {
@@ -138,9 +139,19 @@ String getCurrentMethodName() {
 }
 
 String getOrderStatusText(BuildContext context, String status) {
-  switch (status) {
+  switch (status.toLowerCase()) {
     case 'pending':
       return isEnglish() ? 'Pending' : 'قيد الانتظار';
+    case 'accepted':
+      return isEnglish() ? 'Accepted' : 'مقبول';
+    case 'cancelled':
+      return isEnglish() ? 'Cancelled' : 'ملغي';
+    case 'completed':
+      return isEnglish() ? 'Completed' : 'مكتمل';
+    case 'technician_inspected':
+      return isEnglish() ? 'Technician Inspected' : 'تم فحصه من قبل الفني';
+    case 'price_set':
+      return isEnglish() ? 'Price Set' : 'تم تحديد السعر';
     case 'representative_on_the_way':
       return isEnglish() ? 'Representative on the way' : 'المندوب في الطريق';
     case 'order_in_way':
@@ -149,10 +160,27 @@ String getOrderStatusText(BuildContext context, String status) {
       return isEnglish() ? 'Washing started' : 'بدأ الغسيل';
     case 'deliveried':
       return isEnglish() ? 'Delivered' : 'تم التوصيل';
-    case 'cancelled':
-      return isEnglish() ? 'Cancelled' : 'ملغي';
     default:
       return isEnglish() ? 'Unknown' : 'غير معروف';
+  }
+}
+
+Color getOrderStatusColor(String status) {
+  switch (status.toLowerCase()) {
+    case 'pending':
+      return AppColors.pendingOrange; // Orange for pending
+    case 'accepted':
+      return AppColors.success.shade500; // Green for accepted
+    case 'cancelled':
+      return AppColors.error.shade500; // Red for cancelled
+    case 'completed':
+      return AppColors.success.shade600; // Dark green for completed
+    case 'technician_inspected':
+      return AppColors.primary.shade500; // Blue for inspected
+    case 'price_set':
+      return AppColors.secondary.shade500; // Orange for price set
+    default:
+      return AppColors.grey.shade300; // Grey for unknown
   }
 }
 
