@@ -65,7 +65,8 @@ class OrderDetailsWidget extends StatelessWidget {
             ),
           ),
           hGap15,
-          // Order Number
+
+          /// Order Number
           if (orderDetails.orderNumber != null)
             _buildDetailRow(
               context,
@@ -73,16 +74,22 @@ class OrderDetailsWidget extends StatelessWidget {
               label: context.tr.request_number,
               value: '#${orderDetails.orderNumber}',
             ),
+          verticalSpace(12),
+
           if (orderDetails.orderNumber != null) horizontalSpace(12),
-          // Service Name
+
+          /// Service Name
           _buildDetailRow(
             context,
             icon: Assets.svgsService,
             label: context.tr.services,
             value: _getServiceName(context),
           ),
+          verticalSpace(12),
+
           if (orderDetails.startDate != null) horizontalSpace(12),
-          // Start Date/Time
+
+          /// Start Date/Time
           if (orderDetails.startDate != null)
             _buildDetailRow(
               context,
@@ -90,26 +97,32 @@ class OrderDetailsWidget extends StatelessWidget {
               label: context.tr.date,
               value: _formatDateTime(orderDetails.startDate),
             ),
+          verticalSpace(12),
+
           if (orderDetails.endDate != null) horizontalSpace(12),
-          // End Date/Time
+
+          /// End Date/Time
           if (orderDetails.endDate != null)
             _buildDetailRow(
               context,
               icon: Assets.svgsTime,
-              label: context.tr.end_date ?? 'End Date',
+              label: context.tr.end_date,
               value: _formatDateTime(orderDetails.endDate),
             ),
-          // Additional Services
+          verticalSpace(12),
+
+          /// Additional Services
           if (orderDetails.additionalServices != null &&
               orderDetails.additionalServices!.isNotEmpty) ...[
             horizontalSpace(12),
             _buildDetailRow(
               context,
               icon: Assets.svgsService,
-              label: context.tr.additional_services ?? 'Additional Services',
+              label: context.tr.additional_services,
               value:
                   '${orderDetails.additionalServices!.length} ${context.tr.service}',
             ),
+            verticalSpace(12),
           ],
         ],
       ),

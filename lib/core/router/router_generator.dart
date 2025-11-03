@@ -3,7 +3,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:taskora_provider/core/dependency_injection/injector.dart';
 import 'package:taskora_provider/core/router/routes.dart';
+import 'package:taskora_provider/core/shared/cubits/user_cubit/user_cubit.dart';
 import 'package:taskora_provider/features/auth/login/presentation/pages/login_view.dart';
+import 'package:taskora_provider/features/auth/profile/data/repositories/profile_repository.dart';
+import 'package:taskora_provider/features/auth/profile/presentation/cubits/update_profile_cubit.dart';
+import 'package:taskora_provider/features/auth/profile/presentation/profile_view.dart';
 import 'package:taskora_provider/features/auth/register/presentation/pages/register_view.dart';
 import 'package:taskora_provider/features/auth/verify_account/presentation/cubits/resend_otp_cubit.dart';
 import 'package:taskora_provider/features/auth/verify_account/presentation/cubits/verify_account_cubit.dart';
@@ -35,6 +39,38 @@ class AppRouters {
         return _buildRoute(const LoginView(), isIOS, settings);
       case Routes.register:
         return _buildRoute(const RegisterView(), isIOS, settings);
+      case Routes.profilePage:
+        return _buildRoute(
+          Builder(
+            builder: (context) {
+              // Get UserCubit from parent context if available
+              UserCubit? userCubit;
+              try {
+                userCubit = UserCubit.get(context);
+              } catch (_) {
+                // UserCubit not in context, will create new one
+              }
+
+              return MultiBlocProvider(
+                providers: [
+                  if (userCubit != null)
+                    BlocProvider.value(value: userCubit)
+                  else
+                    BlocProvider(create: (context) => di<UserCubit>()),
+                  BlocProvider(
+                    create: (context) => UpdateProfileCubit(
+                      di<ProfileRepository>(),
+                      userCubit ?? context.read<UserCubit>(),
+                    ),
+                  ),
+                ],
+                child: const ProfileView(),
+              );
+            },
+          ),
+          isIOS,
+          settings,
+        );
       case Routes.verifyAccount:
         final phoneNumber = settings.arguments as String? ?? '';
         return _buildRoute(

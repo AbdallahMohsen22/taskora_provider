@@ -136,6 +136,34 @@ class _ApiClient implements ApiClient {
   }
 
   @override
+  Future<UpdateProfileResponseModel> updateProfile(
+      UpdateProfileRequestModel updateProfileRequestModel) async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{};
+    final _data = updateProfileRequestModel;
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<UpdateProfileResponseModel>(Options(
+      method: 'POST',
+      headers: _headers,
+      extra: _extra,
+    )
+            .compose(
+              _dio.options,
+              'v1/profile/update',
+              queryParameters: queryParameters,
+              data: _data,
+            )
+            .copyWith(
+                baseUrl: _combineBaseUrls(
+              _dio.options.baseUrl,
+              baseUrl,
+            ))));
+    final value = UpdateProfileResponseModel.fromJson(_result.data!);
+    return value;
+  }
+
+  @override
   Future<UpdateFcmTokenResponseModel> updateFcmToken(
       UpdateFcmTokenRequestModel body) async {
     const _extra = <String, dynamic>{};

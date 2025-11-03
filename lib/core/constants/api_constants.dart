@@ -19,6 +19,7 @@ class ApiConstants {
   static const resendCodeEndPoint = "v2/auth/resend-code";
   static const verifyAccountEndPoint = "v2/auth/check-otp";
   static const updateFcmTokenEndPoint = "v2/auth/update-fcm-token";
+  static const updateProfileEndPoint = "v1/profile/update";
 
   /// Location
   static const updateLocationEndPoint = "v1/profile/update-location";

@@ -980,6 +980,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "unavailable": MessageLookupByLibrary.simpleMessage("منتهى"),
         "unknown": MessageLookupByLibrary.simpleMessage("غير محدد"),
         "up_for_auction": MessageLookupByLibrary.simpleMessage("قيد المزاد"),
+        "update": MessageLookupByLibrary.simpleMessage("تحديث"),
         "update_available": MessageLookupByLibrary.simpleMessage("تحديث متاح"),
         "update_availableBody": MessageLookupByLibrary.simpleMessage(
             "يتوفر إصدار جديد. قم بالتحديث الآن للحصول على الميزات الجديدة."),

@@ -1,10 +1,13 @@
 import 'package:dio/dio.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:taskora_provider/core/constants/api_constants.dart';
+import 'package:taskora_provider/core/constants/cache_constants.dart';
 import 'package:taskora_provider/core/dependency_injection/injector.dart';
 import 'package:taskora_provider/core/database/user_cache_service.dart';
 import 'package:taskora_provider/core/helpers/cache_helper.dart';
+import 'package:taskora_provider/core/shared/cubits/user_cubit/user_cubit.dart';
 import 'package:taskora_provider/core/utils/logger.dart';
 import 'package:taskora_provider/features/auth/verify_account/data/models/verify_account_request_model.dart';
 import 'package:taskora_provider/features/auth/verify_account/data/repositories/verify_account_repository.dart';
@@ -12,7 +15,8 @@ import 'package:taskora_provider/features/auth/verify_account/presentation/cubit
 import 'package:taskora_provider/features/location/domain/services/location_update_service.dart';
 
 class VerifyAccountCubit extends Cubit<VerifyAccountState> {
-  VerifyAccountCubit() : super(const VerifyAccountState.initial());
+  VerifyAccountCubit(this._userCubit)
+    : super(const VerifyAccountState.initial());
 
   static VerifyAccountCubit get(BuildContext context) =>
       BlocProvider.of<VerifyAccountCubit>(context);
@@ -21,6 +25,7 @@ class VerifyAccountCubit extends Cubit<VerifyAccountState> {
       di<VerifyAccountRepository>();
   final LocationUpdateService _locationUpdateService =
       di<LocationUpdateService>();
+  final UserCubit _userCubit;
 
   Future<void> verifyAccount({
     required String phone,
@@ -29,7 +34,29 @@ class VerifyAccountCubit extends Cubit<VerifyAccountState> {
     emit(const VerifyAccountState.loading());
 
     try {
-      final requestModel = VerifyAccountRequestModel(phone: phone, otp: otp);
+      // Get FCM token from cache or Firebase
+      String? fcmToken = await CacheHelper.getSecuredString(
+        CacheConstants.fcmToken,
+      );
+      if (fcmToken == null || fcmToken.isEmpty) {
+        try {
+          fcmToken = await FirebaseMessaging.instance.getToken();
+          if (fcmToken != null && fcmToken.isNotEmpty) {
+            await CacheHelper.setSecuredString(
+              CacheConstants.fcmToken,
+              fcmToken,
+            );
+          }
+        } catch (e) {
+          logE('Failed to get FCM token: $e');
+        }
+      }
+
+      final requestModel = VerifyAccountRequestModel(
+        phone: phone,
+        otp: otp,
+        fcmDeviceToken: fcmToken,
+      );
       final response = await _verifyRepository.verify(requestModel);
 
       if (response.success) {
@@ -37,14 +64,22 @@ class VerifyAccountCubit extends Cubit<VerifyAccountState> {
         final token = data?.accessToken;
         final user = data?.user;
 
-        if (user != null && user.role == "technician")
-          {
-            logI("<<<<<<<<<< User role is technician >>>>>>>>>>>>>>>>");
-          }else{
-            logI("<<<<<<<<<< User role is not technician >>>>>>>>>>>>>>>>");
-            emit(const VerifyAccountState.error(message: "User role is not technician"));
-            return;
-          }
+        if (user == null) {
+          emit(const VerifyAccountState.error(message: "User data not found"));
+          return;
+        }
+
+        if (user.role != "technician") {
+          logI("<<<<<<<<<< User role is not technician >>>>>>>>>>>>>>>>");
+          emit(
+            const VerifyAccountState.error(
+              message: "User role is not technician",
+            ),
+          );
+          return;
+        }
+
+        logI("<<<<<<<<<< User role is technician >>>>>>>>>>>>>>>>");
 
         if (token != null && token.isNotEmpty) {
           await CacheHelper.setSecuredString(
@@ -52,9 +87,12 @@ class VerifyAccountCubit extends Cubit<VerifyAccountState> {
             token,
           );
         }
-        if (user != null) {
-          await UserCacheService.saveUser(user);
-        }
+
+        // Save user to cache
+        await UserCacheService.saveUser(user);
+
+        // Update UserCubit to refresh UI with new user data
+        await _userCubit.updateUser(user);
 
         // Update location after successful verification
         try {

@@ -7,6 +7,7 @@ import 'package:taskora_provider/core/service/dio_factory.dart';
 import 'package:taskora_provider/core/service/location_service.dart';
 import 'package:taskora_provider/core/shared/cubits/app_cubit/app_cubit.dart';
 import 'package:taskora_provider/core/shared/cubits/language_cubit/language_cubit.dart';
+import 'package:taskora_provider/core/shared/cubits/user_cubit/user_cubit.dart';
 import 'package:taskora_provider/features/auth/login/presentation/cubits/login_cubit.dart';
 import 'package:taskora_provider/features/auth/register/presentation/cubits/register_cubit.dart';
 import 'package:taskora_provider/features/auth/verify_account/presentation/cubits/resend_otp_cubit.dart';
@@ -20,6 +21,8 @@ import 'package:taskora_provider/features/main/orders/data/repositories/orders_r
 import 'package:taskora_provider/features/main/orders/presentation/cubits/orders_cubit.dart';
 import 'package:taskora_provider/features/order_details/data/repositories/order_details_repository.dart';
 import 'package:taskora_provider/features/order_details/presentation/cubits/order_details_cubit.dart';
+import 'package:taskora_provider/features/auth/profile/data/repositories/profile_repository.dart';
+import 'package:taskora_provider/features/auth/profile/presentation/cubits/update_profile_cubit.dart';
 import 'package:taskora_provider/features/pages/data/repositories/pages_repository_impl.dart';
 import 'package:taskora_provider/features/pages/domain/repositories/pages_repository.dart';
 import 'package:taskora_provider/features/pages/presentation/cubits/about_cubit.dart';
@@ -53,6 +56,10 @@ abstract class AppModule {
   @injectable
   LanguageCubit get languageCubit => LanguageCubit();
 
+  /// <!------ User Cubit ------->
+  @injectable
+  UserCubit get userCubit => UserCubit();
+
   /// <!------ Login Cubit ------->
   @injectable
   LoginCubit get loginCubit => LoginCubit();
@@ -67,7 +74,8 @@ abstract class AppModule {
 
   /// <!------ Verify Account Cubit ------->
   @injectable
-  VerifyAccountCubit get verifyAccountCubit => VerifyAccountCubit();
+  VerifyAccountCubit get verifyAccountCubit =>
+      VerifyAccountCubit(di<UserCubit>());
 
   /// <!------ Sliders Cubit ------->
   @injectable
@@ -93,6 +101,17 @@ abstract class AppModule {
   @injectable
   OrderDetailsCubit get orderDetailsCubit =>
       OrderDetailsCubit(di<OrderDetailsRepository>());
+
+  /// <!------ Profile ------->
+  @factoryMethod
+  ProfileRepository getProfileRepository(ApiClient apiClient, Dio dio) =>
+      ProfileRepository(apiClient, dio);
+
+  @injectable
+  UpdateProfileCubit get updateProfileCubit => UpdateProfileCubit(
+    di<ProfileRepository>(),
+    di<UserCubit>(),
+  );
 
   /// <!------ Pages ------->
   @lazySingleton

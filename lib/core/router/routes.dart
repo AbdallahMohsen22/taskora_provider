@@ -3,6 +3,7 @@ class Routes {
   static const String login = '/loginView';
   static const String register = '/registerView';
   static const String verifyAccount = '/verifyAccountView';
+  static const String profilePage = '/profilePageView';
   static const String forgotPass = '/forgotPassView';
   static const String resetPass = '/resetPassView';
   static const String changePass = '/changePassView';

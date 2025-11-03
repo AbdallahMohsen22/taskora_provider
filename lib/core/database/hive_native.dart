@@ -3,6 +3,7 @@ import 'package:taskora_provider/core/constants/cache_constants.dart';
 import 'package:taskora_provider/core/database/hive_service.dart';
 import 'package:taskora_provider/core/database/test_model.dart';
 import 'package:taskora_provider/core/shared/models/user_model.dart';
+import 'package:taskora_provider/core/utils/logger.dart';
 
 // Import the abstract HiveService
 
@@ -22,7 +23,22 @@ class NativeHiveService extends HiveService {
 
     // Open the box for storing DBTestModel objects
     await Hive.openBox<DBTestModel>(_boxName);
-    await Hive.openBox<UserModel>(CacheConstants.userBoxName);
+    
+    // Open user box with error handling for data migration
+    try {
+      await Hive.openBox<UserModel>(CacheConstants.userBoxName);
+    } catch (e) {
+      // If there's a type casting error or data migration issue,
+      // delete the box and create a new one
+      logW('Error opening user box, clearing old data: $e');
+      try {
+        await Hive.deleteBoxFromDisk(CacheConstants.userBoxName);
+      } catch (_) {
+        // Box might not exist or already deleted
+      }
+      await Hive.openBox<UserModel>(CacheConstants.userBoxName);
+      logI('User box recreated successfully');
+    }
   }
 
   /// Registers custom adapters for Hive, such as the DBTestModelAdapter.

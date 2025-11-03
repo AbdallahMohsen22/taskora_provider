@@ -71,6 +71,7 @@ class OrderDetailsView extends StatelessWidget {
                     CustomSliverAppBar(
                       locationFuture: LocationProvider.getLocation(),
                     ),
+
                     SliverToBoxAdapter(
                       child: Padding(
                         padding: EdgeInsets.symmetric(
@@ -83,6 +84,7 @@ class OrderDetailsView extends StatelessWidget {
                             TrackingOrderStatusContainer(
                               currentTrackingStep: currentTrackingStep,
                             ),
+
                             if (currentTrackingStep == 2)
                               ServicePricingSection(
                                 orderDetails: orderDetails,
@@ -148,7 +150,7 @@ class OrderDetailsView extends StatelessWidget {
                           orderId,
                         );
                       },
-                      child: Text(context.tr.retry ?? 'Retry'),
+                      child: Text(context.tr.retry),
                     ),
                   ],
                 ),

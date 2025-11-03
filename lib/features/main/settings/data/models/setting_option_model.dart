@@ -5,6 +5,7 @@ import 'package:taskora_provider/core/extensions/context_extensions.dart';
 import 'package:taskora_provider/core/helpers/cache_helper.dart';
 import 'package:taskora_provider/core/router/routes.dart';
 import 'package:taskora_provider/core/shared/cubits/language_cubit/language_cubit.dart';
+import 'package:taskora_provider/core/shared/cubits/user_cubit/user_cubit.dart';
 
 class SettingOption {
   const SettingOption({required this.title, required this.onTap});
@@ -14,8 +15,18 @@ class SettingOption {
 }
 
 List<SettingOption> getSettingsOptions(BuildContext context) => [
-  SettingOption(title: context.tr.personal_details, onTap: () {}),
-  SettingOption(title: context.tr.account_settings, onTap: () {}),
+  SettingOption(
+    title: context.tr.personal_details, 
+    onTap: () async {
+      // Navigate to profile and wait for result
+      final result = await context.pushNamed(Routes.profilePage);
+      // If profile was updated, reload user data
+      if (result == true && context.mounted) {
+        context.read<UserCubit>().loadUser();
+      }
+    },
+  ),
+  //SettingOption(title: context.tr.account_settings, onTap: () {}),
   SettingOption(
     title: context.tr.technical_support,
     onTap: () => context.pushNamed(Routes.technicalSupport),

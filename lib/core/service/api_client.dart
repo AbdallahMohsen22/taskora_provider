@@ -3,6 +3,8 @@ import 'package:retrofit/retrofit.dart';
 import 'package:taskora_provider/core/constants/api_constants.dart';
 import 'package:taskora_provider/features/auth/login/data/model/login_request_model.dart';
 import 'package:taskora_provider/features/auth/login/data/model/login_response_model.dart';
+import 'package:taskora_provider/features/auth/profile/data/models/update_profile_request_model.dart';
+import 'package:taskora_provider/features/auth/profile/data/models/update_profile_response_model.dart';
 import 'package:taskora_provider/features/auth/register/data/models/register_request_model.dart';
 import 'package:taskora_provider/features/auth/register/data/models/register_response_model.dart';
 import 'package:taskora_provider/features/auth/verify_account/data/models/resend_otp_request_model.dart';
@@ -50,6 +52,11 @@ abstract class ApiClient {
     @Body() VerifyAccountRequestModel verifyAccountRequestModel,
   );
 
+  @POST(ApiConstants.updateProfileEndPoint)
+  Future<UpdateProfileResponseModel> updateProfile(
+    @Body() UpdateProfileRequestModel updateProfileRequestModel,
+  );
+
   @PATCH(ApiConstants.updateFcmTokenEndPoint)
   Future<UpdateFcmTokenResponseModel> updateFcmToken(
     @Body() UpdateFcmTokenRequestModel body,
@@ -74,7 +81,6 @@ abstract class ApiClient {
   @GET(ApiConstants.contactUsEndPoint)
   Future<ContactUsResponseModel> getContactUs();
 
-
   /// Statistics
   @GET(ApiConstants.statisticsEndPoint)
   Future<StatisticsResponseModel> getStatistics();
@@ -95,6 +101,6 @@ abstract class ApiClient {
 
   @GET(ApiConstants.orderDetailsEndPoint)
   Future<OrderDetailsResponseModel> orderDetails(
-      @Path("orderId") int orderId,
-      );
+    @Path("orderId") int orderId,
+  );
 }

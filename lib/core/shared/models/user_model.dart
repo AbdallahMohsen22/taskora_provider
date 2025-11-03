@@ -1,4 +1,5 @@
 import 'package:hive/hive.dart';
+import 'package:taskora_provider/features/location/data/models/location_updated_response_model.dart';
 
 part 'user_model.g.dart';
 
@@ -9,7 +10,6 @@ class UserModel {
     this.role,
     this.firstName,
     this.lastName,
-    this.name,
     this.avatar,
     this.email,
     this.phone,
@@ -21,15 +21,37 @@ class UserModel {
     this.createdAt,
     this.updatedAt,
     this.fcmDeviceToken,
+    this.status,
+    this.areaId,
+    this.balance,
+    this.location,
   });
 
   factory UserModel.fromJson(Map<String, dynamic> json) {
+    Map<String, dynamic>? locationMap;
+    if (json['location'] != null) {
+      if (json['location'] is Map<String, dynamic>) {
+        final locationData = json['location'] as Map<String, dynamic>;
+        locationMap = {
+          'lat': locationData['lat'] != null
+              ? (locationData['lat'] is num
+                    ? (locationData['lat'] as num).toDouble()
+                    : double.tryParse(locationData['lat'].toString()))
+              : null,
+          'long': locationData['long'] != null
+              ? (locationData['long'] is num
+                    ? (locationData['long'] as num).toDouble()
+                    : double.tryParse(locationData['long'].toString()))
+              : null,
+        };
+      }
+    }
+
     return UserModel(
       id: json['id'],
       role: json['role'],
       firstName: json['first_name'],
       lastName: json['last_name'],
-      name: json['name'],
       avatar: json['avatar'],
       email: json['email'],
       phone: json['phone'],
@@ -41,6 +63,10 @@ class UserModel {
       createdAt: json['created_at'],
       updatedAt: json['updated_at'],
       fcmDeviceToken: json['fcm_device_token'],
+      status: json['status'],
+      areaId: json['area_id'],
+      balance: json['balance'],
+      location: locationMap,
     );
   }
 
@@ -53,29 +79,52 @@ class UserModel {
   @HiveField(3)
   final String? lastName;
   @HiveField(4)
-  final String? name;
-  @HiveField(5)
   final String? avatar;
-  @HiveField(6)
+  @HiveField(5)
   final String? email;
-  @HiveField(7)
+  @HiveField(6)
   final String? phone;
-  @HiveField(8)
+  @HiveField(7)
   final String? whatsappNumber;
-  @HiveField(9)
+  @HiveField(8)
   final String? address;
-  @HiveField(10)
+  @HiveField(9)
   final String? otpExpiresAt;
+  @HiveField(10)
+  final String? isActive;
   @HiveField(11)
-  final int? isActive;
-  @HiveField(12)
   final String? bio;
-  @HiveField(13)
+  @HiveField(12)
   final String? createdAt;
-  @HiveField(14)
+  @HiveField(13)
   final String? updatedAt;
-  @HiveField(15)
+  @HiveField(14)
   final String? fcmDeviceToken;
+  @HiveField(15)
+  final int? status;
+  @HiveField(16)
+  final int? areaId;
+  @HiveField(17)
+  final String? balance;
+  @HiveField(18)
+  final Map<String, dynamic>? location;
+
+  /// Get location as UserLocation object (convenience method)
+  UserLocation? get locationAsObject {
+    if (location == null) return null;
+    return UserLocation(
+      lat: location!['lat'] != null
+          ? (location!['lat'] is num
+                ? (location!['lat'] as num).toDouble()
+                : double.tryParse(location!['lat'].toString()))
+          : null,
+      lng: location!['long'] != null
+          ? (location!['long'] is num
+                ? (location!['long'] as num).toDouble()
+                : double.tryParse(location!['long'].toString()))
+          : null,
+    );
+  }
 
   Map<String, dynamic> toJson() {
     return {
@@ -83,7 +132,6 @@ class UserModel {
       'role': role,
       'first_name': firstName,
       'last_name': lastName,
-      'name': name,
       'avatar': avatar,
       'email': email,
       'phone': phone,
@@ -95,6 +143,10 @@ class UserModel {
       'created_at': createdAt,
       'updated_at': updatedAt,
       'fcm_device_token': fcmDeviceToken,
+      'status': status,
+      'area_id': areaId,
+      'balance': balance,
+      'location': location,
     };
   }
 }

@@ -1,7 +1,11 @@
 import 'package:dio/dio.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:taskora_provider/core/constants/cache_constants.dart';
 import 'package:taskora_provider/core/dependency_injection/injector.dart';
+import 'package:taskora_provider/core/helpers/cache_helper.dart';
+import 'package:taskora_provider/core/utils/logger.dart';
 import 'package:taskora_provider/features/auth/verify_account/data/models/resend_otp_request_model.dart';
 import 'package:taskora_provider/features/auth/verify_account/data/repositories/resend_otp_repository.dart';
 import 'package:taskora_provider/features/auth/verify_account/presentation/cubits/resend_otp_state.dart';
@@ -20,8 +24,27 @@ class ResendOtpCubit extends Cubit<ResendOtpState> {
     emit(const ResendOtpState.loading());
 
     try {
+      // Get FCM token from cache or Firebase
+      String? fcmToken = await CacheHelper.getSecuredString(
+        CacheConstants.fcmToken,
+      );
+      if (fcmToken == null || fcmToken.isEmpty) {
+        try {
+          fcmToken = await FirebaseMessaging.instance.getToken();
+          if (fcmToken != null && fcmToken.isNotEmpty) {
+            await CacheHelper.setSecuredString(
+              CacheConstants.fcmToken,
+              fcmToken,
+            );
+          }
+        } catch (e) {
+          logE('Failed to get FCM token: $e');
+        }
+      }
+
       final requestModel = ResendOtpRequestModel(
         phone: phoneNumber,
+        fcmDeviceToken: fcmToken,
       );
 
       final resendOtpResponse = await _resendOtpRepository.resendOtp(

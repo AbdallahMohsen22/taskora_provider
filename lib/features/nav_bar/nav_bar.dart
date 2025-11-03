@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:taskora_provider/core/dependency_injection/injector.dart';
 import 'package:taskora_provider/core/extensions/context_extensions.dart';
+import 'package:taskora_provider/core/shared/cubits/user_cubit/user_cubit.dart';
 import 'package:taskora_provider/core/shared/widgets/default_dialog.dart';
 import 'package:taskora_provider/features/main/home/presentation/views/home_view.dart';
 import 'package:taskora_provider/features/main/orders/presentation/cubits/orders_cubit.dart';
@@ -26,6 +27,19 @@ class _NavBarState extends State<NavBar> {
     setState(() {
       _selectedIndex = index;
     });
+    // If settings tab is selected, refresh user data
+    if (index == 3) {
+      // Settings tab index is 3
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) {
+          try {
+            context.read<UserCubit>().loadUser();
+          } catch (e) {
+            // Silently handle errors
+          }
+        }
+      });
+    }
   }
 
   @override
@@ -52,6 +66,7 @@ class _NavBarState extends State<NavBar> {
       child: MultiBlocProvider(
         providers: [
           BlocProvider.value(value: di<OrdersCubit>()..loadOrders()),
+          BlocProvider.value(value: di<UserCubit>()),
         ],
         child: Scaffold(
           body: Center(
