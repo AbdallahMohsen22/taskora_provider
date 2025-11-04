@@ -142,14 +142,17 @@ extension GetItInjectableX on _i174.GetIt {
         () => _i16.SlidersRepository(gh<_i785.ApiClient>()));
     gh.factory<_i760.StatisticsRepository>(
         () => _i760.StatisticsRepository(gh<_i785.ApiClient>()));
-    gh.factory<_i89.OrderDetailsRepository>(
-        () => appModule.getOrderDetailsRepository(gh<_i785.ApiClient>()));
     gh.factory<_i330.FcmTokenCubit>(
         () => _i330.FcmTokenCubit(gh<_i637.FcmTokenRepository>()));
     gh.factory<_i981.OrdersRepository>(() => appModule.getOrdersRepository(
           gh<_i785.ApiClient>(),
           gh<_i361.Dio>(),
         ));
+    gh.factory<_i89.OrderDetailsRepository>(
+        () => appModule.getOrderDetailsRepository(
+              gh<_i785.ApiClient>(),
+              gh<_i361.Dio>(),
+            ));
     gh.factory<_i193.ProfileRepository>(() => appModule.getProfileRepository(
           gh<_i785.ApiClient>(),
           gh<_i361.Dio>(),

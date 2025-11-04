@@ -467,6 +467,66 @@ class _ApiClient implements ApiClient {
     return value;
   }
 
+  @override
+  Future<SetPriceResponseModel> setPrice(
+    int orderId,
+    SetPriceRequestModel setPriceRequestModel,
+  ) async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{};
+    final _data = setPriceRequestModel;
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<SetPriceResponseModel>(Options(
+      method: 'POST',
+      headers: _headers,
+      extra: _extra,
+    )
+            .compose(
+              _dio.options,
+              'v1/technicians/orders/${orderId}/set-price',
+              queryParameters: queryParameters,
+              data: _data,
+            )
+            .copyWith(
+                baseUrl: _combineBaseUrls(
+              _dio.options.baseUrl,
+              baseUrl,
+            ))));
+    final value = SetPriceResponseModel.fromJson(_result.data!);
+    return value;
+  }
+
+  @override
+  Future<ChangeStatusResponseModel> changeStatus(
+    int orderId,
+    String orderStatus,
+  ) async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{};
+    final Map<String, dynamic>? _data = null;
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<ChangeStatusResponseModel>(Options(
+      method: 'PATCH',
+      headers: _headers,
+      extra: _extra,
+    )
+            .compose(
+              _dio.options,
+              'v1/technicians/orders/${orderId}/change-status/${orderStatus}',
+              queryParameters: queryParameters,
+              data: _data,
+            )
+            .copyWith(
+                baseUrl: _combineBaseUrls(
+              _dio.options.baseUrl,
+              baseUrl,
+            ))));
+    final value = ChangeStatusResponseModel.fromJson(_result.data!);
+    return value;
+  }
+
   RequestOptions _setStreamType<T>(RequestOptions requestOptions) {
     if (T != dynamic &&
         !(requestOptions.responseType == ResponseType.bytes ||

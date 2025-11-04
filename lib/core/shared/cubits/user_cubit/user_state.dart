@@ -14,3 +14,4 @@ class UserState with _$UserState {
     required String message,
   }) = _Error;
 }
+

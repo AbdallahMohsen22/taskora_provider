@@ -18,7 +18,10 @@ import 'package:taskora_provider/features/main/orders/data/models/get_all_orders
 import 'package:taskora_provider/features/main/orders/data/models/schedule_order_response_model.dart';
 import 'package:taskora_provider/features/notifications/data/models/update_fcm_token_request_model.dart';
 import 'package:taskora_provider/features/notifications/data/models/update_fcm_token_response_model.dart';
+import 'package:taskora_provider/features/order_details/data/models/change_status_response_model.dart';
 import 'package:taskora_provider/features/order_details/data/models/order_details_response_model.dart';
+import 'package:taskora_provider/features/order_details/data/models/set_price_request_model.dart';
+import 'package:taskora_provider/features/order_details/data/models/set_price_response_model.dart';
 import 'package:taskora_provider/features/pages/data/models/about_response_model.dart';
 import 'package:taskora_provider/features/pages/data/models/contact_us_response_model.dart';
 import 'package:taskora_provider/features/pages/data/models/faq_response_model.dart';
@@ -102,5 +105,17 @@ abstract class ApiClient {
   @GET(ApiConstants.orderDetailsEndPoint)
   Future<OrderDetailsResponseModel> orderDetails(
     @Path("orderId") int orderId,
+  );
+
+  @POST(ApiConstants.setPriceEndPoint)
+  Future<SetPriceResponseModel> setPrice(
+    @Path("orderId") int orderId,
+    @Body() SetPriceRequestModel setPriceRequestModel,
+  );
+
+  @PATCH(ApiConstants.changeStatusEndPoint)           /// orderStatus >>> (pending, accepted, cancelled, completed, technician_inspected, price_set)
+  Future<ChangeStatusResponseModel> changeStatus(
+      @Path("orderId") int orderId,
+      @Path("orderStatus") String orderStatus,
   );
 }

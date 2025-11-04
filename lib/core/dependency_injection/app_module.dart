@@ -95,8 +95,8 @@ abstract class AppModule {
 
   /// <!------ Order Details ------->
   @factoryMethod
-  OrderDetailsRepository getOrderDetailsRepository(ApiClient apiClient) =>
-      OrderDetailsRepository(apiClient);
+  OrderDetailsRepository getOrderDetailsRepository(ApiClient apiClient, Dio dio) =>
+      OrderDetailsRepository(apiClient, dio);
 
   @injectable
   OrderDetailsCubit get orderDetailsCubit =>

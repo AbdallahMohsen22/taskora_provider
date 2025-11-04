@@ -13,3 +13,4 @@ class UpdateProfileState with _$UpdateProfileState {
     required String message,
   }) = _Error;
 }
+

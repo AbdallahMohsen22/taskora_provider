@@ -51,7 +51,7 @@ class MonthlyStatsGridView extends StatelessWidget {
     return [
       MonthlyStatModel(
         title: context.tr.total_money,
-        value: statisticsData?.balance ?? '0.00',
+        value: "${statisticsData?.balance ?? '0.00'} ﷼ ",
       ),
       MonthlyStatModel(
         title: context.tr.requests,

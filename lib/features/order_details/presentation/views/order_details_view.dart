@@ -89,9 +89,15 @@ class OrderDetailsView extends StatelessWidget {
                               currentTrackingStep: currentTrackingStep,
                             ),
 
-                            if (currentTrackingStep == 2)
+                            // Show ServicePricingSection if:
+                            // 1. Order type is technician_priced (to allow setting price)
+                            // 2. Or if tracking step is 2 (technician inspected, price set)
+                            if (orderDetails.type?.toLowerCase() ==
+                                    'technician_priced' ||
+                                currentTrackingStep == 2)
                               ServicePricingSection(
                                 orderDetails: orderDetails,
+                                orderId: orderId,
                               ),
                             hGap20,
                             OrderDetailsWidget(

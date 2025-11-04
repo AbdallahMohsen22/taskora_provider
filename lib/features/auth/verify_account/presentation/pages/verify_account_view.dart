@@ -115,23 +115,23 @@ class VerifyAccountView extends StatelessWidget {
                         ),
                       ),
                     ),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        const Icon(
-                          FontAwesomeIcons.whatsapp,
-                          color: AppColors.success,
-                        ),
-                        wGap5,
-                        Text(
-                          context.tr.didNotReceiveTheCode,
-                          style: CustomTextStyle.kTextStyleF12.copyWith(
-                            color: AppColors.black,
-                            decorationColor: AppColors.black,
-                          ),
-                        ),
-                      ],
-                    ),
+                    // Row(
+                    //   mainAxisAlignment: MainAxisAlignment.center,
+                    //   children: [
+                    //     const Icon(
+                    //       FontAwesomeIcons.whatsapp,
+                    //       color: AppColors.success,
+                    //     ),
+                    //     wGap5,
+                    //     Text(
+                    //       context.tr.didNotReceiveTheCode,
+                    //       style: CustomTextStyle.kTextStyleF12.copyWith(
+                    //         color: AppColors.black,
+                    //         decorationColor: AppColors.black,
+                    //       ),
+                    //     ),
+                    //   ],
+                    // ),
                     const Spacer(),
                     Builder(
                       builder: (context) {
@@ -165,30 +165,30 @@ class VerifyAccountView extends StatelessWidget {
                       },
                     ),
                     hGap15,
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Text(
-                          context.tr.alreadyHaveAccount,
-                          style: CustomTextStyle.kTextStyleF16.copyWith(
-                            color:
-                                context.customColors.secondaryBlack.shade500,
-                            fontWeight: Dimensions.w400Regular,
-                          ),
-                        ),
-                        TextButton(
-                          onPressed: () => context.pushNamed(Routes.login),
-                          child: Text(
-                            context.tr.signIn,
-                            style: CustomTextStyle.kTextStyleF16.copyWith(
-                              color: AppColors.black,
-                              fontWeight: FontWeight.bold,
-                              decoration: TextDecoration.underline,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
+                    // Row(
+                    //   mainAxisAlignment: MainAxisAlignment.center,
+                    //   children: [
+                    //     Text(
+                    //       context.tr.alreadyHaveAccount,
+                    //       style: CustomTextStyle.kTextStyleF16.copyWith(
+                    //         color:
+                    //             context.customColors.secondaryBlack.shade500,
+                    //         fontWeight: Dimensions.w400Regular,
+                    //       ),
+                    //     ),
+                    //     TextButton(
+                    //       onPressed: () => context.pushNamed(Routes.login),
+                    //       child: Text(
+                    //         context.tr.signIn,
+                    //         style: CustomTextStyle.kTextStyleF16.copyWith(
+                    //           color: AppColors.black,
+                    //           fontWeight: FontWeight.bold,
+                    //           decoration: TextDecoration.underline,
+                    //         ),
+                    //       ),
+                    //     ),
+                    //   ],
+                    // ),
                   ],
                 ),
               ),

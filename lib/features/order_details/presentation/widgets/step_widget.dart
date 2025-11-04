@@ -18,8 +18,8 @@ Widget buildStepWidget({
   return Column(
     children: [
       SizedBox(
-        width: 32.h,
-        height: 32.w,
+        width: 35.h,
+        height: 35.w,
         child: isDone
             ? SvgPicture.asset(Assets.svgsCheck)
             : isCurrent
@@ -35,11 +35,11 @@ Widget buildStepWidget({
       hGap10,
       Text(
         title,
-        maxLines: 2,
+        maxLines: 3,
         overflow: TextOverflow.ellipsis,
         textAlign: TextAlign.center,
         style: CustomTextStyle.kTextStyleF11.copyWith(
-          fontWeight: isCurrent ? FontWeight.w600 : FontWeight.w500,
+          fontWeight: isCurrent ? FontWeight.w500 : FontWeight.w500,
           color: isDone || isCurrent
               ? AppColors.black
               : AppColors.grey.shade600,

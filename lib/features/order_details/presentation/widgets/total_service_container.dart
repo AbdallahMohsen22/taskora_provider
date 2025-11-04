@@ -67,14 +67,14 @@ class TotalServiceContainer extends StatelessWidget {
               details!.discountValue! > 0) ...[
             hGap15,
             TotalServiceContainerItem(
-              serviceTitle: context.tr.discount ?? 'Discount',
+              serviceTitle: context.tr.discount,
               serviceValue: details.discountValue!.toStringAsFixed(2),
             ),
           ],
           if (details?.addedValue != null && details!.addedValue! > 0) ...[
             hGap15,
             TotalServiceContainerItem(
-              serviceTitle: context.tr.serviceFee ?? 'Service Fee',
+              serviceTitle: context.tr.serviceFee,
               serviceValue: details.addedValue!.toStringAsFixed(2),
             ),
           ],

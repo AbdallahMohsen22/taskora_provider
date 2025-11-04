@@ -14,3 +14,4 @@ class OrderDetailsState with _$OrderDetailsState {
     required String message,
   }) = _Error;
 }
+

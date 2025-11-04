@@ -129,32 +129,32 @@ class _LoginViewState extends State<LoginView> {
                     ),
                     hGap15,
 
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Text(
-                          context.tr.noAccount,
-                          style: CustomTextStyle.kTextStyleF13.copyWith(
-                            color: context.customColors.secondaryBlack.shade500,
-                            fontWeight: Dimensions.w400Regular,
-                          ),
-                        ),
-                        Flexible(
-                          child: TextButton(
-                            onPressed: () => context.pushNamed(Routes.register),
-                            child: Text(
-                              context.tr.createNewAccount,
-                              overflow: TextOverflow.ellipsis,
-                              style: CustomTextStyle.kTextStyleF13.copyWith(
-                                color: AppColors.black,
-                                fontWeight: FontWeight.bold,
-                                decoration: TextDecoration.underline,
-                              ),
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
+                    // Row(
+                    //   mainAxisAlignment: MainAxisAlignment.center,
+                    //   children: [
+                    //     Text(
+                    //       context.tr.noAccount,
+                    //       style: CustomTextStyle.kTextStyleF13.copyWith(
+                    //         color: context.customColors.secondaryBlack.shade500,
+                    //         fontWeight: Dimensions.w400Regular,
+                    //       ),
+                    //     ),
+                    //     Flexible(
+                    //       child: TextButton(
+                    //         onPressed: () => context.pushNamed(Routes.register),
+                    //         child: Text(
+                    //           context.tr.createNewAccount,
+                    //           overflow: TextOverflow.ellipsis,
+                    //           style: CustomTextStyle.kTextStyleF13.copyWith(
+                    //             color: AppColors.black,
+                    //             fontWeight: FontWeight.bold,
+                    //             decoration: TextDecoration.underline,
+                    //           ),
+                    //         ),
+                    //       ),
+                    //     ),
+                    //   ],
+                    // ),
                   ],
                 ),
               ),
