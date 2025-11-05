@@ -49,8 +49,12 @@ OrderDetailsData _$OrderDetailsDataFromJson(Map<String, dynamic> json) =>
           ?.map((e) =>
               OrderDetailsAdditionalService.fromJson(e as Map<String, dynamic>))
           .toList(),
-      branch: json['branch'],
-      technician: json['technician'],
+      branch: json['branch'] == null
+          ? null
+          : Branch.fromJson(json['branch'] as Map<String, dynamic>),
+      technician: json['technician'] == null
+          ? null
+          : Technician.fromJson(json['technician'] as Map<String, dynamic>),
       details: json['details'] == null
           ? null
           : OrderDetails.fromJson(json['details'] as Map<String, dynamic>),
@@ -156,4 +160,29 @@ Map<String, dynamic> _$OrderDetailsToJson(OrderDetails instance) =>
       'accept_price': instance.acceptPrice,
       'payment_method': instance.paymentMethod,
       'order_id': instance.orderId,
+    };
+
+Branch _$BranchFromJson(Map<String, dynamic> json) => Branch(
+      nameAr: json['name_ar'] as String?,
+      nameEn: json['name_en'] as String?,
+      id: (json['id'] as num?)?.toInt(),
+    );
+
+Map<String, dynamic> _$BranchToJson(Branch instance) => <String, dynamic>{
+      'name_ar': instance.nameAr,
+      'name_en': instance.nameEn,
+      'id': instance.id,
+    };
+
+Technician _$TechnicianFromJson(Map<String, dynamic> json) => Technician(
+      firstName: json['first_name'] as String?,
+      lastName: json['last_name'] as String?,
+      id: (json['id'] as num?)?.toInt(),
+    );
+
+Map<String, dynamic> _$TechnicianToJson(Technician instance) =>
+    <String, dynamic>{
+      'first_name': instance.firstName,
+      'last_name': instance.lastName,
+      'id': instance.id,
     };

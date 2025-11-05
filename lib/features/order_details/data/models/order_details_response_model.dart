@@ -52,8 +52,8 @@ class OrderDetailsData {
   final Service? service;
   @JsonKey(name: 'additional_services')
   final List<OrderDetailsAdditionalService>? additionalServices;
-  final dynamic branch;
-  final dynamic technician;
+  final Branch? branch;
+  final Technician? technician;
   final OrderDetails? details;
 
   OrderDetailsData({
@@ -225,4 +225,44 @@ class OrderDetails {
       _$OrderDetailsFromJson(json);
 
   Map<String, dynamic> toJson() => _$OrderDetailsToJson(this);
+}
+
+
+@JsonSerializable()
+class Branch {
+  @JsonKey(name: 'name_ar')
+  final String? nameAr;
+  @JsonKey(name: 'name_en')
+  final String? nameEn;
+  final int? id;
+
+  Branch({
+    this.nameAr,
+    this.nameEn,
+    this.id,
+  });
+
+  factory Branch.fromJson(Map<String, dynamic> json) => _$BranchFromJson(json);
+
+  Map<String, dynamic> toJson() => _$BranchToJson(this);
+}
+
+@JsonSerializable()
+class Technician {
+  @JsonKey(name: 'first_name')
+  final String? firstName;
+  @JsonKey(name: 'last_name')
+  final String? lastName;
+  final int? id;
+
+  Technician({
+    this.firstName,
+    this.lastName,
+    this.id,
+  });
+
+  factory Technician.fromJson(Map<String, dynamic> json) =>
+      _$TechnicianFromJson(json);
+
+  Map<String, dynamic> toJson() => _$TechnicianToJson(this);
 }
