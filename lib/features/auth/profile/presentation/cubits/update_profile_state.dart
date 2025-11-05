@@ -14,3 +14,4 @@ class UpdateProfileState with _$UpdateProfileState {
   }) = _Error;
 }
 
+

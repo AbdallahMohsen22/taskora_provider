@@ -15,3 +15,4 @@ class UserState with _$UserState {
   }) = _Error;
 }
 
+
