@@ -26,7 +26,7 @@ List<SettingOption> getSettingsOptions(BuildContext context) => [
       }
     },
   ),
-  SettingOption(title: context.tr.personal_details, onTap: () {}),
+  //SettingOption(title: context.tr.personal_details, onTap: () {}),
   SettingOption(
     title: context.tr.technical_support,
     onTap: () => context.pushNamed(Routes.technicalSupport),
