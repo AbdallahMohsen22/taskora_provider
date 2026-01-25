@@ -40,7 +40,7 @@ List<SettingOption> getSettingsOptions(BuildContext context) => [
     title: context.tr.about_app,
     onTap: () => context.pushNamed(Routes.aboutApp),
   ),
-  SettingOption(title: context.tr.alerts, onTap: () {}),
+  //SettingOption(title: context.tr.alerts, onTap: () {}),
   //SettingOption(title: context.tr.updates, onTap: () {}),
   SettingOption(
     title: context.tr.change_language,
