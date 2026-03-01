@@ -138,14 +138,18 @@ class DioFactory {
 
   static Future<void> loadSSLCertificate() async {
     try {
+      // Check if the file exists in assets first, but since we can't easily do it with sync code,
+      // we'll rely on the catch block if the load fails.
       final certificateData = await rootBundle.load(
         "assets/certificates/crt.pem",
       );
       final context = SecurityContext()
         ..setTrustedCertificatesBytes(certificateData.buffer.asUint8List());
       securityContext = context;
+      debugPrint("✅ SSL Certificate loaded successfully");
     } catch (error) {
-      debugPrint("Failed to load SSL certificate: $error");
+      debugPrint("ℹ️ SSL certificate not found or failed to load: $error. Using default certificates.");
+      // Don't rethrow, just let it use default certificates
     }
   }
 }

@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:taskora_provider/core/extensions/context_extensions.dart';
-import 'package:taskora_provider/core/extensions/theme_extensions.dart';
 import 'package:taskora_provider/core/router/routes.dart';
 import 'package:taskora_provider/core/shared/widgets/custom_button.dart';
 import 'package:taskora_provider/core/shared/widgets/gaps.dart';
@@ -17,7 +15,7 @@ import 'package:taskora_provider/features/auth/verify_account/presentation/widge
 import 'package:taskora_provider/features/auth/verify_account/presentation/cubits/verify_account_cubit.dart';
 import 'package:taskora_provider/features/auth/verify_account/presentation/cubits/verify_account_state.dart';
 
-class VerifyAccountView extends StatelessWidget {
+class VerifyAccountView extends StatefulWidget {
   const VerifyAccountView({
     required this.phoneNumber,
     super.key,
@@ -26,8 +24,14 @@ class VerifyAccountView extends StatelessWidget {
   final String phoneNumber;
 
   @override
+  State<VerifyAccountView> createState() => _VerifyAccountViewState();
+}
+
+class _VerifyAccountViewState extends State<VerifyAccountView> {
+  String otp = "";
+
+  @override
   Widget build(BuildContext context) {
-    String otp = "";
     return BlocConsumer<ResendOtpCubit, ResendOtpState>(
       listener: (context, state) {
         state.when(
@@ -62,7 +66,7 @@ class VerifyAccountView extends StatelessWidget {
                     description: message,
                     type: ToastificationType.success,
                   )
-                  ..pushNamed(Routes.selectLocationView);
+                  ..pushReplacementNamed(Routes.selectLocationView);
               },
               error: (message) {
                 context.defaultSnackBar(
@@ -85,14 +89,18 @@ class VerifyAccountView extends StatelessWidget {
                 ),
                 child: Column(
                   children: [
-                    OtpForm(onCodeChanged: (code) => otp = code),
+                    OtpForm(onCodeChanged: (code) {
+                      setState(() {
+                        otp = code;
+                      });
+                    }),
                     hGap10,
                     TextButton(
                       onPressed: state.maybeWhen(
                         loading: () => null,
                         orElse: () => () {
                           context.read<ResendOtpCubit>().resendOtp(
-                            phoneNumber: phoneNumber,
+                            phoneNumber: widget.phoneNumber,
                           );
                         },
                       ),
@@ -115,38 +123,20 @@ class VerifyAccountView extends StatelessWidget {
                         ),
                       ),
                     ),
-                    // Row(
-                    //   mainAxisAlignment: MainAxisAlignment.center,
-                    //   children: [
-                    //     const Icon(
-                    //       FontAwesomeIcons.whatsapp,
-                    //       color: AppColors.success,
-                    //     ),
-                    //     wGap5,
-                    //     Text(
-                    //       context.tr.didNotReceiveTheCode,
-                    //       style: CustomTextStyle.kTextStyleF12.copyWith(
-                    //         color: AppColors.black,
-                    //         decorationColor: AppColors.black,
-                    //       ),
-                    //     ),
-                    //   ],
-                    // ),
                     const Spacer(),
                     Builder(
                       builder: (context) {
                         final isLoading = context
                             .select<VerifyAccountCubit, bool>(
-                              (c) => c.state.maybeWhen(
-                                loading: () => true,
-                                orElse: () => false,
-                              ),
+                                (c) => c.state.maybeWhen(
+                                  loading: () => true,
+                                  orElse: () => false,
+                                ),
                             );
 
-                        final testOtp = (otp.isNotEmpty ? otp : '123456');
                         final canVerify =
-                            testOtp.length == 6 &&
-                            phoneNumber.isNotEmpty &&
+                            otp.length == 6 &&
+                            widget.phoneNumber.isNotEmpty &&
                             !isLoading;
 
                         return CustomBtn(
@@ -157,38 +147,14 @@ class VerifyAccountView extends StatelessWidget {
                           onPressed: () {
                             if (!canVerify) return;
                             context.read<VerifyAccountCubit>().verifyAccount(
-                              phone: phoneNumber,
-                              otp: testOtp,
+                              phone: widget.phoneNumber,
+                              otp: otp,
                             );
                           },
                         );
                       },
                     ),
                     hGap15,
-                    // Row(
-                    //   mainAxisAlignment: MainAxisAlignment.center,
-                    //   children: [
-                    //     Text(
-                    //       context.tr.alreadyHaveAccount,
-                    //       style: CustomTextStyle.kTextStyleF16.copyWith(
-                    //         color:
-                    //             context.customColors.secondaryBlack.shade500,
-                    //         fontWeight: Dimensions.w400Regular,
-                    //       ),
-                    //     ),
-                    //     TextButton(
-                    //       onPressed: () => context.pushNamed(Routes.login),
-                    //       child: Text(
-                    //         context.tr.signIn,
-                    //         style: CustomTextStyle.kTextStyleF16.copyWith(
-                    //           color: AppColors.black,
-                    //           fontWeight: FontWeight.bold,
-                    //           decoration: TextDecoration.underline,
-                    //         ),
-                    //       ),
-                    //     ),
-                    //   ],
-                    // ),
                   ],
                 ),
               ),

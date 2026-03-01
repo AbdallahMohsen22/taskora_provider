@@ -14,7 +14,9 @@ import 'package:taskora_provider/core/router/routes.dart';
 
 // Background message handler - extracted to top level
 Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
-  await Firebase.initializeApp();
+  if (Firebase.apps.isEmpty) {
+    await Firebase.initializeApp();
+  }
   FcmService._logMessage(message, "BACKGROUND");
   await FcmService._showNotification(message);
 }

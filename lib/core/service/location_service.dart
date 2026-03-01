@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:geocoding/geocoding.dart' hide Location;
 import 'package:location/location.dart';
 
@@ -28,21 +29,34 @@ class LocationService {
   }
 
   Future<LocationData> getLocation() async {
-    await checkAndRequestLocationService();
-    await checkAndRequestLocationPermission();
-    return location.getLocation();
+    try {
+      await checkAndRequestLocationService().timeout(const Duration(seconds: 5));
+      await checkAndRequestLocationPermission().timeout(const Duration(seconds: 5));
+      return await location.getLocation().timeout(const Duration(seconds: 10));
+    } catch (e) {
+      debugPrint("LocationService: Failed to get location accurately: $e");
+      // Return a dummy location or rethrow formatted error
+      throw LocationServiceException();
+    }
   }
 
   Future<String> getReadableLocation() async {
-    final locData = await getLocation();
-    final placeMarks = await placemarkFromCoordinates(
-      locData.latitude!,
-      locData.longitude!,
-    );
+    try {
+      final locData = await getLocation().timeout(const Duration(seconds: 15));
+      if (locData.latitude == null || locData.longitude == null) {
+        return "Unknown location";
+      }
+      final placeMarks = await placemarkFromCoordinates(
+        locData.latitude!,
+        locData.longitude!,
+      ).timeout(const Duration(seconds: 5));
 
-    if (placeMarks.isNotEmpty) {
-      final place = placeMarks.first;
-      return "${place.postalCode}، ${place.country}";
+      if (placeMarks.isNotEmpty) {
+        final place = placeMarks.first;
+        return "${place.name ?? ''}, ${place.locality ?? ''}, ${place.country ?? ''}";
+      }
+    } catch (e) {
+      debugPrint("LocationService: Error getting readable location: $e");
     }
     return "Unknown location";
   }

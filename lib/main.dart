@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:ui';
 
+import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:flutter/material.dart';
 import 'package:taskora_provider/core/config/app_config.dart';
@@ -32,10 +33,17 @@ Future<void> _runMyApp() async {
 
 void _reportError(Object error, StackTrace stackTrace) {
   logDartError(error, stackTrace);
-  FirebaseCrashlytics.instance.recordError(
-    error,
-    stackTrace,
-    fatal: true,
-    information: ["diagnostics", "version 1.0.0"],
-  );
+  try {
+    if (Firebase.apps.isNotEmpty) {
+      FirebaseCrashlytics.instance.recordError(
+        error,
+        stackTrace,
+        fatal: true,
+        information: ["diagnostics", "version 1.0.0"],
+      );
+    }
+  } catch (_) {
+    // Fallback to console if Crashlytics fails
+    debugPrint("Failed to report error to Crashlytics: $error");
+  }
 }

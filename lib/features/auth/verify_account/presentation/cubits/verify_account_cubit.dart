@@ -34,13 +34,15 @@ class VerifyAccountCubit extends Cubit<VerifyAccountState> {
     emit(const VerifyAccountState.loading());
 
     try {
-      // Get FCM token from cache or Firebase
+      // Get FCM token from cache or Firebase with timeout
       String? fcmToken = await CacheHelper.getSecuredString(
         CacheConstants.fcmToken,
       );
       if (fcmToken == null || fcmToken.isEmpty) {
         try {
-          fcmToken = await FirebaseMessaging.instance.getToken();
+          fcmToken = await FirebaseMessaging.instance
+              .getToken()
+              .timeout(const Duration(seconds: 5));
           if (fcmToken != null && fcmToken.isNotEmpty) {
             await CacheHelper.setSecuredString(
               CacheConstants.fcmToken,
@@ -48,7 +50,9 @@ class VerifyAccountCubit extends Cubit<VerifyAccountState> {
             );
           }
         } catch (e) {
-          logE('Failed to get FCM token: $e');
+          logE('FCM token retrieval failed or timed out: $e');
+          // Proceed with null token rather than hanging
+          fcmToken = null;
         }
       }
 
@@ -57,7 +61,11 @@ class VerifyAccountCubit extends Cubit<VerifyAccountState> {
         otp: otp,
         fcmDeviceToken: fcmToken,
       );
-      final response = await _verifyRepository.verify(requestModel);
+      
+      final response = await _verifyRepository.verify(requestModel).timeout(
+            const Duration(seconds: 20),
+            onTimeout: () => throw Exception("Verification timed out"),
+          );
 
       if (response.success) {
         final data = response.data;
@@ -88,19 +96,30 @@ class VerifyAccountCubit extends Cubit<VerifyAccountState> {
           );
         }
 
-        // Save user to cache
-        await UserCacheService.saveUser(user);
-
-        // Update UserCubit to refresh UI with new user data
-        await _userCubit.updateUser(user);
-
-        // Update location after successful verification
+        // Save user to cache with timeout
         try {
-          await _locationUpdateService.updateUserLocation();
+          await UserCacheService.saveUser(user).timeout(const Duration(seconds: 3));
         } catch (e) {
-          // Log error but don't fail the verification process
-          logE('Failed to update location after verification: $e');
+          logE('Failed to save user to cache: $e');
         }
+
+        // Update UserCubit to refresh UI
+        try {
+          await _userCubit.updateUser(user).timeout(const Duration(seconds: 3));
+        } catch (e) {
+          logE('Failed to update user cubit: $e');
+        }
+
+        // Update location in background - do NOT await this to prevent hanging
+        _locationUpdateService.updateUserLocation().then((success) {
+          if (success) {
+            logI('Location updated successfully in background after verification');
+          } else {
+            logW('Location update failed in background after verification');
+          }
+        }).catchError((e) {
+          logE('Error updating location in background: $e');
+        });
 
         emit(VerifyAccountState.success(message: response.message ?? ''));
       } else {
@@ -116,7 +135,9 @@ class VerifyAccountCubit extends Cubit<VerifyAccountState> {
       final errorMessage = _extractErrorMessage(data);
       emit(VerifyAccountState.error(message: errorMessage));
     } catch (e) {
-      emit(VerifyAccountState.error(message: e.toString()));
+      logE('Verification process failed: $e');
+      final msg = e is Exception ? e.toString().replaceAll('Exception: ', '') : e.toString();
+      emit(VerifyAccountState.error(message: msg));
     }
   }
 

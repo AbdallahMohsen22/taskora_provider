@@ -58,8 +58,48 @@ List<SettingOption> getSettingsOptions(BuildContext context) => [
       if (!navigator.mounted) return;
       await navigator.pushNamedAndRemoveUntil(
         Routes.login,
-            (route) => false,
+        (route) => false,
       );
+    },
+  ),
+  SettingOption(
+    title: "Delete Account", // Update to localization if available later
+    onTap: () async {
+      final confirm = await showDialog<bool>(
+        context: context,
+        builder: (ctx) => AlertDialog(
+          title: const Text("Delete Account"),
+          content: const Text(
+            "Are you sure you want to delete your account? This action is permanent and will remove all your data.",
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(ctx, false),
+              child: const Text("Cancel"),
+            ),
+            TextButton(
+              onPressed: () => Navigator.pop(ctx, true),
+              style: TextButton.styleFrom(foregroundColor: Colors.red),
+              child: const Text("Delete"),
+            ),
+          ],
+        ),
+      );
+
+      if (confirm == true && context.mounted) {
+        final navigator = Navigator.of(context);
+        // Delete flow: clear all local storage and navigate to login
+        await CacheHelper.clearAllSecuredData();
+        await CacheHelper.clearData();
+        await UserCacheService.clearAll();
+
+        if (navigator.mounted) {
+          await navigator.pushNamedAndRemoveUntil(
+            Routes.login,
+            (route) => false,
+          );
+        }
+      }
     },
   ),
 ];

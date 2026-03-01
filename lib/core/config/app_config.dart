@@ -13,6 +13,7 @@ import 'package:taskora_provider/core/exceptions/exception_observer.dart';
 import 'package:taskora_provider/core/resources/firebase/firebase_resources.dart';
 import 'package:taskora_provider/core/service/fcm_service.dart';
 import 'package:taskora_provider/core/theme/app_text_styles.dart';
+import 'package:taskora_provider/core/theme/app_theme.dart';
 import 'package:taskora_provider/core/utils/cubit_observer.dart';
 import 'package:taskora_provider/core/utils/logger.dart';
 import 'package:taskora_provider/firebase_options.dart';
@@ -31,41 +32,94 @@ class AppConfig extends ApplicationConfig {
 
   @override
   Future<void> config() async {
-    try {
-      Bloc.observer = appCubitObserver;
-      await Firebase.initializeApp(
-        options: DefaultFirebaseOptions.currentPlatform,
-      );
-      await FcmService.fcmInit();
+    Bloc.observer = appCubitObserver;
 
-      // Setup HydratedStorage
+    // Critical initialization: Firebase
+    try {
+      if (Firebase.apps.isEmpty) {
+        await Firebase.initializeApp(
+          options: DefaultFirebaseOptions.currentPlatform,
+        );
+      }
+    } catch (e) {
+      logE("🔴 Critical: Firebase initialization failed: $e. The app may be unstable.");
+    }
+
+    // Pre-resolve dependencies (SharedPreferences, Dio)
+    try {
+      configureDependencies();
+    } catch (e) {
+      logE("🔴 Critical: Dependency injection failed: $e. This WILL break the app.");
+      // If DI fails, we probably can't even show an error screen properly, but we'll try to continue.
+    }
+
+    // Non-critical: FCM (should not block app launch)
+    try {
+      await FcmService.fcmInit();
+    } catch (e) {
+      logW("⚠️ Optional: FCM initialization failed: $e");
+    }
+
+    // Non-critical: HydratedStorage
+    try {
       HydratedBloc.storage = await HydratedStorage.build(
         storageDirectory: UniversalPlatform.isWeb
             ? HydratedStorageDirectory.web
             : HydratedStorageDirectory((await getTemporaryDirectory()).path),
       );
+    } catch (e) {
+      logE("⚠️ Optional: HydratedStorage initialization failed: $e");
+    }
 
-      // Initialize Hive
+    // Non-critical: Hive
+    try {
       await HiveFactory.create();
+    } catch (e) {
+      logE("⚠️ Optional: Hive initialization failed: $e");
+    }
 
-      // Initialize screen size utility
+    // Non-critical: ScreenUtil
+    try {
       await ScreenUtil.ensureScreenSize();
+    } catch (e) {
+      logE("⚠️ Optional: ScreenUtil initialization failed: $e");
+    }
 
-      // Configure dependencies
-      configureDependencies();
+    // Error Builder and Listeners Setup
+    _setupErrorHandling();
 
-      // Set error widget builder
-      ErrorWidget.builder = (FlutterErrorDetails errorDetails) {
+    // Firebase Messaging handlers
+    try {
+      if (UniversalPlatform.isAndroid || UniversalPlatform.isIOS) {
+        await FirebaseCrashlytics.instance.setCrashlyticsCollectionEnabled(true);
+        if (UniversalPlatform.isAndroid) {
+          await FirebaseResources().android();
+        } else {
+          await FirebaseResources().ios();
+        }
+      }
+    } catch (e) {
+      logW("⚠️ Platform specific Firebase setup failed: $e");
+    }
+  }
+
+  void _setupErrorHandling() {
+    ErrorWidget.builder = (FlutterErrorDetails errorDetails) {
+      try {
         FirebaseCrashlytics.instance.recordError(
           errorDetails.exception,
           errorDetails.stack,
           reason: 'UI build error',
         );
+      } catch (_) {}
 
-        return MaterialApp(
-          debugShowCheckedModeBanner: false,
-          home: Scaffold(
-            body: Center(
+      return MaterialApp(
+        debugShowCheckedModeBanner: false,
+        theme: AppTheme.lightTheme,
+        home: Scaffold(
+          body: Center(
+            child: Padding(
+              padding: const EdgeInsets.all(24.0),
               child: Text(
                 S.current.common_somethingWentWrong,
                 textAlign: TextAlign.center,
@@ -73,12 +127,13 @@ class AppConfig extends ApplicationConfig {
               ),
             ),
           ),
-        );
-      };
+        ),
+      );
+    };
 
-      FlutterError.onError = (FlutterErrorDetails details) {
-        logFlutterError(details);
-
+    FlutterError.onError = (FlutterErrorDetails details) {
+      logFlutterError(details);
+      try {
         FirebaseCrashlytics.instance.recordError(
           details.exception,
           details.stack,
@@ -86,34 +141,14 @@ class AppConfig extends ApplicationConfig {
           reason: details.summary,
           information: ["Flutter Error"],
         );
-      };
+      } catch (_) {}
+    };
 
-      PlatformDispatcher.instance.onError = (error, stack) {
+    PlatformDispatcher.instance.onError = (error, stack) {
+      try {
         FirebaseCrashlytics.instance.recordError(error, stack, fatal: true);
-        return true;
-      };
-      if (UniversalPlatform.isAndroid) {
-        await FirebaseCrashlytics.instance.setCrashlyticsCollectionEnabled(
-          true,
-        );
-        try {
-          await FirebaseResources().android();
-        } catch (e) {
-          logE("Failed to initialize Firebase Messaging for Android: $e");
-        }
-      } else if (UniversalPlatform.isIOS) {
-        await FirebaseCrashlytics.instance.setCrashlyticsCollectionEnabled(
-          true,
-        );
-        try {
-          await FirebaseResources().ios();
-        } catch (e) {
-          logE("Failed to initialize Firebase Messaging for iOS: $e");
-        }
-      }
-    } catch (e) {
-      logE("Error during app configuration: $e");
-      rethrow;
-    }
+      } catch (_) {}
+      return true;
+    };
   }
 }

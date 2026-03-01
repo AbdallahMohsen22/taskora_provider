@@ -16,6 +16,12 @@
 		<string>we need your location to show requests on maps</string>
 		<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
 		<string>we need your location to show requests on maps</string>
+		<key>NSPhotoLibraryUsageDescription</key>
+		<string>we need to access your photo library to let you upload profile and request pictures</string>
+		<key>NSCameraUsageDescription</key>
+		<string>we need to access your camera to let you take profile and request pictures</string>
+		<key>NSMicrophoneUsageDescription</key>
+		<string>we need to access your microphone for recording videos</string>
 		<key>CFBundleName</key>
 		<string>taskora_provider</string>
 		<key>CFBundlePackageType</key>
@@ -50,6 +56,8 @@
 		<key>UIApplicationSupportsIndirectInputEvents</key>
 		<true/>
 		<key>UIStatusBarHidden</key>
+		<false/>
+		<key>ITSAppUsesNonExemptEncryption</key>
 		<false/>
 	</dict>
 </plist>
