@@ -36,7 +36,7 @@ class WalletView extends StatelessWidget {
                         horizontal: 16.w,
                         vertical: 16.h,
                       ),
-                      height: 230.h,
+                      height: 270.h,
                       width: double.infinity,
                       decoration: BoxDecoration(
                         color: AppColors.primaryBlue.withValues(alpha: 0.1),

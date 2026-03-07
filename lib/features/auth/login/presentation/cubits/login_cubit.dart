@@ -24,7 +24,9 @@ class LoginCubit extends Cubit<LoginState> {
         phoneNumber: phoneNumber,
       );
 
-      final loginResponse = await _loginRepository.login(requestModel);
+      final loginResponse = await _loginRepository
+          .login(requestModel)
+          .timeout(const Duration(seconds: 20));
 
       if (loginResponse.success) {
         emit(LoginState.success(message: loginResponse.message));

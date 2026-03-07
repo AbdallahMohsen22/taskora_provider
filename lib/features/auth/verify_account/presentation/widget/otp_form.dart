@@ -36,7 +36,7 @@ class OtpForm extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.center,
             defaultPinTheme: PinTheme(
               height: 55.h,
-              width: 80.w,
+              width: 45.w,
               textStyle: CustomTextStyle.kPinTextStyle.copyWith(
                 color: context.customColors.secondaryBlack.shade300,
               ),
@@ -50,7 +50,7 @@ class OtpForm extends StatelessWidget {
             ),
             focusedPinTheme: PinTheme(
               height: 55.h,
-              width: 80.w,
+              width: 45.w,
               textStyle: CustomTextStyle.kPinTextStyle,
               decoration: BoxDecoration(
                 color: context.customColors.secondaryBlack.shade50,

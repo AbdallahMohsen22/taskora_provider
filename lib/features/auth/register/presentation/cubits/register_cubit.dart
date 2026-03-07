@@ -30,7 +30,9 @@ class RegisterCubit extends Cubit<RegisterState> {
         phone: phone,
       );
 
-      final registerResponse = await _registerRepository.register(requestModel);
+      final registerResponse = await _registerRepository
+          .register(requestModel)
+          .timeout(const Duration(seconds: 20));
 
       if (registerResponse.success) {
         emit(RegisterState.success(message: registerResponse.message));

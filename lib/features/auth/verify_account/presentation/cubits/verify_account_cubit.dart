@@ -35,9 +35,15 @@ class VerifyAccountCubit extends Cubit<VerifyAccountState> {
 
     try {
       // Get FCM token from cache or Firebase with timeout
-      String? fcmToken = await CacheHelper.getSecuredString(
-        CacheConstants.fcmToken,
-      );
+      String? fcmToken;
+      try {
+        fcmToken = await CacheHelper.getSecuredString(
+          CacheConstants.fcmToken,
+        ).timeout(const Duration(seconds: 3));
+      } catch (e) {
+        logE('Failed to get FCM token from cache: $e');
+        fcmToken = null;
+      }
       if (fcmToken == null || fcmToken.isEmpty) {
         try {
           fcmToken = await FirebaseMessaging.instance

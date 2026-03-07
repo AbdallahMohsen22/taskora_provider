@@ -63,7 +63,8 @@ List<SettingOption> getSettingsOptions(BuildContext context) => [
     },
   ),
   SettingOption(
-    title: "Delete Account", // Update to localization if available later
+    title:
+        context.tr.deleteAccount, // Update to localization if available later
     onTap: () async {
       final confirm = await showDialog<bool>(
         context: context,

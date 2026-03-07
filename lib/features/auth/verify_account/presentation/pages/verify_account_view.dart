@@ -136,12 +136,12 @@ class _VerifyAccountViewState extends State<VerifyAccountView> {
 
                         final canVerify =
                             otp.length == 6 &&
-                            widget.phoneNumber.isNotEmpty &&
-                            !isLoading;
+                            widget.phoneNumber.isNotEmpty;
 
                         return CustomBtn(
                           stream: Stream.value(canVerify),
                           condition: canVerify,
+                          isLoading: isLoading,
                           label: context.tr.common_next,
                           isUpperCase: true,
                           onPressed: () {

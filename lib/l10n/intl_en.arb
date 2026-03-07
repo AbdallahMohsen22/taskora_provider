@@ -729,6 +729,7 @@
     "additional_services": "Additional services",
       "price_per_service": "Price per service",
       "discount": "Discount",
-      "update": "تحديث",
+      "update": "Update",
+      "deleteAccount": "Delete Account",
   "please_select_location_and_enter_address": "Please select location and enter address"
 }

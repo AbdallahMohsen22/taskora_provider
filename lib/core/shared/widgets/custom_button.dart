@@ -17,6 +17,7 @@ class CustomBtn extends StatelessWidget {
     this.bgColor,
     this.borderColor,
     this.textStyle,
+    this.isLoading = false,
   });
   final Stream stream;
   final bool condition;
@@ -28,6 +29,7 @@ class CustomBtn extends StatelessWidget {
   final Color? fgColor;
   final Color? borderColor;
   final TextStyle? textStyle;
+  final bool isLoading;
 
   @override
   Widget build(BuildContext context) {
@@ -35,9 +37,11 @@ class CustomBtn extends StatelessWidget {
       stream: stream,
       builder: (context, snapshot) {
         return ConditionalBuilder(
-          condition: condition,
+          condition: !isLoading,
           builder: (context) => ElevatedButton(
             style: ElevatedButton.styleFrom(
+              backgroundColor: bgColor ?? AppColors.primaryBlue,
+              foregroundColor: fgColor ?? Colors.white,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(borderRadius ?? 12.r),
                 side: BorderSide(
@@ -46,11 +50,10 @@ class CustomBtn extends StatelessWidget {
                 ),
               ),
             ),
-            onPressed: snapshot.hasData ? onPressed : null,
+            onPressed: (condition && snapshot.hasData) ? onPressed : null,
             child: Text(
               isUpperCase ? label.toUpperCase() : label,
               style: textStyle ?? CustomTextStyle.kBtnTextStyle,
-              // textAlign: TextAlign.center,
             ),
           ),
           fallback: (context) => const Center(

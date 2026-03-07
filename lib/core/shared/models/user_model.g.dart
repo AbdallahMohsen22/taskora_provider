@@ -35,9 +35,7 @@ class UserModelAdapter extends TypeAdapter<UserModel> {
       status: fields[15] as int?,
       areaId: fields[16] as int?,
       balance: fields[17] as String?,
-      location: fields[18] != null
-          ? Map<String, dynamic>.from(fields[18] as Map)
-          : null,
+      location: (fields[18] as Map?)?.cast<String, dynamic>(),
     );
   }
 

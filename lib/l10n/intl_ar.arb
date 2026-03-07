@@ -730,5 +730,6 @@
   "price_per_service": "سعر الخدمة",
   "discount": "الخصم",
   "update": "تحديث",
+  "deleteAccount": "حذف الحساب",
   "please_select_location_and_enter_address": "الرجاء اختيار الموقع وادخال العنوان"
 }

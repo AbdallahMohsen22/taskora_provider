@@ -128,20 +128,20 @@ extension GetItInjectableX on _i174.GetIt {
         () => appModule.getLocationService());
     gh.lazySingleton<_i785.ApiClient>(
         () => appModule.getApiClient(gh<_i361.Dio>()));
-    gh.factory<_i89.LoginRepository>(
-        () => _i89.LoginRepository(gh<_i785.ApiClient>()));
-    gh.factory<_i45.RegisterRepository>(
-        () => _i45.RegisterRepository(gh<_i785.ApiClient>()));
-    gh.factory<_i12.ResendOtpRepository>(
-        () => _i12.ResendOtpRepository(gh<_i785.ApiClient>()));
     gh.factory<_i659.VerifyAccountRepository>(
         () => _i659.VerifyAccountRepository(gh<_i785.ApiClient>()));
-    gh.factory<_i637.FcmTokenRepository>(
-        () => _i637.FcmTokenRepository(gh<_i785.ApiClient>()));
-    gh.factory<_i16.SlidersRepository>(
-        () => _i16.SlidersRepository(gh<_i785.ApiClient>()));
+    gh.factory<_i12.ResendOtpRepository>(
+        () => _i12.ResendOtpRepository(gh<_i785.ApiClient>()));
+    gh.factory<_i45.RegisterRepository>(
+        () => _i45.RegisterRepository(gh<_i785.ApiClient>()));
+    gh.factory<_i89.LoginRepository>(
+        () => _i89.LoginRepository(gh<_i785.ApiClient>()));
     gh.factory<_i760.StatisticsRepository>(
         () => _i760.StatisticsRepository(gh<_i785.ApiClient>()));
+    gh.factory<_i16.SlidersRepository>(
+        () => _i16.SlidersRepository(gh<_i785.ApiClient>()));
+    gh.factory<_i637.FcmTokenRepository>(
+        () => _i637.FcmTokenRepository(gh<_i785.ApiClient>()));
     gh.factory<_i330.FcmTokenCubit>(
         () => _i330.FcmTokenCubit(gh<_i637.FcmTokenRepository>()));
     gh.factory<_i981.OrdersRepository>(() => appModule.getOrdersRepository(

@@ -24,13 +24,21 @@ class ResendOtpCubit extends Cubit<ResendOtpState> {
     emit(const ResendOtpState.loading());
 
     try {
-      // Get FCM token from cache or Firebase
-      String? fcmToken = await CacheHelper.getSecuredString(
-        CacheConstants.fcmToken,
-      );
+      // Get FCM token from cache or Firebase with timeout
+      String? fcmToken;
+      try {
+        fcmToken = await CacheHelper.getSecuredString(
+          CacheConstants.fcmToken,
+        ).timeout(const Duration(seconds: 3));
+      } catch (e) {
+        logE('Failed to get FCM token from cache: $e');
+      }
+
       if (fcmToken == null || fcmToken.isEmpty) {
         try {
-          fcmToken = await FirebaseMessaging.instance.getToken();
+          fcmToken = await FirebaseMessaging.instance
+              .getToken()
+              .timeout(const Duration(seconds: 5));
           if (fcmToken != null && fcmToken.isNotEmpty) {
             await CacheHelper.setSecuredString(
               CacheConstants.fcmToken,
@@ -38,7 +46,8 @@ class ResendOtpCubit extends Cubit<ResendOtpState> {
             );
           }
         } catch (e) {
-          logE('Failed to get FCM token: $e');
+          logE('Failed to get FCM token from Firebase: $e');
+          fcmToken = null;
         }
       }
 
@@ -47,9 +56,9 @@ class ResendOtpCubit extends Cubit<ResendOtpState> {
         fcmDeviceToken: fcmToken,
       );
 
-      final resendOtpResponse = await _resendOtpRepository.resendOtp(
-        requestModel,
-      );
+      final resendOtpResponse = await _resendOtpRepository
+          .resendOtp(requestModel)
+          .timeout(const Duration(seconds: 20));
 
       if (resendOtpResponse.success) {
         emit(ResendOtpState.success(message: resendOtpResponse.message));

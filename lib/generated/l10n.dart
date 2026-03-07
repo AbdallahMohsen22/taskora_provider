@@ -6695,11 +6695,21 @@ class S {
     );
   }
 
-  /// `تحديث`
+  /// `Update`
   String get update {
     return Intl.message(
-      'تحديث',
+      'Update',
       name: 'update',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Delete Account`
+  String get deleteAccount {
+    return Intl.message(
+      'Delete Account',
+      name: 'deleteAccount',
       desc: '',
       args: [],
     );
