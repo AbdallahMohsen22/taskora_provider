@@ -69,19 +69,17 @@ List<SettingOption> getSettingsOptions(BuildContext context) => [
       final confirm = await showDialog<bool>(
         context: context,
         builder: (ctx) => AlertDialog(
-          title: const Text("Delete Account"),
-          content: const Text(
-            "Are you sure you want to delete your account? This action is permanent and will remove all your data.",
-          ),
+          title: Text(context.tr.deleteAccount),
+          content: Text(context.tr.deleteAccountDescription),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(ctx, false),
-              child: const Text("Cancel"),
+              child: Text(context.tr.common_cancel),
             ),
             TextButton(
               onPressed: () => Navigator.pop(ctx, true),
               style: TextButton.styleFrom(foregroundColor: Colors.red),
-              child: const Text("Delete"),
+              child: Text(context.tr.common_delete),
             ),
           ],
         ),

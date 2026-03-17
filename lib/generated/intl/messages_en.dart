@@ -325,6 +325,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "daily": MessageLookupByLibrary.simpleMessage("Daily"),
         "date": MessageLookupByLibrary.simpleMessage("Date"),
         "deleteAccount": MessageLookupByLibrary.simpleMessage("Delete Account"),
+        "deleteAccountDescription": MessageLookupByLibrary.simpleMessage(
+            "Are you sure you want to delete your account? This action is permanent and will remove all your data."),
         "delete_location":
             MessageLookupByLibrary.simpleMessage("Delete Location"),
         "deliveryDate": MessageLookupByLibrary.simpleMessage("Delivery date"),

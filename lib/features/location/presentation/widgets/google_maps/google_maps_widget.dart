@@ -18,6 +18,19 @@ class GoogleMapsWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    bool hasCubit = false;
+    try {
+      BlocProvider.of<GoogleMapsCubit>(context);
+      hasCubit = true;
+    } catch (_) {}
+
+    if (hasCubit) {
+      return GoogleMapsContent(
+        onLocationSelected: onLocationSelected,
+        showConfirmButton: showConfirmButton,
+      );
+    }
+
     return BlocProvider(
       create: (context) => GoogleMapsCubit(initialLocation: initialLocation),
       child: GoogleMapsContent(

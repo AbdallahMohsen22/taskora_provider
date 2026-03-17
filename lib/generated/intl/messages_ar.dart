@@ -305,6 +305,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "daily": MessageLookupByLibrary.simpleMessage("يومي"),
         "date": MessageLookupByLibrary.simpleMessage("التاريخ"),
         "deleteAccount": MessageLookupByLibrary.simpleMessage("حذف الحساب"),
+        "deleteAccountDescription": MessageLookupByLibrary.simpleMessage(
+            "هل أنت متأكد من رغبتك في حذف حسابك؟ هذا الإجراء نهائي وسيؤدي إلى إزالة جميع بياناتك."),
         "delete_location": MessageLookupByLibrary.simpleMessage("حذف الموقع"),
         "deliveryDate": MessageLookupByLibrary.simpleMessage("تاريخ التسليم"),
         "deliveryFee": MessageLookupByLibrary.simpleMessage("رسوم التوصيل"),

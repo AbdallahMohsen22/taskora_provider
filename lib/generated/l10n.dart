@@ -6715,6 +6715,16 @@ class S {
     );
   }
 
+  /// `Are you sure you want to delete your account? This action is permanent and will remove all your data.`
+  String get deleteAccountDescription {
+    return Intl.message(
+      'Are you sure you want to delete your account? This action is permanent and will remove all your data.',
+      name: 'deleteAccountDescription',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Please select location and enter address`
   String get please_select_location_and_enter_address {
     return Intl.message(

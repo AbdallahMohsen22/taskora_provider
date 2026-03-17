@@ -731,5 +731,6 @@
       "discount": "Discount",
       "update": "Update",
       "deleteAccount": "Delete Account",
+      "deleteAccountDescription": "Are you sure you want to delete your account? This action is permanent and will remove all your data.",
   "please_select_location_and_enter_address": "Please select location and enter address"
 }

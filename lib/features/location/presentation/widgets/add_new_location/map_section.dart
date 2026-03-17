@@ -9,6 +9,7 @@ class MapSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GoogleMapsWidget(
+      showConfirmButton: false,
       onLocationSelected: (latLng) {
         context.read<AddLocationCubit>().selectLocation(latLng);
       },

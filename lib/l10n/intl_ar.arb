@@ -731,5 +731,6 @@
   "discount": "الخصم",
   "update": "تحديث",
   "deleteAccount": "حذف الحساب",
+  "deleteAccountDescription": "هل أنت متأكد من رغبتك في حذف حسابك؟ هذا الإجراء نهائي وسيؤدي إلى إزالة جميع بياناتك.",
   "please_select_location_and_enter_address": "الرجاء اختيار الموقع وادخال العنوان"
 }

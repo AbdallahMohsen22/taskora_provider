@@ -14,6 +14,8 @@ import 'package:taskora_provider/features/auth/verify_account/presentation/cubit
 import 'package:taskora_provider/features/auth/verify_account/presentation/pages/verify_account_view.dart';
 import 'package:taskora_provider/features/location/presentation/cubits/add_location/add_location_cubit.dart';
 import 'package:taskora_provider/features/location/presentation/views/add_new_location_view.dart';
+import 'package:taskora_provider/features/location/presentation/cubits/location_list/location_list_cubit.dart';
+import 'package:taskora_provider/features/location/presentation/views/locations_list_view.dart';
 import 'package:taskora_provider/features/location/presentation/views/select_location_view.dart';
 import 'package:taskora_provider/features/location/presentation/views/view_location_on_map_view.dart';
 import 'package:taskora_provider/features/main/settings/presentation/views/about_app_view.dart';
@@ -90,6 +92,15 @@ class AppRouters {
         );
       case Routes.viewLocationOnMap:
         return _buildRoute(const ViewLocationOnMapView(), isIOS, settings);
+      case Routes.locationsListView:
+        return _buildRoute(
+          BlocProvider(
+            create: (context) => LocationListCubit()..loadLocations(),
+            child: const LocationsListView(),
+          ),
+          isIOS,
+          settings,
+        );
       case Routes.selectLocationView:
         return _buildRoute(const SelectLocationView(), isIOS, settings);
       case Routes.navBar:
