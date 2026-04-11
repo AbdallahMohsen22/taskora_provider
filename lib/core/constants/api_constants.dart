@@ -10,8 +10,8 @@ class ApiConstants {
   static const apiTimeOut = 60000;
 
   // API endpoints
-  static const apiBaseUrl = "https://ragwahw.com/api/";
-  static const imageUrl = "https://ragwahw.com/";
+  static const apiBaseUrl = "https://taskora-sa.com/api/";
+  static const imageUrl = "https://taskora-sa.com/";
 
   /// Auth
   static const registerEndPoint = "v2/auth/register";
