@@ -13,7 +13,7 @@ class _ApiClient implements ApiClient {
     this._dio, {
     this.baseUrl,
   }) {
-    baseUrl ??= 'https://ragwahw.com/api/';
+    baseUrl ??= 'https://taskora-sa.com/api/';
   }
 
   final Dio _dio;
