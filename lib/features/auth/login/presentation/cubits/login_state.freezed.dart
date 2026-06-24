@@ -46,7 +46,7 @@ mixin _$LoginState {
     required TResult Function(_Initial value) initial,
     required TResult Function(Loading value) loading,
     required TResult Function(Success value) success,
-    required TResult Function(Error value) error,
+    required TResult Function(LoginStateError value) error,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
@@ -54,7 +54,7 @@ mixin _$LoginState {
     TResult? Function(_Initial value)? initial,
     TResult? Function(Loading value)? loading,
     TResult? Function(Success value)? success,
-    TResult? Function(Error value)? error,
+    TResult? Function(LoginStateError value)? error,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
@@ -62,7 +62,7 @@ mixin _$LoginState {
     TResult Function(_Initial value)? initial,
     TResult Function(Loading value)? loading,
     TResult Function(Success value)? success,
-    TResult Function(Error value)? error,
+    TResult Function(LoginStateError value)? error,
     required TResult orElse(),
   }) =>
       throw _privateConstructorUsedError;
@@ -164,7 +164,7 @@ class _$InitialImpl implements _Initial {
     required TResult Function(_Initial value) initial,
     required TResult Function(Loading value) loading,
     required TResult Function(Success value) success,
-    required TResult Function(Error value) error,
+    required TResult Function(LoginStateError value) error,
   }) {
     return initial(this);
   }
@@ -175,7 +175,7 @@ class _$InitialImpl implements _Initial {
     TResult? Function(_Initial value)? initial,
     TResult? Function(Loading value)? loading,
     TResult? Function(Success value)? success,
-    TResult? Function(Error value)? error,
+    TResult? Function(LoginStateError value)? error,
   }) {
     return initial?.call(this);
   }
@@ -186,7 +186,7 @@ class _$InitialImpl implements _Initial {
     TResult Function(_Initial value)? initial,
     TResult Function(Loading value)? loading,
     TResult Function(Success value)? success,
-    TResult Function(Error value)? error,
+    TResult Function(LoginStateError value)? error,
     required TResult orElse(),
   }) {
     if (initial != null) {
@@ -278,7 +278,7 @@ class _$LoadingImpl implements Loading {
     required TResult Function(_Initial value) initial,
     required TResult Function(Loading value) loading,
     required TResult Function(Success value) success,
-    required TResult Function(Error value) error,
+    required TResult Function(LoginStateError value) error,
   }) {
     return loading(this);
   }
@@ -289,7 +289,7 @@ class _$LoadingImpl implements Loading {
     TResult? Function(_Initial value)? initial,
     TResult? Function(Loading value)? loading,
     TResult? Function(Success value)? success,
-    TResult? Function(Error value)? error,
+    TResult? Function(LoginStateError value)? error,
   }) {
     return loading?.call(this);
   }
@@ -300,7 +300,7 @@ class _$LoadingImpl implements Loading {
     TResult Function(_Initial value)? initial,
     TResult Function(Loading value)? loading,
     TResult Function(Success value)? success,
-    TResult Function(Error value)? error,
+    TResult Function(LoginStateError value)? error,
     required TResult orElse(),
   }) {
     if (loading != null) {
@@ -418,7 +418,7 @@ class _$SuccessImpl implements Success {
     required TResult Function(_Initial value) initial,
     required TResult Function(Loading value) loading,
     required TResult Function(Success value) success,
-    required TResult Function(Error value) error,
+    required TResult Function(LoginStateError value) error,
   }) {
     return success(this);
   }
@@ -429,7 +429,7 @@ class _$SuccessImpl implements Success {
     TResult? Function(_Initial value)? initial,
     TResult? Function(Loading value)? loading,
     TResult? Function(Success value)? success,
-    TResult? Function(Error value)? error,
+    TResult? Function(LoginStateError value)? error,
   }) {
     return success?.call(this);
   }
@@ -440,7 +440,7 @@ class _$SuccessImpl implements Success {
     TResult Function(_Initial value)? initial,
     TResult Function(Loading value)? loading,
     TResult Function(Success value)? success,
-    TResult Function(Error value)? error,
+    TResult Function(LoginStateError value)? error,
     required TResult orElse(),
   }) {
     if (success != null) {
@@ -460,20 +460,20 @@ abstract class Success implements LoginState {
 }
 
 /// @nodoc
-abstract class _$$ErrorImplCopyWith<$Res> {
-  factory _$$ErrorImplCopyWith(
-          _$ErrorImpl value, $Res Function(_$ErrorImpl) then) =
-      __$$ErrorImplCopyWithImpl<$Res>;
+abstract class _$$LoginStateErrorImplCopyWith<$Res> {
+  factory _$$LoginStateErrorImplCopyWith(_$LoginStateErrorImpl value,
+          $Res Function(_$LoginStateErrorImpl) then) =
+      __$$LoginStateErrorImplCopyWithImpl<$Res>;
   @useResult
   $Res call({String message});
 }
 
 /// @nodoc
-class __$$ErrorImplCopyWithImpl<$Res>
-    extends _$LoginStateCopyWithImpl<$Res, _$ErrorImpl>
-    implements _$$ErrorImplCopyWith<$Res> {
-  __$$ErrorImplCopyWithImpl(
-      _$ErrorImpl _value, $Res Function(_$ErrorImpl) _then)
+class __$$LoginStateErrorImplCopyWithImpl<$Res>
+    extends _$LoginStateCopyWithImpl<$Res, _$LoginStateErrorImpl>
+    implements _$$LoginStateErrorImplCopyWith<$Res> {
+  __$$LoginStateErrorImplCopyWithImpl(
+      _$LoginStateErrorImpl _value, $Res Function(_$LoginStateErrorImpl) _then)
       : super(_value, _then);
 
   @pragma('vm:prefer-inline')
@@ -481,7 +481,7 @@ class __$$ErrorImplCopyWithImpl<$Res>
   $Res call({
     Object? message = null,
   }) {
-    return _then(_$ErrorImpl(
+    return _then(_$LoginStateErrorImpl(
       message: null == message
           ? _value.message
           : message // ignore: cast_nullable_to_non_nullable
@@ -492,8 +492,8 @@ class __$$ErrorImplCopyWithImpl<$Res>
 
 /// @nodoc
 
-class _$ErrorImpl implements Error {
-  const _$ErrorImpl({required this.message});
+class _$LoginStateErrorImpl implements LoginStateError {
+  const _$LoginStateErrorImpl({required this.message});
 
   @override
   final String message;
@@ -507,7 +507,7 @@ class _$ErrorImpl implements Error {
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
-            other is _$ErrorImpl &&
+            other is _$LoginStateErrorImpl &&
             (identical(other.message, message) || other.message == message));
   }
 
@@ -517,8 +517,9 @@ class _$ErrorImpl implements Error {
   @JsonKey(ignore: true)
   @override
   @pragma('vm:prefer-inline')
-  _$$ErrorImplCopyWith<_$ErrorImpl> get copyWith =>
-      __$$ErrorImplCopyWithImpl<_$ErrorImpl>(this, _$identity);
+  _$$LoginStateErrorImplCopyWith<_$LoginStateErrorImpl> get copyWith =>
+      __$$LoginStateErrorImplCopyWithImpl<_$LoginStateErrorImpl>(
+          this, _$identity);
 
   @override
   @optionalTypeArgs
@@ -563,7 +564,7 @@ class _$ErrorImpl implements Error {
     required TResult Function(_Initial value) initial,
     required TResult Function(Loading value) loading,
     required TResult Function(Success value) success,
-    required TResult Function(Error value) error,
+    required TResult Function(LoginStateError value) error,
   }) {
     return error(this);
   }
@@ -574,7 +575,7 @@ class _$ErrorImpl implements Error {
     TResult? Function(_Initial value)? initial,
     TResult? Function(Loading value)? loading,
     TResult? Function(Success value)? success,
-    TResult? Function(Error value)? error,
+    TResult? Function(LoginStateError value)? error,
   }) {
     return error?.call(this);
   }
@@ -585,7 +586,7 @@ class _$ErrorImpl implements Error {
     TResult Function(_Initial value)? initial,
     TResult Function(Loading value)? loading,
     TResult Function(Success value)? success,
-    TResult Function(Error value)? error,
+    TResult Function(LoginStateError value)? error,
     required TResult orElse(),
   }) {
     if (error != null) {
@@ -595,11 +596,12 @@ class _$ErrorImpl implements Error {
   }
 }
 
-abstract class Error implements LoginState {
-  const factory Error({required final String message}) = _$ErrorImpl;
+abstract class LoginStateError implements LoginState {
+  const factory LoginStateError({required final String message}) =
+      _$LoginStateErrorImpl;
 
   String get message;
   @JsonKey(ignore: true)
-  _$$ErrorImplCopyWith<_$ErrorImpl> get copyWith =>
+  _$$LoginStateErrorImplCopyWith<_$LoginStateErrorImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }

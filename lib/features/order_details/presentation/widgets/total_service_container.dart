@@ -17,7 +17,7 @@ class TotalServiceContainer extends StatelessWidget {
     if (paymentMethod != null && paymentMethod.isNotEmpty) {
       return paymentMethod;
     }
-    return context.tr.cash ?? 'Cash';
+    return context.tr.cash;
   }
 
   String _calculateTotal() {

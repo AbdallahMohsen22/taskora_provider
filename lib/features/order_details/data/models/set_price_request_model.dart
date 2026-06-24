@@ -1,5 +1,3 @@
-import 'dart:io';
-
 class SetPriceRequestModel {
   final String? servicePrice;
 

@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:taskora_provider/core/extensions/context_extensions.dart';
-import 'package:taskora_provider/core/router/routes.dart';
 import 'package:taskora_provider/core/shared/enums.dart';
 import 'package:taskora_provider/core/shared/widgets/custom_search_text_field.dart';
 import 'package:taskora_provider/core/shared/widgets/gaps.dart';
@@ -35,17 +34,42 @@ class CustomSliverAppBar extends StatelessWidget {
         children: [
           SvgPicture.asset(Assets.svgsLocation),
           wGap8,
-          FutureBuilder<String>(
-            future: _locationFuture,
-            builder: (context, snapshot) {
-              if (snapshot.connectionState == ConnectionState.waiting) {
-                return Text(context.tr.loading);
-              } else if (snapshot.hasError) {
-                return Text(context.tr.error);
-              } else {
-                return Text(snapshot.data ?? context.tr.unknown);
-              }
-            },
+          Expanded(
+            child: FutureBuilder<String>(
+              future: _locationFuture,
+              builder: (context, snapshot) {
+                if (snapshot.connectionState == ConnectionState.waiting) {
+                  return Text(
+                    context.tr.loading,
+                    overflow: TextOverflow.ellipsis,
+                    maxLines: 1,
+                  );
+                } else if (snapshot.hasError) {
+                  return Text(
+                    context.tr.error,
+                    overflow: TextOverflow.ellipsis,
+                    maxLines: 1,
+                  );
+                } else {
+                  final loc = snapshot.data;
+                  if (loc == null ||
+                      loc.isEmpty ||
+                      loc == "Unknown location" ||
+                      loc == "Unknown") {
+                    return Text(
+                      context.tr.unknown,
+                      overflow: TextOverflow.ellipsis,
+                      maxLines: 1,
+                    );
+                  }
+                  return Text(
+                    loc,
+                    overflow: TextOverflow.ellipsis,
+                    maxLines: 1,
+                  );
+                }
+              },
+            ),
           ),
         ],
       ),

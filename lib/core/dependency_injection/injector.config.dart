@@ -22,6 +22,10 @@ import 'package:taskora_provider/core/shared/cubits/language_cubit/language_cubi
     as _i275;
 import 'package:taskora_provider/core/shared/cubits/user_cubit/user_cubit.dart'
     as _i337;
+import 'package:taskora_provider/features/auth/change_password/data/repositories/change_password_repository.dart'
+    as _i625;
+import 'package:taskora_provider/features/auth/change_password/presentation/cubits/change_password_cubit.dart'
+    as _i774;
 import 'package:taskora_provider/features/auth/login/data/repositories/login_repository.dart'
     as _i89;
 import 'package:taskora_provider/features/auth/login/presentation/cubits/login_cubit.dart'
@@ -119,6 +123,7 @@ extension GetItInjectableX on _i174.GetIt {
       preResolve: true,
     );
     gh.factory<_i222.AppCubit>(() => appModule.getAppCubit());
+    gh.factory<_i774.ChangePasswordCubit>(() => _i774.ChangePasswordCubit());
     gh.lazySingleton<_i76.LocationUpdateRepository>(
         () => appModule.locationUpdateRepository);
     gh.lazySingleton<_i1063.LocationUpdateService>(
@@ -128,20 +133,24 @@ extension GetItInjectableX on _i174.GetIt {
         () => appModule.getLocationService());
     gh.lazySingleton<_i785.ApiClient>(
         () => appModule.getApiClient(gh<_i361.Dio>()));
-    gh.factory<_i659.VerifyAccountRepository>(
-        () => _i659.VerifyAccountRepository(gh<_i785.ApiClient>()));
-    gh.factory<_i12.ResendOtpRepository>(
-        () => _i12.ResendOtpRepository(gh<_i785.ApiClient>()));
-    gh.factory<_i45.RegisterRepository>(
-        () => _i45.RegisterRepository(gh<_i785.ApiClient>()));
+    gh.factory<_i193.ProfileRepository>(
+        () => appModule.getProfileRepository(gh<_i361.Dio>()));
+    gh.factory<_i625.ChangePasswordRepository>(
+        () => _i625.ChangePasswordRepository(gh<_i785.ApiClient>()));
     gh.factory<_i89.LoginRepository>(
         () => _i89.LoginRepository(gh<_i785.ApiClient>()));
+    gh.factory<_i45.RegisterRepository>(
+        () => _i45.RegisterRepository(gh<_i785.ApiClient>()));
+    gh.factory<_i12.ResendOtpRepository>(
+        () => _i12.ResendOtpRepository(gh<_i785.ApiClient>()));
+    gh.factory<_i659.VerifyAccountRepository>(
+        () => _i659.VerifyAccountRepository(gh<_i785.ApiClient>()));
     gh.factory<_i760.StatisticsRepository>(
         () => _i760.StatisticsRepository(gh<_i785.ApiClient>()));
-    gh.factory<_i16.SlidersRepository>(
-        () => _i16.SlidersRepository(gh<_i785.ApiClient>()));
     gh.factory<_i637.FcmTokenRepository>(
         () => _i637.FcmTokenRepository(gh<_i785.ApiClient>()));
+    gh.factory<_i16.SlidersRepository>(
+        () => _i16.SlidersRepository(gh<_i785.ApiClient>()));
     gh.factory<_i330.FcmTokenCubit>(
         () => _i330.FcmTokenCubit(gh<_i637.FcmTokenRepository>()));
     gh.factory<_i981.OrdersRepository>(() => appModule.getOrdersRepository(
@@ -153,10 +162,6 @@ extension GetItInjectableX on _i174.GetIt {
               gh<_i785.ApiClient>(),
               gh<_i361.Dio>(),
             ));
-    gh.factory<_i193.ProfileRepository>(() => appModule.getProfileRepository(
-          gh<_i785.ApiClient>(),
-          gh<_i361.Dio>(),
-        ));
     return this;
   }
 }

@@ -11,5 +11,5 @@ class LoginState with _$LoginState {
   }) = Success;
   const factory LoginState.error({
     required String message,
-  }) = Error;
+  }) = LoginStateError;
 }

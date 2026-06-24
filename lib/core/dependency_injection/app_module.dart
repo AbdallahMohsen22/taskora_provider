@@ -104,8 +104,8 @@ abstract class AppModule {
 
   /// <!------ Profile ------->
   @factoryMethod
-  ProfileRepository getProfileRepository(ApiClient apiClient, Dio dio) =>
-      ProfileRepository(apiClient, dio);
+  ProfileRepository getProfileRepository(Dio dio) =>
+      ProfileRepository(dio);
 
   @injectable
   UpdateProfileCubit get updateProfileCubit => UpdateProfileCubit(

@@ -5,7 +5,7 @@ part 'value_failure.freezed.dart';
 
 /// Base Value Object class
 @freezed
-abstract class ValueFailure<T> with _$ValueFailure<T> {
+class ValueFailure<T> with _$ValueFailure<T> {
   /// Factory constructor for [ValueFailure.exceedingLength]
   ///
   /// This constructor is used to create a [ValueFailure] when a given value

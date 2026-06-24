@@ -5,9 +5,8 @@ import 'package:taskora_provider/features/auth/profile/data/models/update_profil
 import 'package:taskora_provider/features/auth/profile/data/models/update_profile_response_model.dart';
 
 class ProfileRepository {
-  const ProfileRepository(this._apiClient, this._dio);
+  const ProfileRepository(this._dio);
 
-  final ApiClient _apiClient;
   final Dio _dio;
 
   Future<UpdateProfileResponseModel> updateProfile(
@@ -21,7 +20,6 @@ class ProfileRepository {
     if (request.avatar != null) {
       final file = request.avatar!;
       final fileName = file.path.split('/').last;
-      final fileExtension = fileName.split('.').last;
 
       formData.files.add(
         MapEntry(

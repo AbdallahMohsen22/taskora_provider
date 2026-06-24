@@ -24,7 +24,8 @@ class LoginView extends StatefulWidget {
 }
 
 class _LoginViewState extends State<LoginView> {
-  String _phone = '';
+  String _email = '';
+  String _password = '';
   bool _isFormValid = false;
 
   @override
@@ -43,7 +44,10 @@ class _LoginViewState extends State<LoginView> {
                   description: message,
                   type: ToastificationType.success,
                 )
-                ..pushNamed(Routes.verifyAccount, arguments: _phone);
+                ..pushNamedAndRemoveUntil(
+                  Routes.navBar,
+                  predicate: (route) => false,
+                );
             },
             error: (message) {
               context.defaultSnackBar(
@@ -67,22 +71,45 @@ class _LoginViewState extends State<LoginView> {
                 ),
                 child: Column(
                   children: [
-                    verticalSpace(35),
+                    Expanded(
+                      child: SingleChildScrollView(
+                        child: Column(
+                          children: [
+                            verticalSpace(35),
 
-                    LoginForm(
-                      onFormChanged:
-                          ({
-                            required String phone,
-                            required bool isValid,
-                          }) {
-                            setState(() {
-                              _phone = phone;
-                              _isFormValid = isValid;
-                            });
-                          },
+                            LoginForm(
+                              onFormChanged:
+                                  ({
+                                    required String email,
+                                    required String password,
+                                    required bool isValid,
+                                  }) {
+                                    setState(() {
+                                      _email = email;
+                                      _password = password;
+                                      _isFormValid = isValid;
+                                    });
+                                  },
+                            ),
+                            hGap10,
+                            Align(
+                              alignment: AlignmentDirectional.centerEnd,
+                              child: TextButton(
+                                onPressed: () => context.pushNamed(Routes.changePass),
+                                child: Text(
+                                  context.tr.forgetPass,
+                                  style: CustomTextStyle.kTextStyleF13.copyWith(
+                                    color: AppColors.primaryBlue,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
                     ),
-
-                    const Spacer(),
+                    hGap15,
 
                     SizedBox(
                       width: double.infinity,
@@ -95,7 +122,8 @@ class _LoginViewState extends State<LoginView> {
                                 )
                             ? () {
                                 context.read<LoginCubit>().login(
-                                  phoneNumber: _phone,
+                                  email: _email,
+                                  password: _password,
                                 );
                               }
                             : null,
@@ -121,7 +149,7 @@ class _LoginViewState extends State<LoginView> {
                             ),
                           ),
                           orElse: () => Text(
-                            context.tr.sendActivationCode.toUpperCase(),
+                            context.tr.login.toUpperCase(),
                             style: CustomTextStyle.kBtnTextStyle,
                           ),
                         ),
@@ -129,7 +157,7 @@ class _LoginViewState extends State<LoginView> {
                     ),
                     hGap15,
 
-                    Row(
+                    /*Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Text(
@@ -154,7 +182,7 @@ class _LoginViewState extends State<LoginView> {
                           ),
                         ),
                       ],
-                    ),
+                    ),*/
                   ],
                 ),
               ),

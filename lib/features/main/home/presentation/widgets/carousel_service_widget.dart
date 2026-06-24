@@ -11,7 +11,6 @@ import 'package:taskora_provider/features/main/home/presentation/widgets/build_f
 import 'package:taskora_provider/features/sliders/data/models/sliders_response_model.dart';
 import 'package:taskora_provider/features/sliders/presentation/cubits/sliders_cubit.dart';
 import 'package:taskora_provider/features/sliders/presentation/cubits/sliders_state.dart';
-import 'package:taskora_provider/generated/assets.dart';
 
 class CarouselServiceWidget extends StatefulWidget {
   const CarouselServiceWidget({super.key});

@@ -41,11 +41,19 @@ class LocationService {
   }
 
   Future<String> getReadableLocation() async {
+    LocationData? locData;
     try {
-      final locData = await getLocation().timeout(const Duration(seconds: 15));
-      if (locData.latitude == null || locData.longitude == null) {
-        return "Unknown location";
-      }
+      locData = await getLocation().timeout(const Duration(seconds: 15));
+    } catch (e) {
+      debugPrint("LocationService: Error getting location: $e");
+      return "Unknown location";
+    }
+
+    if (locData.latitude == null || locData.longitude == null) {
+      return "Unknown location";
+    }
+
+    try {
       final placeMarks = await placemarkFromCoordinates(
         locData.latitude!,
         locData.longitude!,
@@ -53,12 +61,28 @@ class LocationService {
 
       if (placeMarks.isNotEmpty) {
         final place = placeMarks.first;
-        return "${place.name ?? ''}, ${place.locality ?? ''}, ${place.country ?? ''}";
+        final rawCity = place.locality?.isNotEmpty == true
+            ? place.locality!
+            : (place.administrativeArea?.isNotEmpty == true
+                ? place.administrativeArea!
+                : '');
+        
+        final city = (rawCity.isNotEmpty && !rawCity.contains('+')) ? rawCity : '';
+        final country = (place.country != null && !place.country!.contains('+')) ? place.country! : '';
+        
+        final parts = [city, country]
+            .where((part) => part.isNotEmpty)
+            .toList();
+        
+        if (parts.isNotEmpty) {
+          return parts.join(', ');
+        }
       }
     } catch (e) {
-      debugPrint("LocationService: Error getting readable location: $e");
+      debugPrint("LocationService: Geocoding failed, using coordinates fallback: $e");
     }
-    return "Unknown location";
+
+    return "${locData.latitude!.toStringAsFixed(4)}, ${locData.longitude!.toStringAsFixed(4)}";
   }
 }
 

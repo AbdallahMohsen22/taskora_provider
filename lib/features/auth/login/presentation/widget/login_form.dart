@@ -1,65 +1,87 @@
 import 'dart:async';
-import 'package:country_code_picker/country_code_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:taskora_provider/core/extensions/context_extensions.dart';
 import 'package:taskora_provider/core/extensions/string_extensions.dart';
 import 'package:taskora_provider/core/shared/widgets/custom_form_field.dart';
 import 'package:taskora_provider/core/shared/widgets/gaps.dart';
+import 'package:taskora_provider/core/theme/app_colors.dart';
 import 'package:taskora_provider/core/theme/app_text_styles.dart';
 import 'package:taskora_provider/core/utils/dimensions.dart';
 
 class LoginForm extends StatefulWidget {
   const LoginForm({
-    required this.onFormChanged, super.key,
+    required this.onFormChanged,
+    super.key,
   });
 
   final Function({
-    required String phone,
+    required String email,
+    required String password,
     required bool isValid,
-  })
-  onFormChanged;
+  }) onFormChanged;
 
   @override
   State<LoginForm> createState() => _LoginFormState();
 }
 
 class _LoginFormState extends State<LoginForm> {
-  final TextEditingController _phoneController = TextEditingController();
-  final StreamController<String?> _phoneErrorController =
+  final TextEditingController _emailController = TextEditingController();
+  final TextEditingController _passwordController = TextEditingController();
+
+  final StreamController<String?> _emailErrorController =
+      StreamController<String?>.broadcast();
+  final StreamController<String?> _passwordErrorController =
       StreamController<String?>.broadcast();
 
-  String _selectedCountryCode = '+966';
+  bool _isPasswordObscured = true;
 
   @override
   void initState() {
     super.initState();
-    _phoneController.addListener(_validateForm);
+    _emailController.addListener(_validateForm);
+    _passwordController.addListener(_validateForm);
   }
 
   @override
   void dispose() {
-    _phoneController.dispose();
-    _phoneErrorController.close();
+    _emailController.dispose();
+    _passwordController.dispose();
+    _emailErrorController.close();
+    _passwordErrorController.close();
     super.dispose();
   }
 
   void _validateForm() {
-    final phone = _phoneController.text.trim();
+    final email = _emailController.text.trim();
+    final password = _passwordController.text;
 
-    // Validate phone
-    if (phone.isEmpty) {
-      _phoneErrorController.add('Phone number is required');
-    } else if (!phone.isValidPhone()) {
-      _phoneErrorController.add('Please enter a valid phone number');
+    // Validate email
+    if (email.isEmpty) {
+      _emailErrorController.add('Email is required');
+    } else if (!email.isValidEmail()) {
+      _emailErrorController.add('Please enter a valid email address');
     } else {
-      _phoneErrorController.add(null);
+      _emailErrorController.add(null);
+    }
+
+    // Validate password
+    if (password.isEmpty) {
+      _passwordErrorController.add('Password is required');
+    } else if (password.length < 6) {
+      _passwordErrorController.add('Password must be at least 6 characters');
+    } else {
+      _passwordErrorController.add(null);
     }
 
     // Check if form is valid
-    final isValid = phone.isNotEmpty && phone.isValidPhone();
+    final isValid = email.isNotEmpty &&
+        email.isValidEmail() &&
+        password.isNotEmpty &&
+        password.length >= 6;
 
     widget.onFormChanged(
-      phone: '$_selectedCountryCode$phone',
+      email: email,
+      password: password,
       isValid: isValid,
     );
   }
@@ -76,28 +98,38 @@ class _LoginFormState extends State<LoginForm> {
           ),
         ),
         hGap35,
-        Text(context.tr.phoneNumber),
+        Text(context.tr.email),
         hGap10,
         CustomFormField(
-          controller: _phoneController,
-          stream: _phoneErrorController.stream,
+          controller: _emailController,
+          stream: _emailErrorController.stream,
           onChanged: (value) => _validateForm(),
-          label: context.tr.pleaseEnterYourMobileNumberToReceiveActivationCode,
-          postIcon: CountryCodePicker(
-            headerTextStyle: CustomTextStyle.kTextStyleF20,
-            initialSelection: 'SA',
-            favorite: const ['966', 'SA'],
-            onChanged: (code) {
-              _selectedCountryCode = code.dialCode ?? '+966';
-              _validateForm();
-            },
-            onInit: (code) {
-              _selectedCountryCode = code?.dialCode ?? '+966';
-            },
-            textStyle: CustomTextStyle.kTextStyleF10,
-          ),
-          keyboardType: TextInputType.phone,
+          label: 'Enter email address',
+          keyboardType: TextInputType.emailAddress,
+          nextAction: TextInputAction.next,
+        ),
+        hGap15,
+        Text(context.tr.password),
+        hGap10,
+        CustomFormField(
+          controller: _passwordController,
+          stream: _passwordErrorController.stream,
+          onChanged: (value) => _validateForm(),
+          label: 'Enter password',
+          isPassword: _isPasswordObscured,
+          keyboardType: TextInputType.visiblePassword,
           nextAction: TextInputAction.done,
+          postIcon: IconButton(
+            icon: Icon(
+              _isPasswordObscured ? Icons.visibility_off : Icons.visibility,
+              color: AppColors.grey,
+            ),
+            onPressed: () {
+              setState(() {
+                _isPasswordObscured = !_isPasswordObscured;
+              });
+            },
+          ),
         ),
       ],
     );

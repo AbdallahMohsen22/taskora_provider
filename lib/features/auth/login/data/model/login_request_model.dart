@@ -1,7 +1,14 @@
 class LoginRequestModel {
-  LoginRequestModel({required this.phoneNumber});
+  LoginRequestModel({
+    required this.email,
+    required this.password,
+  });
 
-  final String phoneNumber;
+  final String email;
+  final String password;
 
-  Map<String, dynamic> toJson() => {'phone': phoneNumber};
+  Map<String, dynamic> toJson() => {
+        'email': email,
+        'password': password,
+      };
 }

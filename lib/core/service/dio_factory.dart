@@ -86,12 +86,6 @@ class DioFactory {
         onError: (error, handler) {
           debugPrint("Response status: ${error.response?.statusCode}");
           debugPrint("Response data: ${error.response?.data}");
-          String? errorMessage;
-          if (error.response?.data is Map<String, dynamic>) {
-            final responseData = error.response!.data as Map<String, dynamic>;
-            errorMessage = responseData['message'] as String?;
-          }
-
           final failure = ErrorHandler.handle(error).failure;
           handler.reject(
             DioException(

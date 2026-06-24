@@ -193,6 +193,35 @@ class _ApiClient implements ApiClient {
   }
 
   @override
+  Future<ChangePasswordResponseModel> changePassword(
+      ChangePasswordRequestModel changePasswordRequestModel) async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{};
+    final _data = <String, dynamic>{};
+    _data.addAll(changePasswordRequestModel.toJson());
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<ChangePasswordResponseModel>(Options(
+      method: 'PATCH',
+      headers: _headers,
+      extra: _extra,
+    )
+            .compose(
+              _dio.options,
+              'v1/profile/change-password',
+              queryParameters: queryParameters,
+              data: _data,
+            )
+            .copyWith(
+                baseUrl: _combineBaseUrls(
+              _dio.options.baseUrl,
+              baseUrl,
+            ))));
+    final value = ChangePasswordResponseModel.fromJson(_result.data!);
+    return value;
+  }
+
+  @override
   Future<LocationUpdatedResponseModel> updateLocation(
       LocationUpdatedRequestBody locationUpdatedRequestBody) async {
     const _extra = <String, dynamic>{};

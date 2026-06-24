@@ -28,6 +28,8 @@ import 'package:taskora_provider/features/order_details/presentation/views/order
 import 'package:taskora_provider/features/pages/presentation/cubits/about_cubit.dart';
 import 'package:taskora_provider/features/pages/presentation/cubits/contact_us_cubit.dart';
 import 'package:taskora_provider/features/pages/presentation/cubits/privacy_policy_cubit.dart';
+import 'package:taskora_provider/features/auth/change_password/presentation/cubits/change_password_cubit.dart';
+import 'package:taskora_provider/features/auth/change_password/presentation/pages/change_password_view.dart';
 import 'package:taskora_provider/main_view.dart';
 import 'package:universal_platform/universal_platform.dart';
 
@@ -39,6 +41,15 @@ class AppRouters {
         return _buildRoute(const MainView(), isIOS, settings);
       case Routes.login:
         return _buildRoute(const LoginView(), isIOS, settings);
+      case Routes.changePass:
+        return _buildRoute(
+          BlocProvider(
+            create: (context) => di<ChangePasswordCubit>(),
+            child: const ChangePasswordView(),
+          ),
+          isIOS,
+          settings,
+        );
       case Routes.register:
         return _buildRoute(const RegisterView(), isIOS, settings);
       case Routes.profilePage:

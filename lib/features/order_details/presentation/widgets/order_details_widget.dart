@@ -27,16 +27,6 @@ class OrderDetailsWidget extends StatelessWidget {
     return context.tr.services;
   }
 
-  String _formatDate(String? dateString) {
-    if (dateString == null) return '';
-    try {
-      final date = DateTime.parse(dateString);
-      return date.stringFormat(DateFormatType.shortDayMonthYear);
-    } catch (e) {
-      return dateString;
-    }
-  }
-
   String _formatDateTime(String? dateString) {
     if (dateString == null) return '';
     try {

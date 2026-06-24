@@ -28,6 +28,9 @@ import 'package:taskora_provider/features/pages/data/models/faq_response_model.d
 import 'package:taskora_provider/features/pages/data/models/privacy_policy_response_model.dart';
 import 'package:taskora_provider/features/sliders/data/models/sliders_response_model.dart';
 
+import 'package:taskora_provider/features/auth/change_password/data/models/change_password_request_model.dart';
+import 'package:taskora_provider/features/auth/change_password/data/models/change_password_response_model.dart';
+
 part 'api_client.g.dart';
 
 @RestApi(baseUrl: ApiConstants.apiBaseUrl)
@@ -63,6 +66,11 @@ abstract class ApiClient {
   @PATCH(ApiConstants.updateFcmTokenEndPoint)
   Future<UpdateFcmTokenResponseModel> updateFcmToken(
     @Body() UpdateFcmTokenRequestModel body,
+  );
+
+  @PATCH(ApiConstants.changePasswordEndPoint)
+  Future<ChangePasswordResponseModel> changePassword(
+    @Body() ChangePasswordRequestModel changePasswordRequestModel,
   );
 
   /// Location

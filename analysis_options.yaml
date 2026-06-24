@@ -24,7 +24,7 @@ analyzer:
     invalid_assignment: warning
     no_duplicate_case_values: error
     invalid_annotation_target: ignore
-    prefer-trailing-comma: error
+    require_trailing_commas: error
 
   exclude:
     - "**/*.g.dart"
