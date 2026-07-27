@@ -159,6 +159,8 @@ class OrderUser {
   final String? avatar;
   final int? id;
   final String? address;
+  final String? name;
+  final OrderUserLocation? location;
 
   OrderUser({
     this.firstName,
@@ -167,12 +169,30 @@ class OrderUser {
     this.avatar,
     this.id,
     this.address,
+    this.name,
+    this.location,
   });
 
   factory OrderUser.fromJson(Map<String, dynamic> json) =>
       _$OrderUserFromJson(json);
 
   Map<String, dynamic> toJson() => _$OrderUserToJson(this);
+}
+
+@JsonSerializable()
+class OrderUserLocation {
+  final double? lat;
+  final double? long;
+
+  OrderUserLocation({
+    this.lat,
+    this.long,
+  });
+
+  factory OrderUserLocation.fromJson(Map<String, dynamic> json) =>
+      _$OrderUserLocationFromJson(json);
+
+  Map<String, dynamic> toJson() => _$OrderUserLocationToJson(this);
 }
 
 @JsonSerializable()

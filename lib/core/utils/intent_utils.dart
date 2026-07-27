@@ -24,6 +24,13 @@ class IntentUtils {
     await launchUrl(launchUri);
   }
 
+  static Future<void> openMap(double lat, double long) async {
+    final mapUri = Uri.parse(
+      'https://www.google.com/maps/search/?api=1&query=$lat,$long',
+    );
+    await launchUrl(mapUri, mode: LaunchMode.externalApplication);
+  }
+
   static Future<void> openWhatsApp({
     required String phoneNumber,
     String message = "",

@@ -18,7 +18,8 @@ class LoginForm extends StatefulWidget {
     required String email,
     required String password,
     required bool isValid,
-  }) onFormChanged;
+  })
+  onFormChanged;
 
   @override
   State<LoginForm> createState() => _LoginFormState();
@@ -74,7 +75,8 @@ class _LoginFormState extends State<LoginForm> {
     }
 
     // Check if form is valid
-    final isValid = email.isNotEmpty &&
+    final isValid =
+        email.isNotEmpty &&
         email.isValidEmail() &&
         password.isNotEmpty &&
         password.length >= 6;
@@ -104,7 +106,7 @@ class _LoginFormState extends State<LoginForm> {
           controller: _emailController,
           stream: _emailErrorController.stream,
           onChanged: (value) => _validateForm(),
-          label: 'Enter email address',
+          label: "example@gmail.com",
           keyboardType: TextInputType.emailAddress,
           nextAction: TextInputAction.next,
         ),
@@ -115,7 +117,7 @@ class _LoginFormState extends State<LoginForm> {
           controller: _passwordController,
           stream: _passwordErrorController.stream,
           onChanged: (value) => _validateForm(),
-          label: 'Enter password',
+          label: '********',
           isPassword: _isPasswordObscured,
           keyboardType: TextInputType.visiblePassword,
           nextAction: TextInputAction.done,

@@ -2,6 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:taskora_provider/core/dependency_injection/injector.dart';
+import 'package:taskora_provider/core/router/route_arguments.dart';
 import 'package:taskora_provider/core/router/routes.dart';
 import 'package:taskora_provider/core/shared/cubits/user_cubit/user_cubit.dart';
 import 'package:taskora_provider/features/auth/login/presentation/pages/login_view.dart';
@@ -18,6 +19,7 @@ import 'package:taskora_provider/features/location/presentation/cubits/location_
 import 'package:taskora_provider/features/location/presentation/views/locations_list_view.dart';
 import 'package:taskora_provider/features/location/presentation/views/select_location_view.dart';
 import 'package:taskora_provider/features/location/presentation/views/view_location_on_map_view.dart';
+import 'package:taskora_provider/features/main/orders/data/models/get_all_orders_response_model.dart';
 import 'package:taskora_provider/features/main/settings/presentation/views/about_app_view.dart';
 import 'package:taskora_provider/features/main/settings/presentation/views/privacy_policy_view.dart';
 import 'package:taskora_provider/features/main/settings/presentation/views/technical_support_view.dart';
@@ -159,10 +161,15 @@ class AppRouters {
       case Routes.sendMoney:
         return _buildRoute(const SendMoneyView(), isIOS, settings);
       case Routes.orderDetails:
-        // Handle both int and String orderId arguments
+        // Handle OrderDetailsArgs (with customer data), and plain int/String
+        // orderId (e.g. from push notifications, which have no customer data)
         int? orderId;
+        OrderUser? customer;
         final args = settings.arguments;
-        if (args is int) {
+        if (args is OrderDetailsArgs) {
+          orderId = args.orderId;
+          customer = args.user;
+        } else if (args is int) {
           orderId = args;
         } else if (args is String) {
           orderId = int.tryParse(args);
@@ -179,7 +186,10 @@ class AppRouters {
           BlocProvider(
             create: (context) =>
                 di<OrderDetailsCubit>()..getOrderDetails(finalOrderId),
-            child: OrderDetailsView(orderId: finalOrderId),
+            child: OrderDetailsView(
+              orderId: finalOrderId,
+              customer: customer,
+            ),
           ),
           isIOS,
           settings,

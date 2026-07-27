@@ -9,17 +9,23 @@ import 'package:taskora_provider/core/shared/widgets/gaps.dart';
 import 'package:taskora_provider/core/shared/widgets/help_us_improve_our_services_dialog.dart';
 import 'package:taskora_provider/core/theme/app_colors.dart';
 import 'package:taskora_provider/core/utils/dimensions.dart';
+import 'package:taskora_provider/features/main/orders/data/models/get_all_orders_response_model.dart';
 import 'package:taskora_provider/features/order_details/presentation/cubits/order_details_cubit.dart';
 import 'package:taskora_provider/features/order_details/presentation/cubits/order_details_state.dart';
+import 'package:taskora_provider/features/order_details/presentation/widgets/customer_info_container.dart';
 import 'package:taskora_provider/features/order_details/presentation/widgets/order_details_widget.dart';
 import 'package:taskora_provider/features/order_details/presentation/widgets/service_pricing_section.dart';
 import 'package:taskora_provider/features/order_details/presentation/widgets/total_service_container.dart';
 import 'package:taskora_provider/features/order_details/presentation/widgets/tracking_order_status_container.dart';
 
 class OrderDetailsView extends StatelessWidget {
-  const OrderDetailsView({required this.orderId, super.key});
+  const OrderDetailsView({required this.orderId, this.customer, super.key});
 
   final int orderId;
+
+  /// Customer info passed in from the orders list (the order-details API
+  /// endpoint itself does not return a `user` object, only `user_id`).
+  final OrderUser? customer;
 
   /// Maps order status to tracking step
   /// 0: pending - waiting for order confirmation
@@ -100,11 +106,36 @@ class OrderDetailsView extends StatelessWidget {
                                 orderId: orderId,
                               ),
                             hGap20,
+                            if (customer != null) ...[
+                              CustomerInfoContainer(
+                                name: customer!.name,
+                                firstName: customer!.firstName,
+                                lastName: customer!.lastName,
+                                phone: customer!.phone,
+                                avatar: customer!.avatar,
+                                address: customer!.address,
+                                lat: customer!.location?.lat,
+                                long: customer!.location?.long,
+                              ),
+                              hGap20,
+                            ] else if (orderDetails.user != null) ...[
+                              CustomerInfoContainer(
+                                name: orderDetails.user!.name,
+                                firstName: orderDetails.user!.firstName,
+                                lastName: orderDetails.user!.lastName,
+                                phone: orderDetails.user!.phone,
+                                avatar: orderDetails.user!.avatar,
+                                address: orderDetails.user!.address,
+                                lat: orderDetails.user!.location?.lat,
+                                long: orderDetails.user!.location?.long,
+                              ),
+                              hGap20,
+                            ],
                             OrderDetailsWidget(
                               orderDetails: orderDetails,
                             ),
                             hGap20,
-                            if (currentTrackingStep != 3)
+                            /*if (currentTrackingStep != 3)
                               TextButton(
                                 onPressed: () {
                                   context.pushNamedAndRemoveUntil(
@@ -113,7 +144,7 @@ class OrderDetailsView extends StatelessWidget {
                                   );
                                 },
                                 child: Text(context.tr.cancel_order),
-                              ),
+                              ),*/
                             if (currentTrackingStep == 3)
                               TotalServiceContainer(
                                 orderDetails: orderDetails,

@@ -113,6 +113,10 @@ OrderUser _$OrderUserFromJson(Map<String, dynamic> json) => OrderUser(
       avatar: json['avatar'] as String?,
       id: (json['id'] as num?)?.toInt(),
       address: json['address'] as String?,
+      name: json['name'] as String?,
+      location: json['location'] == null
+          ? null
+          : OrderUserLocation.fromJson(json['location'] as Map<String, dynamic>),
     );
 
 Map<String, dynamic> _$OrderUserToJson(OrderUser instance) => <String, dynamic>{
@@ -122,6 +126,20 @@ Map<String, dynamic> _$OrderUserToJson(OrderUser instance) => <String, dynamic>{
       'avatar': instance.avatar,
       'id': instance.id,
       'address': instance.address,
+      'name': instance.name,
+      'location': instance.location,
+    };
+
+OrderUserLocation _$OrderUserLocationFromJson(Map<String, dynamic> json) =>
+    OrderUserLocation(
+      lat: (json['lat'] as num?)?.toDouble(),
+      long: (json['long'] as num?)?.toDouble(),
+    );
+
+Map<String, dynamic> _$OrderUserLocationToJson(OrderUserLocation instance) =>
+    <String, dynamic>{
+      'lat': instance.lat,
+      'long': instance.long,
     };
 
 OrderDetails _$OrderDetailsFromJson(Map<String, dynamic> json) => OrderDetails(

@@ -67,7 +67,7 @@ class _CustomFormFieldState extends State<CustomFormField> {
               maxLines: widget.maxLines,
               initialValue: widget.initValue,
               inputFormatters: widget.formatters,
-              style: CustomTextStyle.kFormFieldTextStyle,
+              style: CustomTextStyle.kTextStyleF16,
               decoration: InputDecoration(
                 alignLabelWithHint: true,
                 contentPadding:

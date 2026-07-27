@@ -55,6 +55,7 @@ class OrderDetailsData {
   final Branch? branch;
   final Technician? technician;
   final OrderDetails? details;
+  final OrderDetailsUser? user;
 
   OrderDetailsData({
     this.id,
@@ -77,6 +78,7 @@ class OrderDetailsData {
     this.branch,
     this.technician,
     this.details,
+    this.user,
   });
 
   factory OrderDetailsData.fromJson(Map<String, dynamic> json) =>
@@ -265,4 +267,50 @@ class Technician {
       _$TechnicianFromJson(json);
 
   Map<String, dynamic> toJson() => _$TechnicianToJson(this);
+}
+
+@JsonSerializable()
+class OrderDetailsUser {
+  @JsonKey(name: 'first_name')
+  final String? firstName;
+  @JsonKey(name: 'last_name')
+  final String? lastName;
+  final String? phone;
+  final String? avatar;
+  final String? address;
+  final OrderDetailsUserLocation? location;
+  final int? id;
+  final String? name;
+
+  OrderDetailsUser({
+    this.firstName,
+    this.lastName,
+    this.phone,
+    this.avatar,
+    this.address,
+    this.location,
+    this.id,
+    this.name,
+  });
+
+  factory OrderDetailsUser.fromJson(Map<String, dynamic> json) =>
+      _$OrderDetailsUserFromJson(json);
+
+  Map<String, dynamic> toJson() => _$OrderDetailsUserToJson(this);
+}
+
+@JsonSerializable()
+class OrderDetailsUserLocation {
+  final double? lat;
+  final double? long;
+
+  OrderDetailsUserLocation({
+    this.lat,
+    this.long,
+  });
+
+  factory OrderDetailsUserLocation.fromJson(Map<String, dynamic> json) =>
+      _$OrderDetailsUserLocationFromJson(json);
+
+  Map<String, dynamic> toJson() => _$OrderDetailsUserLocationToJson(this);
 }

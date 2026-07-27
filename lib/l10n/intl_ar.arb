@@ -562,7 +562,7 @@
   "add_video": "اضافة فيديو",
   "services_need_inspection": "خدمات تحتاج الى معاينة الفني",
   "price_after_inspection": "السعر الخدمة بعد المعاينة",
-  "cancel_ok": "الغاء موافق",
+  "ok": "موافق",
   "product_specifications": "مواصفات المنتج",
   "location_and_facilities": "الموقع والمرافق العامة",
   "reviews": "التقييمات",
@@ -732,5 +732,8 @@
   "update": "تحديث",
   "deleteAccount": "حذف الحساب",
   "deleteAccountDescription": "هل أنت متأكد من رغبتك في حذف حسابك؟ هذا الإجراء نهائي وسيؤدي إلى إزالة جميع بياناتك.",
-  "please_select_location_and_enter_address": "الرجاء اختيار الموقع وادخال العنوان"
+  "please_select_location_and_enter_address": "الرجاء اختيار الموقع وادخال العنوان",
+  "customer_information": "معلومات العميل",
+  "call": "اتصال",
+  "customer_address": "عنوان العميل"
 }

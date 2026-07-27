@@ -1,32 +1,12 @@
 name: taskora_provider
 description: "A new Flutter project."
-# The following line prevents the package from being accidentally published to
-# pub.dev using `flutter pub publish`. This is preferred for private packages.
-publish_to: "none" # Remove this line if you wish to publish to pub.dev
+publish_to: "none" 
 
-# The following defines the version and build number for your application.
-# A version number is three numbers separated by dots, like 1.2.43
-# followed by an optional build number separated by a +.
-# Both the version and the builder number may be overridden in flutter
-# build by specifying --build-name and --build-number, respectively.
-# In Android, build-name is used as versionName while build-number used as versionCode.
-# Read more about Android versioning at https://developer.android.com/studio/publish/versioning
-# In iOS, build-name is used as CFBundleShortVersionString while build-number is used as CFBundleVersion.
-# Read more about iOS versioning at
-# https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
-# In Windows, build-name is used as the major, minor, and patch parts
-# of the product and file versions while build-number is used as the build suffix.
-version: 1.0.5+5
+version: 1.0.7+7
 
 environment:
   sdk: ^3.9.0
 
-# Dependencies specify other packages that your package needs in order to work.
-# To automatically upgrade your package dependencies to the latest versions
-# consider running `flutter pub upgrade --major-versions`. Alternatively,
-# dependencies can be manually updated by changing the version numbers below to
-# the latest version available on pub.dev. To see which dependencies have newer
-# versions available, run `flutter pub outdated`.
 dependencies:
   async:
   cupertino_icons: ^1.0.8
@@ -42,7 +22,7 @@ dependencies:
   fpdart: ^1.1.1
   equatable: ^2.0.7
   get_it: ^8.0.2
-  injectable: ^2.5.0
+  injectable: ^2.7.1
 
   # HTTP & Networking
   dio: ^5.7.0
@@ -56,7 +36,7 @@ dependencies:
   connectivity_plus: ^6.0.5
   universal_platform: ^1.1.0
   envied: ^1.1.1
-  freezed_annotation: ^2.4.4
+  freezed_annotation: ^3.1.0
 
   # Firebase
   firebase_core:
@@ -93,7 +73,7 @@ dependencies:
   # Utilities
   path_provider: ^2.1.4
   path: ^1.9.1
-  json_annotation: ^4.9.0
+  json_annotation: ^4.12.0
   uuid: ^4.4.0
   meta:
   dartx: ^1.2.0
@@ -140,7 +120,7 @@ dependencies:
   asset_showcase: ^1.0.4
   high_q_notifications: ^2.0.0
   syncfusion_flutter_sliders: ^30.2.6
-  font_awesome_flutter: ^10.9.1
+  font_awesome_flutter: ^11.0.0 # 10.x extends IconData, which is `final` as of Flutter 3.44
   location: ^8.0.1
   geocoding: ^3.0.0
   flutter_local_notifications: ^19.4.1
@@ -158,14 +138,16 @@ dev_dependencies:
 
   # Code Generators
   build_runner: ^2.4.5 # Build system for code generation
-  intl_translation: ^0.20.1
   bloc_test: ^10.0.0
   envied_generator: ^1.1.1 # Generator for Envied package
-  freezed: ^2.4.5 # Downgraded for compatibility
-  json_serializable: ^6.7.1 # JSON serialization code generator
-  hive_generator: ^2.0.1 # Generates TypeAdapters for Hive
-  injectable_generator: ^2.6.2 # Dependency injection code generator
-  retrofit_generator: 7.0.8 # Generator for Retrofit-based HTTP client
+  freezed: ^3.2.5 # Requires analyzer >=9; freezed 2.x is capped at analyzer <8
+  json_serializable: ^6.14.0 # JSON serialization code generator
+  # NOTE: hive_generator is intentionally absent. It is pinned to `analyzer <7`,
+  # which cannot co-exist with the analyzer required by retrofit_generator /
+  # build_runner on Dart 3.12. UserModel is the only Hive type in the app and
+  # its adapter is hand-maintained in lib/core/shared/models/user_model_adapter.dart
+  injectable_generator: ^2.12.1 # Dependency injection code generator
+  retrofit_generator: ^10.2.8 # Generator for Retrofit-based HTTP client
   flutter_lints: ^4.0.0 # Downgraded for compatibility
 
   # Web Support

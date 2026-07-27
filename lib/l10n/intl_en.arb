@@ -562,7 +562,7 @@
   "add_video": "Add Video",
   "services_need_inspection": "Services need technician inspection",
   "price_after_inspection": "Price after inspection",
-  "cancel_ok": "Cancel / OK",
+  "ok": "OK",
   "product_specifications": "Product Specifications",
   "location_and_facilities": "Location & Facilities",
   "reviews": "Reviews",
@@ -732,5 +732,8 @@
       "update": "Update",
       "deleteAccount": "Delete Account",
       "deleteAccountDescription": "Are you sure you want to delete your account? This action is permanent and will remove all your data.",
-  "please_select_location_and_enter_address": "Please select location and enter address"
+  "please_select_location_and_enter_address": "Please select location and enter address",
+  "customer_information": "Customer Information",
+  "call": "Call",
+  "customer_address": "Customer Address"
 }
