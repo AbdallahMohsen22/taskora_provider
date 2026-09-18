@@ -1,13 +1,51 @@
 {
   "project_info": {
-    "project_number": "837806736420",
-    "project_id": "taskora-provider",
-    "storage_bucket": "taskora-provider.firebasestorage.app"
+    "project_number": "1082222861713",
+    "project_id": "taskora-d1af6",
+    "storage_bucket": "taskora-d1af6.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:837806736420:android:30a4dc7f292ca3bfb204b1",
+        "mobilesdk_app_id": "1:1082222861713:android:72eb84df32f4edd208ce30",
+        "android_client_info": {
+          "package_name": "com.coddiv.raghwaWash"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDWltkae20wngZVC0bQl1DuyOST4GjGtgg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1082222861713:android:5c8502d2a58c6b2d08ce30",
+        "android_client_info": {
+          "package_name": "com.coddiv.taskora"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDWltkae20wngZVC0bQl1DuyOST4GjGtgg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1082222861713:android:13284a53c71130e608ce30",
         "android_client_info": {
           "package_name": "com.coddiv.taskora_provider"
         }
@@ -15,7 +53,7 @@
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyCNk1bGefcqYrFYiOiuCcIsYWjJGtHcDm8"
+          "current_key": "AIzaSyDWltkae20wngZVC0bQl1DuyOST4GjGtgg"
         }
       ],
       "services": {
