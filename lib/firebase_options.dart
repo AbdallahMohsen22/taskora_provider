@@ -50,19 +50,19 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyCNk1bGefcqYrFYiOiuCcIsYWjJGtHcDm8',
-    appId: '1:837806736420:android:30a4dc7f292ca3bfb204b1',
-    messagingSenderId: '837806736420',
-    projectId: 'taskora-provider',
-    storageBucket: 'taskora-provider.firebasestorage.app',
+    apiKey: 'AIzaSyDWltkae20wngZVC0bQl1DuyOST4GjGtgg',
+    appId: '1:1082222861713:android:13284a53c71130e608ce30',
+    messagingSenderId: '1082222861713',
+    projectId: 'taskora-d1af6',
+    storageBucket: 'taskora-d1af6.firebasestorage.app',
   );
 
   static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: 'AIzaSyD2Iml3J3jhBp4oenmNfTQoVv2gs_9mP6o',
-    appId: '1:837806736420:ios:c50da18d2e5eea53b204b1',
-    messagingSenderId: '837806736420',
-    projectId: 'taskora-provider',
-    storageBucket: 'taskora-provider.firebasestorage.app',
+    apiKey: 'AIzaSyDEPRbMJRaNbtAkY8xT1FodyDULNxCPJoA',
+    appId: '1:1082222861713:ios:ece51790965813be08ce30',
+    messagingSenderId: '1082222861713',
+    projectId: 'taskora-d1af6',
+    storageBucket: 'taskora-d1af6.firebasestorage.app',
     iosBundleId: 'com.coddiv.taskoraProvider',
   );
 }
