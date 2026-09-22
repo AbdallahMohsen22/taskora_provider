@@ -13,7 +13,6 @@ import 'package:taskora_provider/core/exceptions/exception_observer.dart';
 import 'package:taskora_provider/core/resources/firebase/firebase_resources.dart';
 import 'package:taskora_provider/core/service/fcm_service.dart';
 import 'package:taskora_provider/core/theme/app_text_styles.dart';
-import 'package:taskora_provider/core/theme/app_theme.dart';
 import 'package:taskora_provider/core/utils/cubit_observer.dart';
 import 'package:taskora_provider/core/utils/logger.dart';
 import 'package:taskora_provider/firebase_options.dart';
@@ -105,6 +104,9 @@ class AppConfig extends ApplicationConfig {
 
   void _setupErrorHandling() {
     ErrorWidget.builder = (FlutterErrorDetails errorDetails) {
+      // Also print to the console so the real build error is visible during
+      // development, not just whatever gets reported to Crashlytics.
+      logFlutterError(errorDetails);
       try {
         FirebaseCrashlytics.instance.recordError(
           errorDetails.exception,
@@ -113,18 +115,25 @@ class AppConfig extends ApplicationConfig {
         );
       } catch (_) {}
 
-      return MaterialApp(
-        debugShowCheckedModeBanner: false,
-        theme: AppTheme.lightTheme,
-        home: Scaffold(
-          body: Center(
-            child: Padding(
-              padding: const EdgeInsets.all(24.0),
-              child: Text(
-                S.current.common_somethingWentWrong,
-                textAlign: TextAlign.center,
-                style: CustomTextStyle.kTextStyleF18,
-              ),
+      // ErrorWidget.builder replaces just the ONE widget that crashed,
+      // wherever it sits in the tree - it is not necessarily the app root.
+      // Returning a full MaterialApp here (as this previously did) nests a
+      // second MaterialApp inside the real one; that nested MaterialApp's
+      // own Scaffold/ScaffoldMessenger then fails with "No MediaQuery
+      // widget ancestor found" because it isn't wrapped by the engine's
+      // View the way the real root MaterialApp is - masking the original
+      // error behind a second, unrelated crash. A bare Material avoids
+      // that: it needs no Navigator/MediaQuery of its own and renders
+      // correctly no matter where in the tree it's inserted.
+      return Material(
+        color: Colors.white,
+        child: Center(
+          child: Padding(
+            padding: const EdgeInsets.all(24.0),
+            child: Text(
+              S.current.common_somethingWentWrong,
+              textAlign: TextAlign.center,
+              style: CustomTextStyle.kTextStyleF18,
             ),
           ),
         ),

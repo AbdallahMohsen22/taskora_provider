@@ -1,4 +1,5 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
+// dart format width=80
 
 // **************************************************************************
 // InjectableConfigGenerator
@@ -62,10 +63,22 @@ import 'package:taskora_provider/features/main/orders/data/repositories/orders_r
     as _i981;
 import 'package:taskora_provider/features/main/orders/presentation/cubits/orders_cubit.dart'
     as _i663;
+import 'package:taskora_provider/features/main/wallet/data/repositories/wallet_repository.dart'
+    as _i667;
+import 'package:taskora_provider/features/main/wallet/presentation/cubits/gift_cubit.dart'
+    as _i249;
+import 'package:taskora_provider/features/main/wallet/presentation/cubits/wallet_cubit.dart'
+    as _i907;
 import 'package:taskora_provider/features/notifications/data/repositories/fcm_token_repository.dart'
     as _i637;
+import 'package:taskora_provider/features/notifications/data/repositories/notifications_repository.dart'
+    as _i765;
 import 'package:taskora_provider/features/notifications/presentation/cubits/fcm_token_cubit.dart'
     as _i330;
+import 'package:taskora_provider/features/notifications/presentation/cubits/notifications_list_cubit.dart'
+    as _i850;
+import 'package:taskora_provider/features/notifications/presentation/cubits/unread_notifications_cubit.dart'
+    as _i386;
 import 'package:taskora_provider/features/order_details/data/repositories/order_details_repository.dart'
     as _i89;
 import 'package:taskora_provider/features/order_details/presentation/cubits/order_details_cubit.dart'
@@ -86,16 +99,12 @@ import 'package:taskora_provider/features/sliders/presentation/cubits/sliders_cu
     as _i755;
 
 extension GetItInjectableX on _i174.GetIt {
-// initializes the registration of main-scope dependencies inside of GetIt
+  // initializes the registration of main-scope dependencies inside of GetIt
   Future<_i174.GetIt> init({
     String? environment,
     _i526.EnvironmentFilter? environmentFilter,
   }) async {
-    final gh = _i526.GetItHelper(
-      this,
-      environment,
-      environmentFilter,
-    );
+    final gh = _i526.GetItHelper(this, environment, environmentFilter);
     final appModule = _$AppModule();
     gh.factory<_i579.LocationListCubit>(() => appModule.locationListCubit);
     gh.factory<_i843.AddLocationCubit>(() => appModule.addLocationCubit);
@@ -110,14 +119,15 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i663.OrdersCubit>(() => appModule.ordersCubit);
     gh.factory<_i677.OrderDetailsCubit>(() => appModule.orderDetailsCubit);
     gh.factory<_i486.UpdateProfileCubit>(() => appModule.updateProfileCubit);
+    gh.factory<_i850.NotificationsListCubit>(
+      () => appModule.notificationsListCubit,
+    );
+    gh.factory<_i249.GiftCubit>(() => appModule.giftCubit);
     gh.factory<_i564.AboutCubit>(() => appModule.aboutCubit);
     gh.factory<_i599.PrivacyPolicyCubit>(() => appModule.privacyPolicyCubit);
     gh.factory<_i411.FaqCubit>(() => appModule.faqCubit);
     gh.factory<_i233.ContactUsCubit>(() => appModule.contactUsCubit);
-    await gh.factoryAsync<_i361.Dio>(
-      () => appModule.dio,
-      preResolve: true,
-    );
+    await gh.factoryAsync<_i361.Dio>(() => appModule.dio, preResolve: true);
     await gh.factoryAsync<_i460.SharedPreferences>(
       () => appModule.prefs,
       preResolve: true,
@@ -125,43 +135,68 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i222.AppCubit>(() => appModule.getAppCubit());
     gh.factory<_i774.ChangePasswordCubit>(() => _i774.ChangePasswordCubit());
     gh.lazySingleton<_i76.LocationUpdateRepository>(
-        () => appModule.locationUpdateRepository);
+      () => appModule.locationUpdateRepository,
+    );
     gh.lazySingleton<_i1063.LocationUpdateService>(
-        () => appModule.locationUpdateService);
+      () => appModule.locationUpdateService,
+    );
+    gh.lazySingleton<_i386.UnreadNotificationsCubit>(
+      () => appModule.unreadNotificationsCubit,
+    );
+    gh.lazySingleton<_i907.WalletCubit>(() => appModule.walletCubit);
     gh.lazySingleton<_i406.PagesRepository>(() => appModule.pagesRepository);
     gh.lazySingleton<_i547.LocationService>(
-        () => appModule.getLocationService());
+      () => appModule.getLocationService(),
+    );
     gh.lazySingleton<_i785.ApiClient>(
-        () => appModule.getApiClient(gh<_i361.Dio>()));
+      () => appModule.getApiClient(gh<_i361.Dio>()),
+    );
     gh.factory<_i193.ProfileRepository>(
-        () => appModule.getProfileRepository(gh<_i361.Dio>()));
-    gh.factory<_i625.ChangePasswordRepository>(
-        () => _i625.ChangePasswordRepository(gh<_i785.ApiClient>()));
-    gh.factory<_i89.LoginRepository>(
-        () => _i89.LoginRepository(gh<_i785.ApiClient>()));
-    gh.factory<_i45.RegisterRepository>(
-        () => _i45.RegisterRepository(gh<_i785.ApiClient>()));
-    gh.factory<_i12.ResendOtpRepository>(
-        () => _i12.ResendOtpRepository(gh<_i785.ApiClient>()));
-    gh.factory<_i659.VerifyAccountRepository>(
-        () => _i659.VerifyAccountRepository(gh<_i785.ApiClient>()));
-    gh.factory<_i760.StatisticsRepository>(
-        () => _i760.StatisticsRepository(gh<_i785.ApiClient>()));
-    gh.factory<_i637.FcmTokenRepository>(
-        () => _i637.FcmTokenRepository(gh<_i785.ApiClient>()));
-    gh.factory<_i16.SlidersRepository>(
-        () => _i16.SlidersRepository(gh<_i785.ApiClient>()));
-    gh.factory<_i330.FcmTokenCubit>(
-        () => _i330.FcmTokenCubit(gh<_i637.FcmTokenRepository>()));
-    gh.factory<_i981.OrdersRepository>(() => appModule.getOrdersRepository(
-          gh<_i785.ApiClient>(),
-          gh<_i361.Dio>(),
-        ));
+      () => appModule.getProfileRepository(gh<_i361.Dio>()),
+    );
+    gh.factory<_i765.NotificationsRepository>(
+      () => appModule.getNotificationsRepository(gh<_i785.ApiClient>()),
+    );
+    gh.factory<_i667.WalletRepository>(
+      () => appModule.getWalletRepository(gh<_i785.ApiClient>()),
+    );
+    gh.factory<_i981.OrdersRepository>(
+      () =>
+          appModule.getOrdersRepository(gh<_i785.ApiClient>(), gh<_i361.Dio>()),
+    );
     gh.factory<_i89.OrderDetailsRepository>(
-        () => appModule.getOrderDetailsRepository(
-              gh<_i785.ApiClient>(),
-              gh<_i361.Dio>(),
-            ));
+      () => appModule.getOrderDetailsRepository(
+        gh<_i785.ApiClient>(),
+        gh<_i361.Dio>(),
+      ),
+    );
+    gh.factory<_i625.ChangePasswordRepository>(
+      () => _i625.ChangePasswordRepository(gh<_i785.ApiClient>()),
+    );
+    gh.factory<_i89.LoginRepository>(
+      () => _i89.LoginRepository(gh<_i785.ApiClient>()),
+    );
+    gh.factory<_i45.RegisterRepository>(
+      () => _i45.RegisterRepository(gh<_i785.ApiClient>()),
+    );
+    gh.factory<_i12.ResendOtpRepository>(
+      () => _i12.ResendOtpRepository(gh<_i785.ApiClient>()),
+    );
+    gh.factory<_i659.VerifyAccountRepository>(
+      () => _i659.VerifyAccountRepository(gh<_i785.ApiClient>()),
+    );
+    gh.factory<_i760.StatisticsRepository>(
+      () => _i760.StatisticsRepository(gh<_i785.ApiClient>()),
+    );
+    gh.factory<_i637.FcmTokenRepository>(
+      () => _i637.FcmTokenRepository(gh<_i785.ApiClient>()),
+    );
+    gh.factory<_i16.SlidersRepository>(
+      () => _i16.SlidersRepository(gh<_i785.ApiClient>()),
+    );
+    gh.factory<_i330.FcmTokenCubit>(
+      () => _i330.FcmTokenCubit(gh<_i637.FcmTokenRepository>()),
+    );
     return this;
   }
 }

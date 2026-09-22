@@ -60,4 +60,76 @@ class OrderDetailsCubit extends Cubit<OrderDetailsState> {
       return false;
     }
   }
+
+  /// Accept a pending order.
+  Future<bool> acceptOrder(int orderId) => _changeStatus(orderId, 'accepted');
+
+  /// Technician is heading to the service location.
+  Future<bool> startOnTheWay(int orderId) =>
+      _changeStatus(orderId, 'on_the_way');
+
+  /// Mark the order as completed.
+  Future<bool> completeOrder(int orderId) =>
+      _changeStatus(orderId, 'completed');
+
+  Future<bool> _changeStatus(int orderId, String orderStatus) async {
+    try {
+      final response = await _repository.changeStatus(orderId, orderStatus);
+      if (response.success == true) {
+        logI('Order $orderId status changed to $orderStatus');
+        await getOrderDetails(orderId);
+        return true;
+      } else {
+        logW('Failed to change order $orderId status to $orderStatus: ${response.message}');
+        return false;
+      }
+    } catch (e) {
+      logE('Error changing order $orderId status to $orderStatus: $e');
+      return false;
+    }
+  }
+
+  /// Postpone an order to a new date/time with a reason.
+  Future<bool> postponeOrder(
+    int orderId, {
+    required String postponedDate,
+    required String reason,
+  }) async {
+    try {
+      final response = await _repository.postponeOrder(
+        orderId,
+        postponedDate: postponedDate,
+        reason: reason,
+      );
+      if (response.success == true) {
+        logI('Order $orderId postponed to $postponedDate');
+        await getOrderDetails(orderId);
+        return true;
+      } else {
+        logW('Failed to postpone order $orderId: ${response.message}');
+        return false;
+      }
+    } catch (e) {
+      logE('Error postponing order $orderId: $e');
+      return false;
+    }
+  }
+
+  /// Cancel an order with a reason.
+  Future<bool> cancelOrder(int orderId, {required String reason}) async {
+    try {
+      final response = await _repository.cancelOrder(orderId, reason: reason);
+      if (response.success == true) {
+        logI('Order $orderId cancelled');
+        await getOrderDetails(orderId);
+        return true;
+      } else {
+        logW('Failed to cancel order $orderId: ${response.message}');
+        return false;
+      }
+    } catch (e) {
+      logE('Error cancelling order $orderId: $e');
+      return false;
+    }
+  }
 }

@@ -5,7 +5,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 import 'package:taskora_provider/core/constants/api_constants.dart';
-import 'package:taskora_provider/core/dependency_injection/injector.dart';
 import 'package:taskora_provider/core/theme/app_colors.dart';
 import 'package:taskora_provider/features/main/home/presentation/widgets/build_fallback_image.dart';
 import 'package:taskora_provider/features/sliders/data/models/sliders_response_model.dart';
@@ -33,18 +32,15 @@ class _CarouselServiceWidgetState extends State<CarouselServiceWidget> {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (context) => di<SlidersCubit>()..getSliders(),
-      child: BlocBuilder<SlidersCubit, SlidersState>(
-        builder: (context, state) {
-          return switch (state) {
-            SlidersLoading() => _buildLoadingWidget(),
-            SlidersSuccess() => _buildCarousel(state.sliders),
-            SlidersError() => _buildErrorWidget(state.message),
-            SlidersInitial() => _buildLoadingWidget(),
-          };
-        },
-      ),
+    return BlocBuilder<SlidersCubit, SlidersState>(
+      builder: (context, state) {
+        return switch (state) {
+          SlidersLoading() => _buildLoadingWidget(),
+          SlidersSuccess() => _buildCarousel(state.sliders),
+          SlidersError() => _buildErrorWidget(state.message),
+          SlidersInitial() => _buildLoadingWidget(),
+        };
+      },
     );
   }
 

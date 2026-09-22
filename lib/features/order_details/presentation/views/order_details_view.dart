@@ -13,7 +13,9 @@ import 'package:taskora_provider/features/main/orders/data/models/get_all_orders
 import 'package:taskora_provider/features/order_details/presentation/cubits/order_details_cubit.dart';
 import 'package:taskora_provider/features/order_details/presentation/cubits/order_details_state.dart';
 import 'package:taskora_provider/features/order_details/presentation/widgets/customer_info_container.dart';
+import 'package:taskora_provider/features/order_details/presentation/widgets/order_action_buttons.dart';
 import 'package:taskora_provider/features/order_details/presentation/widgets/order_details_widget.dart';
+import 'package:taskora_provider/features/order_details/presentation/widgets/postponed_or_cancelled_banner.dart';
 import 'package:taskora_provider/features/order_details/presentation/widgets/service_pricing_section.dart';
 import 'package:taskora_provider/features/order_details/presentation/widgets/total_service_container.dart';
 import 'package:taskora_provider/features/order_details/presentation/widgets/tracking_order_status_container.dart';
@@ -27,39 +29,6 @@ class OrderDetailsView extends StatelessWidget {
   /// endpoint itself does not return a `user` object, only `user_id`).
   final OrderUser? customer;
 
-  /// Maps order status to tracking step
-  /// 0: pending - waiting for order confirmation
-  /// 1: accepted - order confirmed, technician on the way
-  /// 2: technician_inspected, price_set - technician is checking, waiting for service pricing
-  /// 3: completed - price approved, order completed
-  int _getTrackingStepFromStatus(
-    String? status,
-    int? isScheduled,
-    int? isPaid,
-  ) {
-    if (status == null) return 0;
-
-    switch (status.toLowerCase()) {
-      case 'pending':
-        return 0;
-      case 'accepted':
-        return isScheduled == 1 ? 1 : 0;
-      case 'technician_inspected':
-      case 'price_set':
-      case 'in_progress':
-      case 'in-progress':
-        return 2;
-      case 'completed':
-      case 'done':
-      case 'finished':
-        return 3;
-      case 'cancelled':
-        return 0; // Cancelled orders stay at initial step
-      default:
-        return 0;
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -70,11 +39,18 @@ class OrderDetailsView extends StatelessWidget {
               initial: () => const Center(child: CircularProgressIndicator()),
               loading: () => const Center(child: CircularProgressIndicator()),
               success: (orderDetails) {
-                final currentTrackingStep = _getTrackingStepFromStatus(
-                  orderDetails.status,
-                  orderDetails.isScheduled,
-                  orderDetails.isPaid,
-                );
+                final status = orderDetails.status?.toLowerCase();
+                final isPostponed = status == 'postponed';
+                final isCancelled = status == 'cancelled';
+                final isCompleted =
+                    status == 'completed' ||
+                    status == 'done' ||
+                    status == 'finished';
+                final isArabic =
+                    Localizations.localeOf(context).languageCode == 'ar';
+                final apiStatusLabel = isArabic
+                    ? orderDetails.statusLabelAr
+                    : orderDetails.statusLabelEn;
 
                 return CustomScrollView(
                   slivers: [
@@ -91,16 +67,28 @@ class OrderDetailsView extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             hGap30,
-                            TrackingOrderStatusContainer(
-                              currentTrackingStep: currentTrackingStep,
-                            ),
+                            if (isPostponed || isCancelled)
+                              PostponedOrCancelledBanner(
+                                isPostponed: isPostponed,
+                                postponedDate: orderDetails.postponedDate,
+                                reason: isPostponed
+                                    ? orderDetails.postponeReason
+                                    : orderDetails.cancellationReason,
+                              )
+                            else
+                              TrackingOrderStatusContainer(
+                                status: orderDetails.status,
+                                orderType: orderDetails.type,
+                                apiStatusLabel: apiStatusLabel,
+                              ),
 
                             // Show ServicePricingSection if:
                             // 1. Order type is technician_priced (to allow setting price)
-                            // 2. Or if tracking step is 2 (technician inspected, price set)
+                            // 2. Or if the technician has inspected and set a price
                             if (orderDetails.type?.toLowerCase() ==
                                     'technician_priced' ||
-                                currentTrackingStep == 2)
+                                status == 'technician_inspected' ||
+                                status == 'price_set')
                               ServicePricingSection(
                                 orderDetails: orderDetails,
                                 orderId: orderId,
@@ -135,7 +123,12 @@ class OrderDetailsView extends StatelessWidget {
                               orderDetails: orderDetails,
                             ),
                             hGap20,
-                            /*if (currentTrackingStep != 3)
+                            OrderActionButtons(
+                              orderId: orderId,
+                              status: orderDetails.status,
+                            ),
+                            hGap20,
+                            /*if (!isCompleted)
                               TextButton(
                                 onPressed: () {
                                   context.pushNamedAndRemoveUntil(
@@ -145,27 +138,29 @@ class OrderDetailsView extends StatelessWidget {
                                 },
                                 child: Text(context.tr.cancel_order),
                               ),*/
-                            if (currentTrackingStep == 3)
+                            if (isCompleted)
                               TotalServiceContainer(
                                 orderDetails: orderDetails,
                               ),
                             hGap35,
-                            if (currentTrackingStep == 3)
-                              TextButton(
-                                style: const ButtonStyle(
-                                  foregroundColor: WidgetStatePropertyAll(
-                                    AppColors.success,
+                            if (isCompleted)
+                              Center(
+                                child: TextButton(
+                                  style: const ButtonStyle(
+                                    foregroundColor: WidgetStatePropertyAll(
+                                      AppColors.success,
+                                    ),
                                   ),
+                                  onPressed: () {
+                                    showDialog(
+                                      barrierDismissible: false,
+                                      context: context,
+                                      builder: (context) =>
+                                          const HelpUsImproveOurServicesDialog(),
+                                    );
+                                  },
+                                  child: Text(context.tr.customer_rating),
                                 ),
-                                onPressed: () {
-                                  showDialog(
-                                    barrierDismissible: false,
-                                    context: context,
-                                    builder: (context) =>
-                                        const HelpUsImproveOurServicesDialog(),
-                                  );
-                                },
-                                child: Text(context.tr.customer_rating),
                               ),
                             hGap35,
                           ],

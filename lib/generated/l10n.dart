@@ -3013,6 +3013,11 @@ class S {
     );
   }
 
+  /// `Completed`
+  String get completed {
+    return Intl.message('Completed', name: 'completed', desc: '', args: []);
+  }
+
   /// `Rate Service`
   String get rate_service {
     return Intl.message(
@@ -4235,6 +4240,16 @@ class S {
   /// `OK`
   String get ok {
     return Intl.message('OK', name: 'ok', desc: '', args: []);
+  }
+
+  /// `Search By Order Number`
+  String get searchByOrderNumber {
+    return Intl.message(
+      'Search By Order Number',
+      name: 'searchByOrderNumber',
+      desc: '',
+      args: [],
+    );
   }
 
   /// `Product Specifications`
@@ -5639,6 +5654,216 @@ class S {
     return Intl.message(
       'Customer Address',
       name: 'customer_address',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Accept Order`
+  String get accept_order {
+    return Intl.message(
+      'Accept Order',
+      name: 'accept_order',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `On The Way`
+  String get start_heading {
+    return Intl.message(
+      'On The Way',
+      name: 'start_heading',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Postpone Order`
+  String get postpone_order {
+    return Intl.message(
+      'Postpone Order',
+      name: 'postpone_order',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Reason`
+  String get reason {
+    return Intl.message('Reason', name: 'reason', desc: '', args: []);
+  }
+
+  /// `Enter reason`
+  String get enter_reason {
+    return Intl.message(
+      'Enter reason',
+      name: 'enter_reason',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please enter a reason`
+  String get please_enter_reason {
+    return Intl.message(
+      'Please enter a reason',
+      name: 'please_enter_reason',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Select new date and time`
+  String get select_new_date_and_time {
+    return Intl.message(
+      'Select new date and time',
+      name: 'select_new_date_and_time',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Order updated successfully`
+  String get order_updated_successfully {
+    return Intl.message(
+      'Order updated successfully',
+      name: 'order_updated_successfully',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Failed to update order`
+  String get failed_to_update_order {
+    return Intl.message(
+      'Failed to update order',
+      name: 'failed_to_update_order',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No notifications yet`
+  String get no_notifications {
+    return Intl.message(
+      'No notifications yet',
+      name: 'no_notifications',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No orders found for`
+  String get no_results_for {
+    return Intl.message(
+      'No orders found for',
+      name: 'no_results_for',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Mark all read`
+  String get mark_all_read {
+    return Intl.message(
+      'Mark all read',
+      name: 'mark_all_read',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Held balance`
+  String get held_balance {
+    return Intl.message(
+      'Held balance',
+      name: 'held_balance',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Appointment postponed successfully`
+  String get order_postponed_successfully {
+    return Intl.message(
+      'Appointment postponed successfully',
+      name: 'order_postponed_successfully',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Postponed to`
+  String get postponed_to {
+    return Intl.message(
+      'Postponed to',
+      name: 'postponed_to',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `This order has been postponed`
+  String get order_is_postponed {
+    return Intl.message(
+      'This order has been postponed',
+      name: 'order_is_postponed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `This order has been cancelled`
+  String get order_is_cancelled {
+    return Intl.message(
+      'This order has been cancelled',
+      name: 'order_is_cancelled',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Price Details`
+  String get price_details {
+    return Intl.message(
+      'Price Details',
+      name: 'price_details',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Additional Fees`
+  String get added_value {
+    return Intl.message(
+      'Additional Fees',
+      name: 'added_value',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Online`
+  String get online_payment {
+    return Intl.message('Online', name: 'online_payment', desc: '', args: []);
+  }
+
+  /// `Please fill in all fields`
+  String get please_fill_all_fields {
+    return Intl.message(
+      'Please fill in all fields',
+      name: 'please_fill_all_fields',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please enter a valid amount`
+  String get please_enter_valid_amount {
+    return Intl.message(
+      'Please enter a valid amount',
+      name: 'please_enter_valid_amount',
       desc: '',
       args: [],
     );

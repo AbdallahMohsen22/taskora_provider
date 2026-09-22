@@ -57,6 +57,21 @@ class OrderDetailsData {
   final OrderDetails? details;
   final OrderDetailsUser? user;
 
+  @JsonKey(name: 'postponed_date')
+  final String? postponedDate;
+
+  @JsonKey(name: 'postpone_reason')
+  final String? postponeReason;
+
+  @JsonKey(name: 'cancellation_reason')
+  final String? cancellationReason;
+
+  @JsonKey(name: 'status_label_ar')
+  final String? statusLabelAr;
+
+  @JsonKey(name: 'status_label_en')
+  final String? statusLabelEn;
+
   OrderDetailsData({
     this.id,
     this.orderNumber,
@@ -79,6 +94,11 @@ class OrderDetailsData {
     this.technician,
     this.details,
     this.user,
+    this.postponedDate,
+    this.postponeReason,
+    this.cancellationReason,
+    this.statusLabelAr,
+    this.statusLabelEn,
   });
 
   factory OrderDetailsData.fromJson(Map<String, dynamic> json) =>

@@ -1,6 +1,8 @@
 import 'package:dio/dio.dart';
 import 'package:retrofit/retrofit.dart';
 import 'package:taskora_provider/core/constants/api_constants.dart';
+import 'package:taskora_provider/features/auth/change_password/data/models/change_password_request_model.dart';
+import 'package:taskora_provider/features/auth/change_password/data/models/change_password_response_model.dart';
 import 'package:taskora_provider/features/auth/login/data/model/login_request_model.dart';
 import 'package:taskora_provider/features/auth/login/data/model/login_response_model.dart';
 import 'package:taskora_provider/features/auth/profile/data/models/update_profile_request_model.dart';
@@ -16,10 +18,16 @@ import 'package:taskora_provider/features/location/data/models/location_updated_
 import 'package:taskora_provider/features/main/home/data/statistics_response_model.dart';
 import 'package:taskora_provider/features/main/orders/data/models/get_all_orders_response_model.dart';
 import 'package:taskora_provider/features/main/orders/data/models/schedule_order_response_model.dart';
+import 'package:taskora_provider/features/main/wallet/data/models/gift_request_model.dart';
+import 'package:taskora_provider/features/main/wallet/data/models/gift_response_model.dart';
+import 'package:taskora_provider/features/main/wallet/data/models/wallet_balance_response_model.dart';
+import 'package:taskora_provider/features/notifications/data/models/notifications_response_model.dart';
 import 'package:taskora_provider/features/notifications/data/models/update_fcm_token_request_model.dart';
 import 'package:taskora_provider/features/notifications/data/models/update_fcm_token_response_model.dart';
+import 'package:taskora_provider/features/order_details/data/models/cancel_order_request_model.dart';
 import 'package:taskora_provider/features/order_details/data/models/change_status_response_model.dart';
 import 'package:taskora_provider/features/order_details/data/models/order_details_response_model.dart';
+import 'package:taskora_provider/features/order_details/data/models/postpone_order_request_model.dart';
 import 'package:taskora_provider/features/order_details/data/models/set_price_request_model.dart';
 import 'package:taskora_provider/features/order_details/data/models/set_price_response_model.dart';
 import 'package:taskora_provider/features/pages/data/models/about_response_model.dart';
@@ -27,9 +35,6 @@ import 'package:taskora_provider/features/pages/data/models/contact_us_response_
 import 'package:taskora_provider/features/pages/data/models/faq_response_model.dart';
 import 'package:taskora_provider/features/pages/data/models/privacy_policy_response_model.dart';
 import 'package:taskora_provider/features/sliders/data/models/sliders_response_model.dart';
-
-import 'package:taskora_provider/features/auth/change_password/data/models/change_password_request_model.dart';
-import 'package:taskora_provider/features/auth/change_password/data/models/change_password_response_model.dart';
 
 part 'api_client.g.dart';
 
@@ -121,9 +126,54 @@ abstract class ApiClient {
     @Body() SetPriceRequestModel setPriceRequestModel,
   );
 
-  @PATCH(ApiConstants.changeStatusEndPoint)           /// orderStatus >>> (pending, accepted, cancelled, completed, technician_inspected, price_set)
+  @PATCH(ApiConstants.changeStatusEndPoint)
+  /// orderStatus >>> (pending, accepted, on_the_way, completed, technician_inspected, price_set)
   Future<ChangeStatusResponseModel> changeStatus(
-      @Path("orderId") int orderId,
-      @Path("orderStatus") String orderStatus,
+    @Path("orderId") int orderId,
+    @Path("orderStatus") String orderStatus,
   );
+
+  @POST(ApiConstants.postponeOrderEndPoint)
+  Future<ChangeStatusResponseModel> postponeOrder(
+    @Path("orderId") int orderId,
+    @Body() PostponeOrderRequestModel body,
+  );
+
+  @POST(ApiConstants.cancelOrderEndPoint)
+  Future<ChangeStatusResponseModel> cancelOrder(
+    @Path("orderId") int orderId,
+    @Body() CancelOrderRequestModel body,
+  );
+
+  /// Technician's package subscription orders (dates/status shape not yet
+  /// confirmed against a real backend response sample - handle defensively).
+  @GET(ApiConstants.subscriptionOrdersEndPoint)
+  Future<HttpResponse<dynamic>> getSubscriptionOrders();
+
+  /// Notifications
+  @GET(ApiConstants.notificationsEndPoint)
+  Future<NotificationsResponseModel> getNotifications(
+    @Query("page") int? page,
+  );
+
+  /// Response shape not confirmed against a real sample - handled defensively.
+  @GET(ApiConstants.userMessagesEndPoint)
+  Future<HttpResponse<dynamic>> getUserMessages();
+
+  @GET(ApiConstants.fcmStatusEndPoint)
+  Future<HttpResponse<dynamic>> getFcmStatus();
+
+  @GET(ApiConstants.unreadNotificationsCountEndPoint)
+  Future<HttpResponse<dynamic>> getUnreadNotificationsCount();
+
+  @POST(ApiConstants.markAllNotificationsReadEndPoint)
+  Future<HttpResponse<dynamic>> markAllNotificationsRead();
+
+  /// Wallet
+  @GET(ApiConstants.walletBalanceEndPoint)
+  Future<WalletBalanceResponseModel> getWalletBalance();
+
+  /// Gifts - send money from wallet balance to any phone number
+  @POST(ApiConstants.giftsEndPoint)
+  Future<GiftResponseModel> sendGift(@Body() GiftRequestModel body);
 }

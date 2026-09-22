@@ -25,6 +25,7 @@ import 'package:taskora_provider/features/main/settings/presentation/views/priva
 import 'package:taskora_provider/features/main/settings/presentation/views/technical_support_view.dart';
 import 'package:taskora_provider/features/main/wallet/presentation/views/send_money_view.dart';
 import 'package:taskora_provider/features/nav_bar/nav_bar.dart';
+import 'package:taskora_provider/features/notifications/presentation/views/notifications_view.dart';
 import 'package:taskora_provider/features/order_details/presentation/cubits/order_details_cubit.dart';
 import 'package:taskora_provider/features/order_details/presentation/views/order_details_view.dart';
 import 'package:taskora_provider/features/pages/presentation/cubits/about_cubit.dart';
@@ -160,6 +161,9 @@ class AppRouters {
 
       case Routes.sendMoney:
         return _buildRoute(const SendMoneyView(), isIOS, settings);
+
+      case Routes.notifications:
+        return _buildRoute(const NotificationsView(), isIOS, settings);
       case Routes.orderDetails:
         // Handle OrderDetailsArgs (with customer data), and plain int/String
         // orderId (e.g. from push notifications, which have no customer data)

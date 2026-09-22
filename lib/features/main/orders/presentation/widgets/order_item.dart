@@ -1,8 +1,10 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:taskora_provider/core/config/app_navigator.dart';
+import 'package:taskora_provider/core/constants/api_constants.dart';
 import 'package:taskora_provider/core/extensions/context_extensions.dart';
 import 'package:taskora_provider/core/extensions/date_extensions.dart';
 import 'package:taskora_provider/core/helpers/app_helper.dart';
@@ -10,6 +12,7 @@ import 'package:taskora_provider/core/router/route_arguments.dart';
 import 'package:taskora_provider/core/router/routes.dart';
 import 'package:taskora_provider/core/theme/app_colors.dart';
 import 'package:taskora_provider/core/theme/app_text_styles.dart';
+import 'package:taskora_provider/core/utils/intent_utils.dart';
 import 'package:taskora_provider/features/main/home/data/models/order_model.dart';
 import 'package:taskora_provider/features/main/home/presentation/widgets/order_dialog.dart';
 import 'package:taskora_provider/features/main/orders/data/models/get_all_orders_response_model.dart';
@@ -22,215 +25,214 @@ class OrderItem extends StatelessWidget {
 
   final OrdersModel order;
 
+  bool get _isSubscriptionSchedule =>
+      order.status == 'pending' && order.type == "subscription_order";
+
   @override
   Widget build(BuildContext context) {
+    final isArabic = Localizations.localeOf(context).languageCode == 'ar';
+    final status = order.status ?? 'pending';
+    final apiStatusLabel = isArabic ? order.statusLabelAr : order.statusLabelEn;
+    final statusLabel = (apiStatusLabel?.isNotEmpty ?? false)
+        ? apiStatusLabel!
+        : getOrderStatusText(context, status);
+    final serviceName = isArabic
+        ? (order.service?.nameAr ?? order.service?.nameEn)
+        : (order.service?.nameEn ?? order.service?.nameAr);
+    final totalPrice = order.details?.totalPrice;
+    final customerName = order.user?.name?.trim().isNotEmpty == true
+        ? order.user!.name!
+        : [
+            order.user?.firstName,
+            order.user?.lastName,
+          ].where((e) => e != null && e.isNotEmpty).join(' ');
+
+    final hasAddressText =
+        (order.address?.isNotEmpty ?? false) ||
+        (order.user?.address?.isNotEmpty ?? false);
+    final userLat = order.user?.location?.lat;
+    final userLong = order.user?.location?.long;
+    final canOpenGps = !hasAddressText && userLat != null && userLong != null;
+
     return Container(
-      margin: EdgeInsets.only(bottom: 16.h),
+      margin: EdgeInsets.only(bottom: 14.h),
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(5.r),
+        color: AppColors.white,
+        borderRadius: BorderRadius.circular(12.r),
+        border: Border.all(color: AppColors.grey.shade200),
         boxShadow: [
           BoxShadow(
-            color: AppColors.grey.withValues(alpha: 0.04),
-            blurRadius: 1,
-            offset: const Offset(0, 2),
+            color: AppColors.grey.withValues(alpha: 0.06),
+            blurRadius: 8,
+            offset: const Offset(0, 3),
           ),
         ],
       ),
-      padding: EdgeInsets.all(16.r),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            children: [
-              Text(
-                context.tr.request_number,
-                style: CustomTextStyle.kTextStyleF12.copyWith(
-                  fontWeight: FontWeight.w400,
+          Padding(
+            padding: EdgeInsets.fromLTRB(16.w, 14.h, 16.w, 0),
+            child: Row(
+              children: [
+                Text(
+                  '#${order.orderNumber ?? order.id ?? ''}',
+                  style: CustomTextStyle.kTextStyleF14.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
-              ),
-              SizedBox(
-                width: 4.w,
-              ),
-              Text(
-                '#${order.orderNumber ?? order.id ?? ''}',
-                style: CustomTextStyle.kTextStyleF12.copyWith(
-                  fontWeight: FontWeight.w400,
+                const Spacer(),
+                Container(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: 10.w,
+                    vertical: 6.h,
+                  ),
+                  decoration: BoxDecoration(
+                    color: getOrderStatusColor(status),
+                    borderRadius: BorderRadius.circular(20.r),
+                  ),
+                  child: Text(
+                    statusLabel,
+                    style: CustomTextStyle.kTextStyleF10.copyWith(
+                      fontWeight: FontWeight.w600,
+                      color: AppColors.white,
+                    ),
+                  ),
                 ),
-              ),
-              const Spacer(),
-              Container(
-                padding: EdgeInsets.symmetric(
-                  horizontal: 10.w,
-                  vertical: 8.h,
+              ],
+            ),
+          ),
+          SizedBox(height: 12.h),
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: 16.w),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                if (customerName.isNotEmpty)
+                  _InfoRow(
+                    leading: _buildAvatar(),
+                    child: Text(
+                      customerName,
+                      overflow: TextOverflow.ellipsis,
+                      style: CustomTextStyle.kTextStyleF13.copyWith(
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ),
+                if (customerName.isNotEmpty) SizedBox(height: 10.h),
+                _InfoRow(
+                  icon: Assets.svgsLocation,
+                  onTap: canOpenGps
+                      ? () => IntentUtils.openMap(userLat, userLong)
+                      : null,
+                  child: canOpenGps
+                      ? Row(
+                          children: [
+                            Flexible(
+                              child: Text(
+                                context.tr.view_on_map,
+                                overflow: TextOverflow.ellipsis,
+                                maxLines: 2,
+                                style: CustomTextStyle.kTextStyleF12.copyWith(
+                                  color: AppColors.primary,
+                                  fontWeight: FontWeight.w600,
+                                  decoration: TextDecoration.underline,
+                                  decorationColor: AppColors.primary,
+                                ),
+                              ),
+                            ),
+                            SizedBox(width: 4.w),
+                            Icon(
+                              Icons.open_in_new_rounded,
+                              size: 13.r,
+                              color: AppColors.primary,
+                            ),
+                          ],
+                        )
+                      : Text(
+                          _getLocationText(context),
+                          overflow: TextOverflow.ellipsis,
+                          maxLines: 2,
+                          style: CustomTextStyle.kTextStyleF12.copyWith(
+                            color: AppColors.grey.shade500,
+                          ),
+                        ),
                 ),
-                decoration: BoxDecoration(
-                  color: getOrderStatusColor(order.status ?? 'pending'),
-                  borderRadius: BorderRadius.circular(5.r),
+                SizedBox(height: 10.h),
+                _InfoRow(
+                  icon: Assets.svgsTime,
+                  child: Text(
+                    _getFormattedDate(),
+                    style: CustomTextStyle.kTextStyleF12.copyWith(
+                      color: AppColors.grey.shade500,
+                    ),
+                  ),
+                ),
+                SizedBox(height: 10.h),
+                _InfoRow(
+                  icon: Assets.svgsService,
+                  child: Text(
+                    serviceName ?? context.tr.unknown,
+                    overflow: TextOverflow.ellipsis,
+                    style: CustomTextStyle.kTextStyleF12.copyWith(
+                      color: AppColors.grey.shade500,
+                    ),
+                  ),
+                ),
+                SizedBox(height: 14.h),
+                Divider(height: 1.h, color: AppColors.grey.shade200),
+                SizedBox(height: 12.h),
+                Row(
+                  children: [
+                    Text(
+                      context.tr.total_price,
+                      style: CustomTextStyle.kTextStyleF12.copyWith(
+                        color: AppColors.grey.shade500,
+                      ),
+                    ),
+                    const Spacer(),
+                    Text(
+                      totalPrice != null
+                          ? '$totalPrice ﷼'
+                          : context.tr.unknown,
+                      style: CustomTextStyle.kTextStyleF14.copyWith(
+                        fontWeight: FontWeight.w700,
+                        color: AppColors.primary,
+                      ),
+                    ),
+                  ],
+                ),
+                SizedBox(height: 12.h),
+              ],
+            ),
+          ),
+          Padding(
+            padding: EdgeInsets.fromLTRB(16.w, 0, 16.w, 14.h),
+            child: Align(
+              alignment: Alignment.centerRight,
+              child: ElevatedButton(
+                onPressed: () => _onActionPressed(context),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: AppColors.primary,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(8.r),
+                  ),
+                  padding: EdgeInsets.symmetric(
+                    horizontal: 16.w,
+                    vertical: 10.h,
+                  ),
+                  minimumSize: Size.zero,
+                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                  disabledBackgroundColor: AppColors.grey.shade300,
                 ),
                 child: Text(
-                  getOrderStatusText(context, order.status ?? 'pending'),
-                  style: CustomTextStyle.kTextStyleF10.copyWith(
-                    fontWeight: FontWeight.w400,
+                  _isSubscriptionSchedule
+                      ? context.tr.schedule
+                      : context.tr.follow_up_on_the_order,
+                  style: CustomTextStyle.kTextStyleF12.copyWith(
+                    fontWeight: FontWeight.w500,
                     color: AppColors.white,
                   ),
-                ),
-              ),
-            ],
-          ),
-          SizedBox(
-            height: 18.h,
-          ),
-          Row(
-            children: [
-              SvgPicture.asset(
-                Assets.svgsLocation,
-                colorFilter: ColorFilter.mode(
-                  AppColors.grey.shade400,
-                  BlendMode.srcIn,
-                ),
-              ),
-              SizedBox(
-                width: 12.w,
-              ),
-              Flexible(
-                child: Text(
-                  _getLocationText(),
-                  overflow: TextOverflow.ellipsis,
-                  maxLines: 2,
-                  style: CustomTextStyle.kTextStyleF12.copyWith(
-                    fontWeight: FontWeight.w400,
-                    color: AppColors.grey.shade400,
-                  ),
-                ),
-              ),
-            ],
-          ),
-          SizedBox(
-            height: 12.h,
-          ),
-          Row(
-            children: [
-              SvgPicture.asset(
-                Assets.svgsTime,
-                colorFilter: ColorFilter.mode(
-                  AppColors.grey.shade400,
-                  BlendMode.srcIn,
-                ),
-              ),
-              SizedBox(
-                width: 12.w,
-              ),
-              Text(
-                context.tr.date,
-                style: CustomTextStyle.kTextStyleF12.copyWith(
-                  fontWeight: FontWeight.w400,
-                  color: AppColors.grey.shade400,
-                ),
-              ),
-              const Spacer(),
-              Text(
-                _getFormattedDate(),
-                style: CustomTextStyle.kTextStyleF12.copyWith(
-                  fontWeight: FontWeight.w400,
-                  color: AppColors.grey.shade400,
-                ),
-              ),
-            ],
-          ),
-          SizedBox(
-            height: 12.h,
-          ),
-          Row(
-            children: [
-              SvgPicture.asset(
-                Assets.svgsService,
-                colorFilter: ColorFilter.mode(
-                  AppColors.grey.shade400,
-                  BlendMode.srcIn,
-                ),
-              ),
-              SizedBox(
-                width: 12.w,
-              ),
-              Text(
-                context.tr.services,
-                style: CustomTextStyle.kTextStyleF12.copyWith(
-                  fontWeight: FontWeight.w400,
-                  color: AppColors.grey.shade400,
-                ),
-              ),
-              const Spacer(),
-              Text(
-                "01 ${context.tr.service}",
-                style: CustomTextStyle.kTextStyleF12.copyWith(
-                  fontWeight: FontWeight.w400,
-                  color: AppColors.grey.shade400,
-                ),
-              ),
-            ],
-          ),
-          Divider(
-            height: 20.h,
-            thickness: 1.h,
-            color: AppColors.grey.shade300,
-          ),
-          Row(
-            children: [
-              Text(
-                context.tr.total_price,
-                style: CustomTextStyle.kTextStyleF12.copyWith(
-                  fontWeight: FontWeight.w400,
-                  color: AppColors.grey.shade400,
-                ),
-              ),
-              const Spacer(),
-              Text(
-                context.tr.unknown,
-                style: CustomTextStyle.kTextStyleF12.copyWith(
-                  fontWeight: FontWeight.w400,
-                  color: AppColors.grey.shade400,
-                ),
-              ),
-            ],
-          ),
-          SizedBox(
-            height: 10.h,
-          ),
-          Align(
-            alignment: Alignment.centerLeft,
-            child: ElevatedButton(
-              onPressed: () {
-                if (order.status == 'pending' &&
-                    order.type == "subscription_order" &&
-                    order.id != null) {
-                  _showOrderDialog(context);
-                } else if (order.id != null) {
-                  context.pushNamed(
-                    Routes.orderDetails,
-                    arguments: OrderDetailsArgs(
-                      orderId: order.id!,
-                      user: order.user,
-                    ),
-                  );
-                }
-              },
-              style: ElevatedButton.styleFrom(
-                backgroundColor: AppColors.primary,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(5.r),
-                ),
-                padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 8.h),
-                minimumSize: Size.zero,
-                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                disabledBackgroundColor: AppColors.grey.shade300,
-              ),
-              child: Text(
-                order.status == 'pending' && order.type == "subscription_order"
-                    ? context.tr.schedule
-                    : context.tr.follow_up_on_the_order,
-                style: CustomTextStyle.kTextStyleF10.copyWith(
-                  fontWeight: FontWeight.w400,
-                  color: AppColors.white,
                 ),
               ),
             ),
@@ -240,7 +242,59 @@ class OrderItem extends StatelessWidget {
     );
   }
 
-  String _getLocationText() {
+  Widget _buildAvatar() {
+    final avatarUrl = order.user?.avatar;
+    if (avatarUrl == null || avatarUrl.isEmpty) {
+      return CircleAvatar(
+        radius: 12.r,
+        backgroundColor: AppColors.grey.shade100,
+        child: Icon(Icons.person, size: 14.r, color: AppColors.grey.shade400),
+      );
+    }
+    return ClipOval(
+      child: CachedNetworkImage(
+        imageUrl: '${ApiConstants.imageUrl}$avatarUrl',
+        width: 24.r,
+        height: 24.r,
+        fit: BoxFit.cover,
+        placeholder: (context, url) => CircleAvatar(
+          radius: 12.r,
+          backgroundColor: AppColors.grey.shade100,
+        ),
+        errorWidget: (context, url, error) => CircleAvatar(
+          radius: 12.r,
+          backgroundColor: AppColors.grey.shade100,
+          child: Icon(
+            Icons.person,
+            size: 14.r,
+            color: AppColors.grey.shade400,
+          ),
+        ),
+      ),
+    );
+  }
+
+  Future<void> _onActionPressed(BuildContext context) async {
+    if (_isSubscriptionSchedule && order.id != null) {
+      _showOrderDialog(context);
+      return;
+    }
+    if (order.id == null) return;
+
+    final ordersCubit = context.read<OrdersCubit>();
+    await context.pushNamed(
+      Routes.orderDetails,
+      arguments: OrderDetailsArgs(
+        orderId: order.id!,
+        user: order.user,
+      ),
+    );
+    // The order's status may have changed on the details screen (accept,
+    // postpone, cancel, complete) - refresh the list to reflect it.
+    ordersCubit.refreshOrders();
+  }
+
+  String _getLocationText(BuildContext context) {
     // First check if address is directly on the order
     if (order.address != null && order.address!.isNotEmpty) {
       return order.address!;
@@ -251,8 +305,7 @@ class OrderItem extends StatelessWidget {
       return order.user!.address!;
     }
 
-    // Fallback: return empty string or a placeholder
-    return '';
+    return context.tr.unknown;
   }
 
   String _getFormattedDate() {
@@ -280,7 +333,7 @@ class OrderItem extends StatelessWidget {
         ? '${order.user!.firstName ?? ''} ${order.user!.lastName ?? ''}'.trim()
         : 'Customer';
     final phone = order.user?.phone ?? '';
-    final address = _getLocationText();
+    final address = order.address ?? order.user?.address ?? '';
     final distance = 0.0; // Distance not available in OrdersModel
     final price = 0.0; // Price not directly available
     final time = order.startDate != null
@@ -455,6 +508,48 @@ class OrderItem extends StatelessWidget {
           },
         );
       },
+    );
+  }
+}
+
+class _InfoRow extends StatelessWidget {
+  const _InfoRow({required this.child, this.icon, this.leading, this.onTap});
+
+  final String? icon;
+  final Widget? leading;
+  final Widget child;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final row = Row(
+      children: [
+        if (leading != null)
+          leading!
+        else if (icon != null)
+          SvgPicture.asset(
+            icon!,
+            width: 16.w,
+            height: 16.w,
+            colorFilter: ColorFilter.mode(
+              AppColors.grey.shade400,
+              BlendMode.srcIn,
+            ),
+          ),
+        SizedBox(width: 10.w),
+        Expanded(child: child),
+      ],
+    );
+
+    if (onTap == null) return row;
+
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(6.r),
+      child: Padding(
+        padding: EdgeInsets.symmetric(vertical: 2.h),
+        child: row,
+      ),
     );
   }
 }

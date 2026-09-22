@@ -85,6 +85,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "\"تاسكورا بروفايدر\" هو تطبيق شامل يربطك بمجموعة واسعة من مزودي الخدمات المنزلية والفنية بكل سهولة واحترافية. سواء كنت بحاجة إلى سباك، فني أجهزة منزلية، مختص في الإلكترونيات، أو أي خدمة أخرى، يوفر لك التطبيق تجربة مرنة وآمنة لحجز الخدمة المناسبة في الوقت الذي تختاره. يهدف \"رغوة بروفايدر\" إلى تسهيل حياتك اليومية من خلال واجهة استخدام بسيطة، وتقييمات شفافة لمزودي الخدمة، وتحديثات لحظية لحالة الطلب.",
     ),
     "about_the_product": MessageLookupByLibrary.simpleMessage("عن المنتج"),
+    "accept_order": MessageLookupByLibrary.simpleMessage("قبول الطلب"),
     "accepted": MessageLookupByLibrary.simpleMessage("تم قبول الطلب"),
     "account": MessageLookupByLibrary.simpleMessage("الحساب"),
     "account_number": MessageLookupByLibrary.simpleMessage("رقم الحساب"),
@@ -114,6 +115,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "add_coupon_code": MessageLookupByLibrary.simpleMessage("اضف رمز القسيمه"),
     "add_new_location": MessageLookupByLibrary.simpleMessage("اضافة موقع جديد"),
     "add_video": MessageLookupByLibrary.simpleMessage("اضافة فيديو"),
+    "added_value": MessageLookupByLibrary.simpleMessage("رسوم إضافية"),
     "additionalDetergents": MessageLookupByLibrary.simpleMessage(
       "منظفات إضافية",
     ),
@@ -302,6 +304,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "اتمام عمليه الحجز",
     ),
     "complete_order": MessageLookupByLibrary.simpleMessage("اكمال الطلب"),
+    "completed": MessageLookupByLibrary.simpleMessage("تم تنفيذ الطلب"),
     "condition": MessageLookupByLibrary.simpleMessage("الحالة"),
     "confirm": MessageLookupByLibrary.simpleMessage("أكيد"),
     "confirmOrder": MessageLookupByLibrary.simpleMessage("اجراء الطلب"),
@@ -386,6 +389,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "سجل رقم جوالتا لإرسال رمز التفعيل",
     ),
     "enter_otp": MessageLookupByLibrary.simpleMessage("ادخل رمز OTP"),
+    "enter_reason": MessageLookupByLibrary.simpleMessage("أدخل السبب"),
     "error": MessageLookupByLibrary.simpleMessage("خطأ"),
     "errorHandler_badGateway": MessageLookupByLibrary.simpleMessage(
       "بيانات غير صالحة. يرجى المحاولة مرة أخرى.",
@@ -492,6 +496,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "failed_to_select_location": MessageLookupByLibrary.simpleMessage(
       "فشل تحديد الموقع",
     ),
+    "failed_to_update_order": MessageLookupByLibrary.simpleMessage(
+      "فشل تحديث الطلب",
+    ),
     "faq": MessageLookupByLibrary.simpleMessage("الاسئلة الشائعة"),
     "fault_location": MessageLookupByLibrary.simpleMessage("مكان العطل"),
     "featured_ad": MessageLookupByLibrary.simpleMessage("اعلان مميز"),
@@ -551,6 +558,7 @@ class MessageLookup extends MessageLookupByLibrary {
           "علقها ولا تقابل المندوب وما يحتاج تكون بالبيت",
         ),
     "hanged": MessageLookupByLibrary.simpleMessage("معلقة"),
+    "held_balance": MessageLookupByLibrary.simpleMessage("الرصيد المحجوز"),
     "help_improve": MessageLookupByLibrary.simpleMessage("ساهم بتطوير خدماتنا"),
     "help_us_develop_our_services": MessageLookupByLibrary.simpleMessage(
       "ساعدنا بتطوير خدماتنا",
@@ -641,6 +649,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "اجعله اعلان مميز",
     ),
     "male": MessageLookupByLibrary.simpleMessage("ذكر"),
+    "mark_all_read": MessageLookupByLibrary.simpleMessage("تعليم الكل كمقروء"),
     "medium": MessageLookupByLibrary.simpleMessage("متوسط"),
     "meeting_delivery": MessageLookupByLibrary.simpleMessage(
       "يتم اللقاء بين الطرفين لتسليم المنتج",
@@ -677,6 +686,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "noOrdersYet": MessageLookupByLibrary.simpleMessage(
       "لا يوجد طلبات حتى الان",
     ),
+    "no_notifications": MessageLookupByLibrary.simpleMessage(
+      "لا توجد إشعارات بعد",
+    ),
+    "no_results_for": MessageLookupByLibrary.simpleMessage("لا توجد طلبات لـ"),
     "no_saved_locations": MessageLookupByLibrary.simpleMessage(
       "لا يوجد مواقع محفوظة",
     ),
@@ -704,6 +717,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "استفد من العروض اليومية والخصومات الحصرية لك!",
     ),
     "onlineOrder": MessageLookupByLibrary.simpleMessage("طلب اونلاين"),
+    "online_payment": MessageLookupByLibrary.simpleMessage("دفع إلكتروني"),
     "operation_done_successfully": MessageLookupByLibrary.simpleMessage(
       "تمت العمليه بنجاح",
     ),
@@ -716,7 +730,19 @@ class MessageLookup extends MessageLookupByLibrary {
     "order_cancelled": MessageLookupByLibrary.simpleMessage("تم الغاء الطلب"),
     "order_confirmed": MessageLookupByLibrary.simpleMessage("تم تأكيد الطلب"),
     "order_details": MessageLookupByLibrary.simpleMessage("تفاصيل الطلب"),
+    "order_is_cancelled": MessageLookupByLibrary.simpleMessage(
+      "تم إلغاء هذا الطلب",
+    ),
+    "order_is_postponed": MessageLookupByLibrary.simpleMessage(
+      "تم تأجيل هذا الطلب",
+    ),
     "order_number": m6,
+    "order_postponed_successfully": MessageLookupByLibrary.simpleMessage(
+      "تم تأجيل الموعد بنجاح",
+    ),
+    "order_updated_successfully": MessageLookupByLibrary.simpleMessage(
+      "تم تحديث الطلب بنجاح",
+    ),
     "orders": MessageLookupByLibrary.simpleMessage("الطلبات"),
     "otpSent": m7,
     "otp_sent_to": MessageLookupByLibrary.simpleMessage("تم إرسال رمز OTP إلى"),
@@ -796,6 +822,15 @@ class MessageLookup extends MessageLookupByLibrary {
     "pleaseSelectTheWashType": MessageLookupByLibrary.simpleMessage(
       "الرجاء اختيار نوع الغسل",
     ),
+    "please_enter_reason": MessageLookupByLibrary.simpleMessage(
+      "الرجاء إدخال السبب",
+    ),
+    "please_enter_valid_amount": MessageLookupByLibrary.simpleMessage(
+      "الرجاء إدخال مبلغ صحيح",
+    ),
+    "please_fill_all_fields": MessageLookupByLibrary.simpleMessage(
+      "الرجاء تعبئة جميع الحقول",
+    ),
     "please_select_a_location_first": MessageLookupByLibrary.simpleMessage(
       "الرجاء اختيار موقع أولا",
     ),
@@ -805,6 +840,8 @@ class MessageLookup extends MessageLookupByLibrary {
         ),
     "plumbing": MessageLookupByLibrary.simpleMessage("سباكة"),
     "points": MessageLookupByLibrary.simpleMessage("نقاط"),
+    "postpone_order": MessageLookupByLibrary.simpleMessage("تأجيل الطلب"),
+    "postponed_to": MessageLookupByLibrary.simpleMessage("تم التأجيل إلى"),
     "prepareYourOrder": MessageLookupByLibrary.simpleMessage(
       "جهز طلبك سيتم الاستلام  في الوقت المحدد مسبقا",
     ),
@@ -824,6 +861,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "price_approved": MessageLookupByLibrary.simpleMessage(
       "تمت الموافقة على السعر من جهة العميل",
     ),
+    "price_details": MessageLookupByLibrary.simpleMessage("تفاصيل السعر"),
     "price_per_service": MessageLookupByLibrary.simpleMessage("سعر الخدمة"),
     "price_quality_ratio": MessageLookupByLibrary.simpleMessage(
       "السعر مقابل الجودة",
@@ -855,6 +893,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "quantityCount": MessageLookupByLibrary.simpleMessage("عدد القطع"),
     "raghwa_gifts": MessageLookupByLibrary.simpleMessage("هدايا رغوة"),
     "rate_service": MessageLookupByLibrary.simpleMessage("تقييم الخدمة"),
+    "reason": MessageLookupByLibrary.simpleMessage("السبب"),
     "recleanSmartBag": MessageLookupByLibrary.simpleMessage(
       "شنطة ريكلين الذكية",
     ),
@@ -877,7 +916,7 @@ class MessageLookup extends MessageLookupByLibrary {
         MessageLookupByLibrary.simpleMessage("اطلب وحدد نوع الغسيل لكل شنطة"),
     "requestSchedule": MessageLookupByLibrary.simpleMessage("جدوله الطلب"),
     "request_number": MessageLookupByLibrary.simpleMessage("طلب رقم"),
-    "requests": MessageLookupByLibrary.simpleMessage("طلبات"),
+    "requests": MessageLookupByLibrary.simpleMessage("الطلبات"),
     "resend": MessageLookupByLibrary.simpleMessage("اعد الارسال؟"),
     "resendAgain": MessageLookupByLibrary.simpleMessage("اعاده الارسال؟"),
     "resendOtp": MessageLookupByLibrary.simpleMessage("اعادة ارسال الكود"),
@@ -902,6 +941,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "schedule": MessageLookupByLibrary.simpleMessage("جدوله"),
     "schedule_order": MessageLookupByLibrary.simpleMessage("جدولة الطلب"),
     "search": MessageLookupByLibrary.simpleMessage("بحث..."),
+    "searchByOrderNumber": MessageLookupByLibrary.simpleMessage(
+      "بحث برقم الطلب",
+    ),
     "search_location": MessageLookupByLibrary.simpleMessage("بحث"),
     "searching_technician": MessageLookupByLibrary.simpleMessage(
       "جاري البحث عن فني",
@@ -916,6 +958,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "حدد وقت الاستلام",
     ),
     "select_location": MessageLookupByLibrary.simpleMessage("تحديد الموقع"),
+    "select_new_date_and_time": MessageLookupByLibrary.simpleMessage(
+      "اختر التاريخ والوقت الجديد",
+    ),
     "select_price_type": MessageLookupByLibrary.simpleMessage("اختر نوع السعر"),
     "select_service": MessageLookupByLibrary.simpleMessage("حدد الخدمة"),
     "selected_location": MessageLookupByLibrary.simpleMessage("الموقع المحدد"),
@@ -945,7 +990,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "service_pricing": MessageLookupByLibrary.simpleMessage("تسعير الخدمة"),
     "service_quality": MessageLookupByLibrary.simpleMessage("جودة الخدمة"),
     "service_review": MessageLookupByLibrary.simpleMessage("تقييم الخدمة"),
-    "services": MessageLookupByLibrary.simpleMessage("خدمات"),
+    "services": MessageLookupByLibrary.simpleMessage("الخدمات"),
     "services_need_inspection": MessageLookupByLibrary.simpleMessage(
       "خدمات تحتاج الى معاينة الفني",
     ),
@@ -971,6 +1016,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "squared": MessageLookupByLibrary.simpleMessage("مربع"),
     "starchLevel": MessageLookupByLibrary.simpleMessage("مستوى النشا"),
     "start_date": MessageLookupByLibrary.simpleMessage("بدايه التاريخ"),
+    "start_heading": MessageLookupByLibrary.simpleMessage("في الطريق"),
     "start_price": MessageLookupByLibrary.simpleMessage("سعر البدء"),
     "start_time": MessageLookupByLibrary.simpleMessage("بدايه الوقت"),
     "status": MessageLookupByLibrary.simpleMessage("الحالة"),

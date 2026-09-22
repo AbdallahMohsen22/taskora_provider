@@ -43,6 +43,14 @@ class ProfileRepository {
 
     return UpdateProfileResponseModel.fromJson(response.data);
   }
+
+  Future<void> deleteAccount() async {
+    await _dio.post(
+      ApiConstants.deleteAccountEndPoint,
+      data: FormData.fromMap({'_method': 'delete'}),
+      options: Options(contentType: 'multipart/form-data'),
+    );
+  }
 }
 
 

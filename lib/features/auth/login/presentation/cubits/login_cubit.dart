@@ -11,6 +11,7 @@ import 'package:taskora_provider/features/auth/login/data/model/login_request_mo
 import 'package:taskora_provider/features/auth/login/data/repositories/login_repository.dart';
 import 'package:taskora_provider/features/auth/login/presentation/cubits/login_state.dart';
 import 'package:taskora_provider/features/location/domain/services/location_update_service.dart';
+import 'package:taskora_provider/features/notifications/presentation/cubits/fcm_token_cubit.dart';
 
 class LoginCubit extends Cubit<LoginState> {
   LoginCubit() : super(const LoginState.initial());
@@ -90,6 +91,13 @@ class LoginCubit extends Cubit<LoginState> {
         }).catchError((e) {
           logE('Error updating location in background: $e');
         });
+
+        // Register FCM device token with backend so push notifications can be delivered
+        if (user.id != null) {
+          di<FcmTokenCubit>().start(userId: user.id!).catchError((e) {
+            logE('Error registering FCM token after login: $e');
+          });
+        }
 
         emit(LoginState.success(message: loginResponse.message));
       } else {

@@ -19,6 +19,12 @@ import 'package:taskora_provider/features/location/presentation/cubits/location_
 import 'package:taskora_provider/features/main/home/presentation/cubits/statistics_cubit.dart';
 import 'package:taskora_provider/features/main/orders/data/repositories/orders_repository.dart';
 import 'package:taskora_provider/features/main/orders/presentation/cubits/orders_cubit.dart';
+import 'package:taskora_provider/features/main/wallet/data/repositories/wallet_repository.dart';
+import 'package:taskora_provider/features/main/wallet/presentation/cubits/gift_cubit.dart';
+import 'package:taskora_provider/features/main/wallet/presentation/cubits/wallet_cubit.dart';
+import 'package:taskora_provider/features/notifications/data/repositories/notifications_repository.dart';
+import 'package:taskora_provider/features/notifications/presentation/cubits/notifications_list_cubit.dart';
+import 'package:taskora_provider/features/notifications/presentation/cubits/unread_notifications_cubit.dart';
 import 'package:taskora_provider/features/order_details/data/repositories/order_details_repository.dart';
 import 'package:taskora_provider/features/order_details/presentation/cubits/order_details_cubit.dart';
 import 'package:taskora_provider/features/auth/profile/data/repositories/profile_repository.dart';
@@ -112,6 +118,35 @@ abstract class AppModule {
     di<ProfileRepository>(),
     di<UserCubit>(),
   );
+
+  /// <!------ Notifications List ------->
+  @factoryMethod
+  NotificationsRepository getNotificationsRepository(ApiClient apiClient) =>
+      NotificationsRepository(apiClient);
+
+  @injectable
+  NotificationsListCubit get notificationsListCubit => NotificationsListCubit(
+    di<NotificationsRepository>(),
+    di<UnreadNotificationsCubit>(),
+  );
+
+  /// Shared singleton so the unread badge stays in sync across the whole
+  /// app without depending on the host screen happening to rebuild.
+  @lazySingleton
+  UnreadNotificationsCubit get unreadNotificationsCubit =>
+      UnreadNotificationsCubit(di<NotificationsRepository>());
+
+  /// <!------ Wallet ------->
+  @factoryMethod
+  WalletRepository getWalletRepository(ApiClient apiClient) =>
+      WalletRepository(apiClient);
+
+  /// Shared singleton - see WalletCubit's doc comment for why.
+  @lazySingleton
+  WalletCubit get walletCubit => WalletCubit(di<WalletRepository>());
+
+  @injectable
+  GiftCubit get giftCubit => GiftCubit(di<WalletRepository>());
 
   /// <!------ Pages ------->
   @lazySingleton

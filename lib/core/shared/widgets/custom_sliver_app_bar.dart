@@ -1,25 +1,32 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:taskora_provider/core/dependency_injection/injector.dart';
 import 'package:taskora_provider/core/extensions/context_extensions.dart';
+import 'package:taskora_provider/core/router/routes.dart';
 import 'package:taskora_provider/core/shared/enums.dart';
 import 'package:taskora_provider/core/shared/widgets/custom_search_text_field.dart';
 import 'package:taskora_provider/core/shared/widgets/gaps.dart';
 import 'package:taskora_provider/core/theme/app_colors.dart';
 import 'package:taskora_provider/core/theme/app_text_styles.dart';
+import 'package:taskora_provider/features/main/wallet/presentation/cubits/wallet_cubit.dart';
+import 'package:taskora_provider/features/notifications/presentation/cubits/unread_notifications_cubit.dart';
 import 'package:taskora_provider/generated/assets.dart';
 
 class CustomSliverAppBar extends StatelessWidget {
   const CustomSliverAppBar({
     required Future<String> locationFuture,
     this.currentTab,
-    this.balance,
+    this.searchController,
+    this.onSearchChanged,
     super.key,
   }) : _locationFuture = locationFuture;
 
   final Future<String> _locationFuture;
   final Tabs? currentTab;
-  final String? balance;
+  final TextEditingController? searchController;
+  final ValueChanged<String>? onSearchChanged;
 
   @override
   Widget build(BuildContext context) {
@@ -80,9 +87,21 @@ class CustomSliverAppBar extends StatelessWidget {
             children: [
               GestureDetector(
                 onTap: () {
-                  //context.pushNamed(Routes.cart);
+                  context.pushNamed(Routes.notifications);
                 },
-                child: SvgPicture.asset(Assets.svgsCart),
+                child: BlocBuilder<UnreadNotificationsCubit, int>(
+                  bloc: di<UnreadNotificationsCubit>(),
+                  builder: (context, unreadCount) {
+                    return Badge(
+                      isLabelVisible: unreadCount > 0,
+                      label: Text('$unreadCount'),
+                      child: const Icon(
+                        Icons.notifications_none,
+                        color: AppColors.grey,
+                      ),
+                    );
+                  },
+                ),
               ),
               wGap10,
               Container(
@@ -106,12 +125,22 @@ class CustomSliverAppBar extends StatelessWidget {
                       ),
                     ),
                     wGap8,
-                    Text(
-                      balance ?? '0.00',
-                      style: CustomTextStyle.kTextStyleF10.copyWith(
-                        color: AppColors.grey,
-                        fontWeight: FontWeight.w500,
-                      ),
+                    BlocBuilder<WalletCubit, WalletState>(
+                      bloc: di<WalletCubit>(),
+                      builder: (context, state) {
+                        final balanceText = switch (state) {
+                          WalletSuccess(:final balance) => balance,
+                          WalletLoading() => '...',
+                          _ => '0.00',
+                        };
+                        return Text(
+                          balanceText,
+                          style: CustomTextStyle.kTextStyleF10.copyWith(
+                            color: AppColors.grey,
+                            fontWeight: FontWeight.w500,
+                          ),
+                        );
+                      },
                     ),
                     wGap8,
                     SvgPicture.asset(
@@ -134,7 +163,10 @@ class CustomSliverAppBar extends StatelessWidget {
           ? FlexibleSpaceBar(
               background: Padding(
                 padding: EdgeInsets.only(top: 60.h),
-                child: const CustomSearchTextField(),
+                child: CustomSearchTextField(
+                  controller: searchController,
+                  onChanged: onSearchChanged,
+                ),
               ),
             )
           : null,

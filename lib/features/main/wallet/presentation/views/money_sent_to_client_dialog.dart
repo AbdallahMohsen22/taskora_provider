@@ -9,7 +9,14 @@ import 'package:taskora_provider/core/theme/app_text_styles.dart';
 import 'package:taskora_provider/generated/assets.dart';
 
 class MoneySentToClientDialog extends StatelessWidget {
-  const MoneySentToClientDialog({super.key});
+  const MoneySentToClientDialog({
+    required this.amount,
+    required this.recipientName,
+    super.key,
+  });
+
+  final String amount;
+  final String recipientName;
 
   @override
   Widget build(BuildContext context) {
@@ -35,7 +42,7 @@ class MoneySentToClientDialog extends StatelessWidget {
               ),
               hGap25,
               Text(
-                'مبلغ 5000 ر.س',
+                '$amount ر.س',
                 textAlign: TextAlign.center,
                 style: CustomTextStyle.kTextStyleF14.copyWith(
                   fontWeight: FontWeight.bold,
@@ -53,7 +60,7 @@ class MoneySentToClientDialog extends StatelessWidget {
                   ),
                   wGap10,
                   Text(
-                    'احمد عبد الحميد',
+                    recipientName,
                     style: CustomTextStyle.kTextStyleF14.copyWith(
                       fontWeight: FontWeight.w500,
                       color: AppColors.grey,
@@ -76,10 +83,14 @@ class MoneySentToClientDialog extends StatelessWidget {
               ),
               hGap30,
               ElevatedButton(
-                onPressed: () => context.pushNamedAndRemoveUntil(
-                  Routes.navBar,
-                  predicate: (route) => false,
-                ),
+                onPressed: () {
+                  // Return to the existing NavBar still underneath on the
+                  // stack, rather than pushing a fresh one - that would
+                  // recreate every tab's cubit and refetch all its data.
+                  Navigator.of(context).popUntil(
+                    (route) => route.settings.name == Routes.navBar,
+                  );
+                },
                 child: Text(context.tr.come_back),
               ),
             ],

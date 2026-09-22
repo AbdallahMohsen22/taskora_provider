@@ -114,8 +114,153 @@ class OrderDetailsWidget extends StatelessWidget {
             ),
             verticalSpace(12),
           ],
+
+          _buildPriceBreakdown(context),
         ],
       ),
+    );
+  }
+
+  Widget _buildPriceBreakdown(BuildContext context) {
+    final details = orderDetails.details;
+    if (details == null) return const SizedBox.shrink();
+
+    final hasAnyPricing = details.discountValue != null ||
+        details.addedValue != null ||
+        details.subTotalPrice != null ||
+        details.totalPrice != null ||
+        details.paymentMethod != null;
+    if (!hasAnyPricing) return const SizedBox.shrink();
+
+    return Padding(
+      padding: EdgeInsets.only(top: 4.h),
+      child: Container(
+        padding: EdgeInsets.all(14.r),
+        decoration: BoxDecoration(
+          color: AppColors.white,
+          borderRadius: BorderRadius.circular(10.r),
+          border: Border.all(color: AppColors.grey.shade200),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              context.tr.price_details,
+              style: CustomTextStyle.kTextStyleF12.copyWith(
+                fontWeight: FontWeight.w600,
+                color: AppColors.grey.shade600,
+              ),
+            ),
+            hGap10,
+            if (details.discountValue != null)
+              _buildPriceRow(
+                context,
+                label: context.tr.discount,
+                amount: details.discountValue!,
+              ),
+            if (details.addedValue != null)
+              _buildPriceRow(
+                context,
+                label: context.tr.added_value,
+                amount: details.addedValue!,
+              ),
+            if (details.subTotalPrice != null)
+              _buildPriceRow(
+                context,
+                label: context.tr.subtotal,
+                amount: double.tryParse(details.subTotalPrice!) ?? 0,
+              ),
+            if (details.totalPrice != null) ...[
+              Padding(
+                padding: EdgeInsets.symmetric(vertical: 8.h),
+                child: Divider(height: 1.h, color: AppColors.grey.shade200),
+              ),
+              _buildPriceRow(
+                context,
+                label: context.tr.total_price,
+                amount: double.tryParse(details.totalPrice!) ?? 0,
+                isTotal: true,
+              ),
+            ],
+            if (details.paymentMethod != null) ...[
+              hGap10,
+              _buildPaymentMethodRow(context, details.paymentMethod!),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildPriceRow(
+    BuildContext context, {
+    required String label,
+    required num amount,
+    bool isTotal = false,
+  }) {
+    final textColor = isTotal ? AppColors.primary : AppColors.grey.shade600;
+    return Padding(
+      padding: EdgeInsets.symmetric(vertical: 4.h),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Text(
+            label,
+            style: CustomTextStyle.kTextStyleF12.copyWith(
+              fontWeight: isTotal ? FontWeight.w700 : FontWeight.w400,
+              color: textColor,
+            ),
+          ),
+          Row(
+            children: [
+              Text(
+                amount.toStringAsFixed(2),
+                style: CustomTextStyle.kTextStyleF12.copyWith(
+                  fontWeight: isTotal ? FontWeight.w700 : FontWeight.w500,
+                  color: textColor,
+                ),
+              ),
+              wGap5,
+              SvgPicture.asset(
+                Assets.svgsRiyal,
+                height: 12.h,
+                width: 10.w,
+                colorFilter: ColorFilter.mode(textColor, BlendMode.srcIn),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildPaymentMethodRow(BuildContext context, String method) {
+    final isCash = method.toLowerCase() == 'cash';
+    final label = isCash ? context.tr.cash : context.tr.online_payment;
+    final icon = isCash ? Icons.payments_outlined : Icons.credit_card_outlined;
+
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Text(
+          context.tr.payment_method,
+          style: CustomTextStyle.kTextStyleF12.copyWith(
+            color: AppColors.grey.shade600,
+          ),
+        ),
+        Row(
+          children: [
+            Icon(icon, size: 15.r, color: AppColors.grey.shade600),
+            wGap5,
+            Text(
+              label,
+              style: CustomTextStyle.kTextStyleF12.copyWith(
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ],
+        ),
+      ],
     );
   }
 

@@ -2,6 +2,14 @@ import 'package:json_annotation/json_annotation.dart';
 
 part 'statistics_response_model.g.dart';
 
+int? _intFromJson(dynamic value) {
+  if (value == null) return null;
+  if (value is int) return value;
+  if (value is double) return value.toInt();
+  if (value is String) return int.tryParse(value);
+  return null;
+}
+
 @JsonSerializable()
 class StatisticsResponseModel {
   final bool? success;
@@ -40,29 +48,96 @@ class StatisticsData {
 
 @JsonSerializable()
 class OrdersStatistics {
-  @JsonKey(name: 'total_orders')
+  /// The backend sends these as either an int (`total_orders`) or a numeric
+  /// string (`pending_orders`, `completed_orders`, `canceled_orders`) - the
+  /// strict `int?` typing previously used here threw on the string fields,
+  /// which is why the UI always fell back to zeros.
+  @JsonKey(name: 'total_orders', fromJson: _intFromJson)
   final int? totalOrders;
 
-  @JsonKey(name: 'pending_orders')
+  @JsonKey(name: 'pending_orders', fromJson: _intFromJson)
   final int? pendingOrders;
 
-  @JsonKey(name: 'completed_orders')
+  @JsonKey(name: 'completed_orders', fromJson: _intFromJson)
   final int? completedOrders;
 
-  @JsonKey(name: 'canceled_orders')
+  @JsonKey(name: 'canceled_orders', fromJson: _intFromJson)
   final int? canceledOrders;
+
+  @JsonKey(name: 'available_actions')
+  final List<StatisticsAvailableAction>? availableActions;
+
+  @JsonKey(name: 'can_accept')
+  final bool? canAccept;
+
+  @JsonKey(name: 'can_start_trip')
+  final bool? canStartTrip;
+
+  @JsonKey(name: 'can_set_price')
+  final bool? canSetPrice;
+
+  @JsonKey(name: 'can_complete')
+  final bool? canComplete;
+
+  @JsonKey(name: 'can_cancel')
+  final bool? canCancel;
+
+  @JsonKey(name: 'can_postpone')
+  final bool? canPostpone;
+
+  @JsonKey(name: 'status_label_ar')
+  final String? statusLabelAr;
+
+  @JsonKey(name: 'status_label_en')
+  final String? statusLabelEn;
 
   OrdersStatistics({
     this.totalOrders,
     this.pendingOrders,
     this.completedOrders,
     this.canceledOrders,
+    this.availableActions,
+    this.canAccept,
+    this.canStartTrip,
+    this.canSetPrice,
+    this.canComplete,
+    this.canCancel,
+    this.canPostpone,
+    this.statusLabelAr,
+    this.statusLabelEn,
   });
 
   factory OrdersStatistics.fromJson(Map<String, dynamic> json) =>
       _$OrdersStatisticsFromJson(json);
 
   Map<String, dynamic> toJson() => _$OrdersStatisticsToJson(this);
+}
+
+@JsonSerializable()
+class StatisticsAvailableAction {
+  final String? key;
+  final String? status;
+  final String? label;
+
+  @JsonKey(name: 'label_en')
+  final String? labelEn;
+
+  final String? method;
+  final String? endpoint;
+
+  StatisticsAvailableAction({
+    this.key,
+    this.status,
+    this.label,
+    this.labelEn,
+    this.method,
+    this.endpoint,
+  });
+
+  factory StatisticsAvailableAction.fromJson(Map<String, dynamic> json) =>
+      _$StatisticsAvailableActionFromJson(json);
+
+  Map<String, dynamic> toJson() => _$StatisticsAvailableActionToJson(this);
 }
 
 @JsonSerializable()

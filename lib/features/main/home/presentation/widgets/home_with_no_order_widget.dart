@@ -38,7 +38,6 @@ class HomeWithNoOrderWidget extends StatelessWidget {
             slivers: [
               CustomSliverAppBar(
                 locationFuture: LocationProvider.getLocation(),
-                balance: statisticsData?.balance,
               ),
               SliverToBoxAdapter(
                 child: Padding(
@@ -78,13 +77,13 @@ class HomeWithNoOrderWidget extends StatelessWidget {
                           fontWeight: FontWeight.w500,
                         ),
                       ),
-                      hGap15,
+                      /*hGap15,
                       Text(
                         context.tr.all_services_for_home,
                         style: CustomTextStyle.kTextStyleF12.copyWith(
                           color: AppColors.grey.shade500,
                         ),
-                      ),
+                      ),*/
                       hGap15,
                     ],
                   ),

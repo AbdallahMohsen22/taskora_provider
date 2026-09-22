@@ -89,6 +89,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "about_the_product": MessageLookupByLibrary.simpleMessage(
       "About the Product",
     ),
+    "accept_order": MessageLookupByLibrary.simpleMessage("Accept Order"),
     "accepted": MessageLookupByLibrary.simpleMessage("Accepted"),
     "account": MessageLookupByLibrary.simpleMessage("Account"),
     "account_number": MessageLookupByLibrary.simpleMessage("Account Number"),
@@ -122,6 +123,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Add New Location",
     ),
     "add_video": MessageLookupByLibrary.simpleMessage("Add Video"),
+    "added_value": MessageLookupByLibrary.simpleMessage("Additional Fees"),
     "additionalDetergents": MessageLookupByLibrary.simpleMessage(
       "Additional detergents",
     ),
@@ -322,6 +324,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Complete Booking",
     ),
     "complete_order": MessageLookupByLibrary.simpleMessage("Complete Order"),
+    "completed": MessageLookupByLibrary.simpleMessage("Completed"),
     "condition": MessageLookupByLibrary.simpleMessage("Condition"),
     "confirm": MessageLookupByLibrary.simpleMessage("Confirm"),
     "confirmOrder": MessageLookupByLibrary.simpleMessage("Confirm Order"),
@@ -420,6 +423,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Enter your mobile number to receive activation code",
     ),
     "enter_otp": MessageLookupByLibrary.simpleMessage("Enter OTP Code"),
+    "enter_reason": MessageLookupByLibrary.simpleMessage("Enter reason"),
     "error": MessageLookupByLibrary.simpleMessage("Error"),
     "errorHandler_badGateway": MessageLookupByLibrary.simpleMessage(
       "Invalid data. Please try again.",
@@ -530,6 +534,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "failed_to_select_location": MessageLookupByLibrary.simpleMessage(
       "Failed to select location",
     ),
+    "failed_to_update_order": MessageLookupByLibrary.simpleMessage(
+      "Failed to update order",
+    ),
     "faq": MessageLookupByLibrary.simpleMessage("FAQ"),
     "fault_location": MessageLookupByLibrary.simpleMessage("Fault Location"),
     "featured_ad": MessageLookupByLibrary.simpleMessage(
@@ -599,6 +606,7 @@ class MessageLookup extends MessageLookupByLibrary {
           "Hang it up and don\'t meet the representative. You don\'t need to be at home.",
         ),
     "hanged": MessageLookupByLibrary.simpleMessage("Hanged"),
+    "held_balance": MessageLookupByLibrary.simpleMessage("Held balance"),
     "help_improve": MessageLookupByLibrary.simpleMessage(
       "Help Improve Our Services",
     ),
@@ -699,6 +707,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Make it a featured ad",
     ),
     "male": MessageLookupByLibrary.simpleMessage("Male"),
+    "mark_all_read": MessageLookupByLibrary.simpleMessage("Mark all read"),
     "medium": MessageLookupByLibrary.simpleMessage("Medium"),
     "meeting_delivery": MessageLookupByLibrary.simpleMessage(
       "Meeting takes place between both parties to deliver the product",
@@ -735,6 +744,12 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "noNotifications": MessageLookupByLibrary.simpleMessage("No notifications"),
     "noOrdersYet": MessageLookupByLibrary.simpleMessage("No orders yet"),
+    "no_notifications": MessageLookupByLibrary.simpleMessage(
+      "No notifications yet",
+    ),
+    "no_results_for": MessageLookupByLibrary.simpleMessage(
+      "No orders found for",
+    ),
     "no_saved_locations": MessageLookupByLibrary.simpleMessage(
       "No Saved Locations",
     ),
@@ -764,6 +779,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Take advantage of daily deals and exclusive discounts for you!",
     ),
     "onlineOrder": MessageLookupByLibrary.simpleMessage("Online Order"),
+    "online_payment": MessageLookupByLibrary.simpleMessage("Online"),
     "operation_done_successfully": MessageLookupByLibrary.simpleMessage(
       "Operation Done Successfully",
     ),
@@ -776,7 +792,19 @@ class MessageLookup extends MessageLookupByLibrary {
     "order_cancelled": MessageLookupByLibrary.simpleMessage("Order cancelled"),
     "order_confirmed": MessageLookupByLibrary.simpleMessage("Order Confirmed"),
     "order_details": MessageLookupByLibrary.simpleMessage("Order Details"),
+    "order_is_cancelled": MessageLookupByLibrary.simpleMessage(
+      "This order has been cancelled",
+    ),
+    "order_is_postponed": MessageLookupByLibrary.simpleMessage(
+      "This order has been postponed",
+    ),
     "order_number": m6,
+    "order_postponed_successfully": MessageLookupByLibrary.simpleMessage(
+      "Appointment postponed successfully",
+    ),
+    "order_updated_successfully": MessageLookupByLibrary.simpleMessage(
+      "Order updated successfully",
+    ),
     "orders": MessageLookupByLibrary.simpleMessage("Orders"),
     "otpSent": m7,
     "otp_sent_to": MessageLookupByLibrary.simpleMessage("OTP code sent to"),
@@ -856,6 +884,15 @@ class MessageLookup extends MessageLookupByLibrary {
     "pleaseSelectTheWashType": MessageLookupByLibrary.simpleMessage(
       "Please select the wash type",
     ),
+    "please_enter_reason": MessageLookupByLibrary.simpleMessage(
+      "Please enter a reason",
+    ),
+    "please_enter_valid_amount": MessageLookupByLibrary.simpleMessage(
+      "Please enter a valid amount",
+    ),
+    "please_fill_all_fields": MessageLookupByLibrary.simpleMessage(
+      "Please fill in all fields",
+    ),
     "please_select_a_location_first": MessageLookupByLibrary.simpleMessage(
       "Please select a location first",
     ),
@@ -865,6 +902,8 @@ class MessageLookup extends MessageLookupByLibrary {
         ),
     "plumbing": MessageLookupByLibrary.simpleMessage("Plumbing"),
     "points": MessageLookupByLibrary.simpleMessage("Points"),
+    "postpone_order": MessageLookupByLibrary.simpleMessage("Postpone Order"),
+    "postponed_to": MessageLookupByLibrary.simpleMessage("Postponed to"),
     "prepareYourOrder": MessageLookupByLibrary.simpleMessage(
       "Prepare your order and it will be delivered on time",
     ),
@@ -884,6 +923,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "price_approved": MessageLookupByLibrary.simpleMessage(
       "The price has been approved by the client.",
     ),
+    "price_details": MessageLookupByLibrary.simpleMessage("Price Details"),
     "price_per_service": MessageLookupByLibrary.simpleMessage(
       "Price per service",
     ),
@@ -919,6 +959,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "quantityCount": MessageLookupByLibrary.simpleMessage("Quantity Count"),
     "raghwa_gifts": MessageLookupByLibrary.simpleMessage("Raghwa Gifts"),
     "rate_service": MessageLookupByLibrary.simpleMessage("Rate Service"),
+    "reason": MessageLookupByLibrary.simpleMessage("Reason"),
     "recleanSmartBag": MessageLookupByLibrary.simpleMessage(
       "Reclean Smart Bag",
     ),
@@ -966,6 +1007,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "schedule": MessageLookupByLibrary.simpleMessage("schedule"),
     "schedule_order": MessageLookupByLibrary.simpleMessage("Schedule Order"),
     "search": MessageLookupByLibrary.simpleMessage("Search..."),
+    "searchByOrderNumber": MessageLookupByLibrary.simpleMessage(
+      "Search By Order Number",
+    ),
     "search_location": MessageLookupByLibrary.simpleMessage("Search"),
     "searching_technician": MessageLookupByLibrary.simpleMessage(
       "Searching for Technician",
@@ -980,6 +1024,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Select a pickup time",
     ),
     "select_location": MessageLookupByLibrary.simpleMessage("Select Location"),
+    "select_new_date_and_time": MessageLookupByLibrary.simpleMessage(
+      "Select new date and time",
+    ),
     "select_price_type": MessageLookupByLibrary.simpleMessage(
       "Select Price Type",
     ),
@@ -1043,6 +1090,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "squared": MessageLookupByLibrary.simpleMessage("Squared"),
     "starchLevel": MessageLookupByLibrary.simpleMessage("Starch level"),
     "start_date": MessageLookupByLibrary.simpleMessage("Start Date"),
+    "start_heading": MessageLookupByLibrary.simpleMessage("On The Way"),
     "start_price": MessageLookupByLibrary.simpleMessage("Start Price"),
     "start_time": MessageLookupByLibrary.simpleMessage("Start Time"),
     "status": MessageLookupByLibrary.simpleMessage("Status"),

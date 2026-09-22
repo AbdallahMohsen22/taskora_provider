@@ -152,6 +152,10 @@ String getOrderStatusText(BuildContext context, String status) {
       return isEnglish() ? 'Technician Inspected' : 'تم فحصه من قبل الفني';
     case 'price_set':
       return isEnglish() ? 'Price Set' : 'تم تحديد السعر';
+    case 'on_the_way':
+      return isEnglish() ? 'On The Way' : 'في الطريق';
+    case 'postponed':
+      return isEnglish() ? 'Postponed' : 'مؤجل';
     case 'representative_on_the_way':
       return isEnglish() ? 'Representative on the way' : 'المندوب في الطريق';
     case 'order_in_way':
@@ -179,6 +183,10 @@ Color getOrderStatusColor(String status) {
       return AppColors.primary.shade500; // Blue for inspected
     case 'price_set':
       return AppColors.secondary.shade500; // Orange for price set
+    case 'on_the_way':
+      return AppColors.primaryBlue; // Blue for on the way
+    case 'postponed':
+      return AppColors.pendingOrange; // Orange for postponed
     default:
       return AppColors.grey.shade300; // Grey for unknown
   }

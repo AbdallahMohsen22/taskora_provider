@@ -120,6 +120,13 @@ class OrdersModel {
 
   final OrderUser? user;
   final OrderDetails? details;
+  final OrderService? service;
+
+  @JsonKey(name: 'status_label_ar')
+  final String? statusLabelAr;
+
+  @JsonKey(name: 'status_label_en')
+  final String? statusLabelEn;
 
   OrdersModel({
     this.id,
@@ -139,6 +146,9 @@ class OrdersModel {
     this.address,
     this.user,
     this.details,
+    this.service,
+    this.statusLabelAr,
+    this.statusLabelEn,
   });
 
   factory OrdersModel.fromJson(Map<String, dynamic> json) =>
@@ -205,16 +215,54 @@ class OrderDetails {
   @JsonKey(name: 'order_id')
   final int? orderId;
 
+  @JsonKey(name: 'item_number')
+  final int? itemNumber;
+
+  @JsonKey(name: 'price_per_service')
+  final String? pricePerService;
+
+  @JsonKey(name: 'sub_total_price')
+  final String? subTotalPrice;
+
+  @JsonKey(name: 'total_price')
+  final String? totalPrice;
+
   OrderDetails({
     this.id,
     this.packageSubscriptionId,
     this.orderId,
+    this.itemNumber,
+    this.pricePerService,
+    this.subTotalPrice,
+    this.totalPrice,
   });
 
   factory OrderDetails.fromJson(Map<String, dynamic> json) =>
       _$OrderDetailsFromJson(json);
 
   Map<String, dynamic> toJson() => _$OrderDetailsToJson(this);
+}
+
+@JsonSerializable()
+class OrderService {
+  @JsonKey(name: 'name_ar')
+  final String? nameAr;
+
+  @JsonKey(name: 'name_en')
+  final String? nameEn;
+
+  final int? id;
+
+  OrderService({
+    this.nameAr,
+    this.nameEn,
+    this.id,
+  });
+
+  factory OrderService.fromJson(Map<String, dynamic> json) =>
+      _$OrderServiceFromJson(json);
+
+  Map<String, dynamic> toJson() => _$OrderServiceToJson(this);
 }
 
 @JsonSerializable()

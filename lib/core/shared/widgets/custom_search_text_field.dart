@@ -8,13 +8,23 @@ import 'package:taskora_provider/generated/assets.dart';
 
 class CustomSearchTextField extends StatelessWidget
     implements PreferredSizeWidget {
-  const CustomSearchTextField({super.key});
+  const CustomSearchTextField({
+    this.controller,
+    this.onChanged,
+    super.key,
+  });
+
+  final TextEditingController? controller;
+  final ValueChanged<String>? onChanged;
 
   @override
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: Dimensions.p16),
       child: TextField(
+        controller: controller,
+        onChanged: onChanged,
+        textInputAction: TextInputAction.search,
         decoration: InputDecoration(
           border: const OutlineInputBorder(),
           prefixIcon: Padding(
@@ -29,7 +39,23 @@ class CustomSearchTextField extends StatelessWidget
               ),
             ),
           ),
-          hintText: context.tr.search,
+          suffixIcon: controller == null
+              ? null
+              : ValueListenableBuilder<TextEditingValue>(
+                  valueListenable: controller!,
+                  builder: (context, value, _) {
+                    if (value.text.isEmpty) return const SizedBox.shrink();
+                    return IconButton(
+                      icon: const Icon(Icons.clear, size: 18),
+                      color: AppColors.grey,
+                      onPressed: () {
+                        controller!.clear();
+                        onChanged?.call('');
+                      },
+                    );
+                  },
+                ),
+          hintText: context.tr.searchByOrderNumber,
         ),
       ),
     );

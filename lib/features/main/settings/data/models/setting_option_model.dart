@@ -1,11 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:taskora_provider/core/database/user_cache_service.dart';
+import 'package:taskora_provider/core/dependency_injection/injector.dart';
 import 'package:taskora_provider/core/extensions/context_extensions.dart';
 import 'package:taskora_provider/core/helpers/cache_helper.dart';
 import 'package:taskora_provider/core/router/routes.dart';
 import 'package:taskora_provider/core/shared/cubits/language_cubit/language_cubit.dart';
+import 'package:taskora_provider/core/shared/widgets/app_dialog.dart';
 import 'package:taskora_provider/core/shared/cubits/user_cubit/user_cubit.dart';
+import 'package:taskora_provider/core/utils/logger.dart';
+import 'package:taskora_provider/features/auth/profile/data/repositories/profile_repository.dart';
 
 class SettingOption {
   const SettingOption({required this.title, required this.onTap});
@@ -66,28 +70,32 @@ List<SettingOption> getSettingsOptions(BuildContext context) => [
     title:
         context.tr.deleteAccount, // Update to localization if available later
     onTap: () async {
-      final confirm = await showDialog<bool>(
+      final confirm = await AppDialog.confirm(
         context: context,
-        builder: (ctx) => AlertDialog(
-          title: Text(context.tr.deleteAccount),
-          content: Text(context.tr.deleteAccountDescription),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(ctx, false),
-              child: Text(context.tr.common_cancel),
-            ),
-            TextButton(
-              onPressed: () => Navigator.pop(ctx, true),
-              style: TextButton.styleFrom(foregroundColor: Colors.red),
-              child: Text(context.tr.common_delete),
-            ),
-          ],
-        ),
+        title: context.tr.deleteAccount,
+        message: context.tr.deleteAccountDescription,
+        confirmLabel: context.tr.common_delete,
+        icon: Icons.person_remove_outlined,
+        isDestructive: true,
       );
 
       if (confirm == true && context.mounted) {
         final navigator = Navigator.of(context);
-        // Delete flow: clear all local storage and navigate to login
+
+        try {
+          await di<ProfileRepository>().deleteAccount();
+        } catch (e) {
+          logE('Failed to delete account: $e');
+          if (context.mounted) {
+            context.defaultSnackBar(
+              title: context.tr.error,
+              description: context.tr.failed_to_update_order,
+            );
+          }
+          return;
+        }
+
+        // Account deleted on the backend - now clear all local storage
         await CacheHelper.clearAllSecuredData();
         await CacheHelper.clearData();
         await UserCacheService.clearAll();

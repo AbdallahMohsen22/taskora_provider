@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:taskora_provider/core/extensions/context_extensions.dart';
 import 'package:taskora_provider/core/router/routes.dart';
+import 'package:taskora_provider/core/shared/widgets/app_dialog.dart';
 import 'package:taskora_provider/core/theme/app_colors.dart';
 import 'package:taskora_provider/features/location/data/models/location_model.dart';
 import 'package:taskora_provider/features/location/presentation/cubits/location_list/location_list_cubit.dart';
@@ -60,23 +61,13 @@ class LocationItemActions extends StatelessWidget {
   }
 
   Future<void> _deleteLocation(BuildContext context) async {
-    final shouldDelete = await showDialog<bool>(
+    final shouldDelete = await AppDialog.confirm(
       context: context,
-      builder: (context) => AlertDialog(
-        title: Text(context.tr.confirm_delete),
-        content: Text(context.tr.are_you_sure_delete_location),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context, false),
-            child: Text(context.tr.common_cancel),
-          ),
-          TextButton(
-            onPressed: () => Navigator.pop(context, true),
-            style: TextButton.styleFrom(foregroundColor: Colors.red),
-            child: Text(context.tr.common_delete),
-          ),
-        ],
-      ),
+      title: context.tr.confirm_delete,
+      message: context.tr.are_you_sure_delete_location,
+      confirmLabel: context.tr.common_delete,
+      icon: Icons.delete_outline_rounded,
+      isDestructive: true,
     );
 
     if (shouldDelete ?? false) {

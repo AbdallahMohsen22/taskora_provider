@@ -21,6 +21,7 @@ class ApiConstants {
   static const updateFcmTokenEndPoint = "v2/auth/update-fcm-token";
   static const updateProfileEndPoint = "v1/profile/update";
   static const changePasswordEndPoint = "v1/profile/change-password";
+  static const deleteAccountEndPoint = "v1/profile/delete";
 
   /// Location
   static const updateLocationEndPoint = "v1/profile/update-location";
@@ -35,11 +36,32 @@ class ApiConstants {
   static const statisticsEndPoint = "v1/technicians/statistics";
   static const slidersEndPoint = "v1/sliders";
 
+  /// Notifications
+  static const notificationsEndPoint = "v1/notifications";
+  static const userMessagesEndPoint = "v1/user/messages";
+  static const fcmStatusEndPoint = "v1/notifications/fcm-status";
+  static const unreadNotificationsCountEndPoint = "v1/notifications/unread-count";
+  static const markAllNotificationsReadEndPoint = "v1/notifications/mark-all-read";
+
+  /// Wallet
+  static const walletBalanceEndPoint = "v1/wallets/my-balance";
+
+  /// Gifts (send money from wallet balance to any phone number)
+  static const giftsEndPoint = "v1/gifts";
+  static const sentGiftsEndPoint = "v1/gifts/sended";
+  static const receivedGiftsEndPoint = "v1/gifts/received";
+
   /// Orders
   static const getAllOrdersEndPoint = "v1/technicians/orders";
   static const scheduleOrderEndPoint = "v1/subscriptions/orders/schedule";
+  static const subscriptionOrdersEndPoint = "v1/subscriptions/orders";
   static const orderDetailsEndPoint = "v1/orders/{orderId}";
   static const setPriceEndPoint = "v1/technicians/orders/{orderId}/set-price";
-  static const changeStatusEndPoint = "v1/technicians/orders/{orderId}/change-status/{orderStatus}"; /// pending, accepted, cancelled, completed, technician_inspected, price_set
+
+  /// orderStatus >>> pending, accepted, on_the_way, technician_inspected, price_set, completed
+  /// (postponed and cancelled use dedicated POST endpoints below - they require a reason/date body)
+  static const changeStatusEndPoint = "v1/technicians/orders/{orderId}/change-status/{orderStatus}";
+  static const postponeOrderEndPoint = "v1/technicians/orders/{orderId}/change-status/postponed";
+  static const cancelOrderEndPoint = "v1/technicians/orders/{orderId}/change-status/cancelled";
 
 }
