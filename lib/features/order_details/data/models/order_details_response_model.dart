@@ -2,6 +2,11 @@ import 'package:json_annotation/json_annotation.dart';
 
 part 'order_details_response_model.g.dart';
 
+// The backend sends this as a number on some orders (e.g. `"accept_price": 1`)
+// and as a string on others - a plain `as String?` cast throws when it's a
+// number, which was aborting parsing of the whole order details response.
+String? _stringFromJson(dynamic value) => value?.toString();
+
 @JsonSerializable()
 class OrderDetailsResponseModel {
   final bool? success;
@@ -156,7 +161,7 @@ class OrderDetailsAdditionalServicePivot {
   @JsonKey(name: 'additional_service_id')
   final int? additionalServiceId;
   final int? quantity;
-  @JsonKey(name: 'price_per_item')
+  @JsonKey(name: 'price_per_item', fromJson: _stringFromJson)
   final String? pricePerItem;
 
   OrderDetailsAdditionalServicePivot({
@@ -217,13 +222,13 @@ class OrderDetails {
   final double? discountValue;
   @JsonKey(name: 'added_value')
   final double? addedValue;
-  @JsonKey(name: 'price_per_service')
+  @JsonKey(name: 'price_per_service', fromJson: _stringFromJson)
   final String? pricePerService;
-  @JsonKey(name: 'sub_total_price')
+  @JsonKey(name: 'sub_total_price', fromJson: _stringFromJson)
   final String? subTotalPrice;
-  @JsonKey(name: 'total_price')
+  @JsonKey(name: 'total_price', fromJson: _stringFromJson)
   final String? totalPrice;
-  @JsonKey(name: 'accept_price')
+  @JsonKey(name: 'accept_price', fromJson: _stringFromJson)
   final String? acceptPrice;
   @JsonKey(name: 'payment_method')
   final String? paymentMethod;

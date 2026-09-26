@@ -141,7 +141,7 @@ OrderDetailsAdditionalServicePivot _$OrderDetailsAdditionalServicePivotFromJson(
   orderId: (json['order_id'] as num?)?.toInt(),
   additionalServiceId: (json['additional_service_id'] as num?)?.toInt(),
   quantity: (json['quantity'] as num?)?.toInt(),
-  pricePerItem: json['price_per_item'] as String?,
+  pricePerItem: _stringFromJson(json['price_per_item']),
 );
 
 Map<String, dynamic> _$OrderDetailsAdditionalServicePivotToJson(
@@ -158,10 +158,10 @@ OrderDetails _$OrderDetailsFromJson(Map<String, dynamic> json) => OrderDetails(
   itemNumber: (json['item_number'] as num?)?.toInt(),
   discountValue: (json['discount_value'] as num?)?.toDouble(),
   addedValue: (json['added_value'] as num?)?.toDouble(),
-  pricePerService: json['price_per_service'] as String?,
-  subTotalPrice: json['sub_total_price'] as String?,
-  totalPrice: json['total_price'] as String?,
-  acceptPrice: json['accept_price'] as String?,
+  pricePerService: _stringFromJson(json['price_per_service']),
+  subTotalPrice: _stringFromJson(json['sub_total_price']),
+  totalPrice: _stringFromJson(json['total_price']),
+  acceptPrice: _stringFromJson(json['accept_price']),
   paymentMethod: json['payment_method'] as String?,
   orderId: (json['order_id'] as num?)?.toInt(),
 );
