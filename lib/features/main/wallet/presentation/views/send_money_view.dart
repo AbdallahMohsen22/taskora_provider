@@ -1,3 +1,4 @@
+import 'package:country_code_picker/country_code_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -10,15 +11,14 @@ import 'package:taskora_provider/core/shared/widgets/custom_sliver_app_bar.dart'
 import 'package:taskora_provider/core/shared/widgets/gaps.dart';
 import 'package:taskora_provider/core/theme/app_text_styles.dart';
 import 'package:taskora_provider/core/utils/dimensions.dart';
-import 'package:taskora_provider/features/main/wallet/presentation/cubits/gift_cubit.dart';
+import 'package:taskora_provider/features/main/wallet/presentation/cubits/transfer_money_cubit.dart';
 import 'package:taskora_provider/features/main/wallet/presentation/views/send_money_dialog.dart';
 
-/// Currently sends a peer-to-peer transfer from the technician's wallet
-/// balance to any phone number via `POST /gifts`. Expected to change:
-/// technicians shouldn't send directly to a bank here - they should submit
-/// a withdrawal *request* that an admin reviews in the control panel and
-/// then sends to the bank themselves. Re-scope this screen once a
-/// withdrawal-request endpoint exists.
+/// Submits a withdrawal/transfer request from the technician's wallet
+/// balance to a bank account number via `POST /wallets/transfer`. This is a
+/// *request* only - it lands with an admin in the control panel, who is the
+/// one that sends the money to the bank; the technician never transfers
+/// directly.
 class SendMoneyView extends StatefulWidget {
   const SendMoneyView({super.key});
 
@@ -27,41 +27,33 @@ class SendMoneyView extends StatefulWidget {
 }
 
 class _SendMoneyViewState extends State<SendMoneyView> {
-  final _firstNameController = TextEditingController();
-  final _lastNameController = TextEditingController();
-  final _phoneController = TextEditingController();
+  final _accountNumberController = TextEditingController();
   final _amountController = TextEditingController();
-  final _messageController = TextEditingController();
+  final _notesController = TextEditingController();
+  String _selectedCountryCode = '+966';
 
-  // Obtained directly via DI rather than context.read<GiftCubit>(), because
-  // this State's own context sits *above* the BlocProvider created in
-  // build() (it's an ancestor, not a descendant) - reading it from here
+  // Obtained directly via DI rather than context.read<TransferMoneyCubit>(),
+  // because this State's own context sits *above* the BlocProvider created
+  // in build() (it's an ancestor, not a descendant) - reading it from here
   // throws ProviderNotFoundException. Owning the instance directly avoids
   // that lookup entirely; descendants (SendMoneyDialog) still resolve it
   // normally via the BlocProvider.value below.
-  late final GiftCubit _giftCubit = di<GiftCubit>();
+  late final TransferMoneyCubit _transferMoneyCubit = di<TransferMoneyCubit>();
 
   @override
   void dispose() {
-    _firstNameController.dispose();
-    _lastNameController.dispose();
-    _phoneController.dispose();
+    _accountNumberController.dispose();
     _amountController.dispose();
-    _messageController.dispose();
-    _giftCubit.close();
+    _notesController.dispose();
+    _transferMoneyCubit.close();
     super.dispose();
   }
 
   void _handleSend() {
-    final firstName = _firstNameController.text.trim();
-    final lastName = _lastNameController.text.trim();
-    final phone = _phoneController.text.trim();
+    final accountNumberDigits = _accountNumberController.text.trim();
     final amountText = _amountController.text.trim();
 
-    if (firstName.isEmpty ||
-        lastName.isEmpty ||
-        phone.isEmpty ||
-        amountText.isEmpty) {
+    if (accountNumberDigits.isEmpty || amountText.isEmpty) {
       context.defaultSnackBar(
         title: context.tr.error,
         description: context.tr.please_fill_all_fields,
@@ -69,7 +61,7 @@ class _SendMoneyViewState extends State<SendMoneyView> {
       return;
     }
 
-    final amount = double.tryParse(amountText);
+    final amount = num.tryParse(amountText);
     if (amount == null || amount <= 0) {
       context.defaultSnackBar(
         title: context.tr.error,
@@ -81,15 +73,13 @@ class _SendMoneyViewState extends State<SendMoneyView> {
     showDialog(
       context: context,
       builder: (dialogContext) => BlocProvider.value(
-        value: _giftCubit,
+        value: _transferMoneyCubit,
         child: SendMoneyDialog(
-          firstName: firstName,
-          lastName: lastName,
-          phone: phone,
-          amount: amountText,
-          message: _messageController.text.trim().isEmpty
+          accountNumber: '$_selectedCountryCode$accountNumberDigits',
+          amount: amount,
+          notes: _notesController.text.trim().isEmpty
               ? null
-              : _messageController.text.trim(),
+              : _notesController.text.trim(),
         ),
       ),
     );
@@ -98,7 +88,7 @@ class _SendMoneyViewState extends State<SendMoneyView> {
   @override
   Widget build(BuildContext context) {
     return BlocProvider.value(
-      value: _giftCubit,
+      value: _transferMoneyCubit,
       child: Scaffold(
         body: SafeArea(
           child: CustomScrollView(
@@ -122,24 +112,25 @@ class _SendMoneyViewState extends State<SendMoneyView> {
                       hGap35,
                       CustomFormField(
                         stream: const Stream.empty(),
-                        controller: _firstNameController,
+                        controller: _accountNumberController,
                         onChanged: (value) {},
-                        hint: context.tr.firstName,
-                      ),
-                      hGap15,
-                      CustomFormField(
-                        stream: const Stream.empty(),
-                        controller: _lastNameController,
-                        onChanged: (value) {},
-                        hint: context.tr.lastName,
-                      ),
-                      hGap15,
-                      CustomFormField(
-                        stream: const Stream.empty(),
-                        controller: _phoneController,
-                        onChanged: (value) {},
-                        hint: context.tr.phoneNumber,
+                        hint: context.tr.account_number,
                         keyboardType: TextInputType.phone,
+                        postIcon: CountryCodePicker(
+                          initialSelection: 'SA',
+                          headerTextStyle: CustomTextStyle.kTextStyleF16
+                              .copyWith(fontWeight: FontWeight.bold),
+                          favorite: const ['966', 'SA'],
+                          onChanged: (code) {
+                            setState(() {
+                              _selectedCountryCode = code.dialCode ?? '+966';
+                            });
+                          },
+                          onInit: (code) {
+                            _selectedCountryCode = code?.dialCode ?? '+966';
+                          },
+                          textStyle: CustomTextStyle.kTextStyleF10,
+                        ),
                       ),
                       hGap15,
                       CustomFormField(
@@ -159,9 +150,9 @@ class _SendMoneyViewState extends State<SendMoneyView> {
                       hGap15,
                       CustomFormField(
                         stream: const Stream.empty(),
-                        controller: _messageController,
+                        controller: _notesController,
                         onChanged: (value) {},
-                        hint: context.tr.reason,
+                        hint: context.tr.notes,
                       ),
                       hGap30,
                       ElevatedButton(

@@ -6,8 +6,8 @@ import 'package:taskora_provider/core/extensions/context_extensions.dart';
 import 'package:taskora_provider/core/helpers/cache_helper.dart';
 import 'package:taskora_provider/core/router/routes.dart';
 import 'package:taskora_provider/core/shared/cubits/language_cubit/language_cubit.dart';
-import 'package:taskora_provider/core/shared/widgets/app_dialog.dart';
 import 'package:taskora_provider/core/shared/cubits/user_cubit/user_cubit.dart';
+import 'package:taskora_provider/core/shared/widgets/app_dialog.dart';
 import 'package:taskora_provider/core/utils/logger.dart';
 import 'package:taskora_provider/features/auth/profile/data/repositories/profile_repository.dart';
 
@@ -29,6 +29,10 @@ List<SettingOption> getSettingsOptions(BuildContext context) => [
         context.read<UserCubit>().loadUser();
       }
     },
+  ),
+  SettingOption(
+    title: context.tr.changePassword,
+    onTap: () => context.pushNamed(Routes.changePass),
   ),
   //SettingOption(title: context.tr.personal_details, onTap: () {}),
   SettingOption(
@@ -53,6 +57,17 @@ List<SettingOption> getSettingsOptions(BuildContext context) => [
   SettingOption(
     title: context.tr.logout,
     onTap: () async {
+      final confirm = await AppDialog.confirm(
+        context: context,
+        title: context.tr.logout,
+        message: context.tr.are_you_sure_you_want_to_logout,
+        confirmLabel: context.tr.logout,
+        icon: Icons.logout_rounded,
+        isDestructive: true,
+      );
+
+      if (confirm != true || !context.mounted) return;
+
       final navigator = Navigator.of(context);
       // Clear secure storage (tokens), shared prefs and cached user data
       await CacheHelper.clearAllSecuredData();

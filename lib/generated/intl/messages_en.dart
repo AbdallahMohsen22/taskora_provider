@@ -190,6 +190,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "are_you_sure_you_want_to_exit": MessageLookupByLibrary.simpleMessage(
       "Are you sure you want to exit?",
     ),
+    "are_you_sure_you_want_to_logout": MessageLookupByLibrary.simpleMessage(
+      "Are you sure you want to logout?",
+    ),
     "aromaticScent": MessageLookupByLibrary.simpleMessage("Aromatic scent"),
     "auction": MessageLookupByLibrary.simpleMessage("Auction"),
     "auction_details": MessageLookupByLibrary.simpleMessage("Auction Details"),
@@ -349,6 +352,10 @@ class MessageLookup extends MessageLookupByLibrary {
       "Create new account",
     ),
     "currentOrders": MessageLookupByLibrary.simpleMessage("Current orders"),
+    "currentPassword": MessageLookupByLibrary.simpleMessage("Current Password"),
+    "currentPasswordIsRequired": MessageLookupByLibrary.simpleMessage(
+      "Current password is required",
+    ),
     "current_balance": MessageLookupByLibrary.simpleMessage("Current Balance"),
     "current_location": MessageLookupByLibrary.simpleMessage(
       "Current Location",
@@ -416,6 +423,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "enterConfirmationCode": MessageLookupByLibrary.simpleMessage(
       "Enter Confirmation Code",
     ),
+    "enterCurrentPassword": MessageLookupByLibrary.simpleMessage(
+      "Enter current password",
+    ),
+    "enterNewPassword": MessageLookupByLibrary.simpleMessage(
+      "Enter new password",
+    ),
     "enterTheShippingBalanceAmount": MessageLookupByLibrary.simpleMessage(
       "Enter the shipping balance amount",
     ),
@@ -423,6 +436,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Enter your mobile number to receive activation code",
     ),
     "enter_otp": MessageLookupByLibrary.simpleMessage("Enter OTP Code"),
+    "enter_price": MessageLookupByLibrary.simpleMessage("Enter price"),
     "enter_reason": MessageLookupByLibrary.simpleMessage("Enter reason"),
     "error": MessageLookupByLibrary.simpleMessage("Error"),
     "errorHandler_badGateway": MessageLookupByLibrary.simpleMessage(
@@ -533,6 +547,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "fabricSoftener": MessageLookupByLibrary.simpleMessage("Fabric softener"),
     "failed_to_select_location": MessageLookupByLibrary.simpleMessage(
       "Failed to select location",
+    ),
+    "failed_to_set_price": MessageLookupByLibrary.simpleMessage(
+      "Failed to set price",
     ),
     "failed_to_update_order": MessageLookupByLibrary.simpleMessage(
       "Failed to update order",
@@ -729,6 +746,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "name": MessageLookupByLibrary.simpleMessage("Name"),
     "nearbyWashers": MessageLookupByLibrary.simpleMessage("Nearby Washers"),
     "newItem": MessageLookupByLibrary.simpleMessage("New"),
+    "newPassword": MessageLookupByLibrary.simpleMessage("New Password"),
+    "newPasswordIsRequired": MessageLookupByLibrary.simpleMessage(
+      "New password is required",
+    ),
     "next": MessageLookupByLibrary.simpleMessage("Next"),
     "noAccount": MessageLookupByLibrary.simpleMessage("don\'t have an account"),
     "noGiftsAvailable": MessageLookupByLibrary.simpleMessage(
@@ -753,6 +774,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "no_saved_locations": MessageLookupByLibrary.simpleMessage(
       "No Saved Locations",
     ),
+    "notes": MessageLookupByLibrary.simpleMessage("Notes (optional)"),
     "notifications": MessageLookupByLibrary.simpleMessage("Notifications"),
     "offerCode": MessageLookupByLibrary.simpleMessage("Offer code"),
     "offer_description": MessageLookupByLibrary.simpleMessage(
@@ -884,6 +906,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "pleaseSelectTheWashType": MessageLookupByLibrary.simpleMessage(
       "Please select the wash type",
     ),
+    "please_enter_a_price": MessageLookupByLibrary.simpleMessage(
+      "Please enter a price",
+    ),
     "please_enter_reason": MessageLookupByLibrary.simpleMessage(
       "Please enter a reason",
     ),
@@ -930,6 +955,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "price_quality_ratio": MessageLookupByLibrary.simpleMessage(
       "Price-Quality Ratio",
     ),
+    "price_set_successfully": MessageLookupByLibrary.simpleMessage(
+      "Price set successfully",
+    ),
     "price_vs_quality": MessageLookupByLibrary.simpleMessage(
       "Price vs Quality",
     ),
@@ -959,6 +987,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "quantityCount": MessageLookupByLibrary.simpleMessage("Quantity Count"),
     "raghwa_gifts": MessageLookupByLibrary.simpleMessage("Raghwa Gifts"),
     "rate_service": MessageLookupByLibrary.simpleMessage("Rate Service"),
+    "reEnterNewPassword": MessageLookupByLibrary.simpleMessage(
+      "Re-enter new password",
+    ),
     "reason": MessageLookupByLibrary.simpleMessage("Reason"),
     "recleanSmartBag": MessageLookupByLibrary.simpleMessage(
       "Reclean Smart Bag",
@@ -1055,6 +1086,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "service_details": MessageLookupByLibrary.simpleMessage("Service Details"),
     "service_fee": MessageLookupByLibrary.simpleMessage("Service Fee"),
     "service_is_done": MessageLookupByLibrary.simpleMessage("Service is done"),
+    "service_price": MessageLookupByLibrary.simpleMessage("Service Price"),
     "service_pricing": MessageLookupByLibrary.simpleMessage("Service Pricing"),
     "service_quality": MessageLookupByLibrary.simpleMessage("Service Quality"),
     "service_review": MessageLookupByLibrary.simpleMessage("Service Review"),
@@ -1071,6 +1103,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "setANewPassword": MessageLookupByLibrary.simpleMessage(
       "Set a new password",
     ),
+    "set_price": MessageLookupByLibrary.simpleMessage("Set Price"),
     "settings": MessageLookupByLibrary.simpleMessage("Settings"),
     "showYourInvoice": MessageLookupByLibrary.simpleMessage(
       "Show your invoice",

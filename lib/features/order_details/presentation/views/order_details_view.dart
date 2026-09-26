@@ -143,7 +143,7 @@ class OrderDetailsView extends StatelessWidget {
                                 orderDetails: orderDetails,
                               ),
                             hGap35,
-                            if (isCompleted)
+                            /*if (isCompleted)
                               Center(
                                 child: TextButton(
                                   style: const ButtonStyle(
@@ -161,7 +161,7 @@ class OrderDetailsView extends StatelessWidget {
                                   },
                                   child: Text(context.tr.customer_rating),
                                 ),
-                              ),
+                              ),*/
                             hGap35,
                           ],
                         ),

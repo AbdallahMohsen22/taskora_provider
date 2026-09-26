@@ -1,6 +1,6 @@
 import 'package:taskora_provider/core/service/api_client.dart';
-import 'package:taskora_provider/features/main/wallet/data/models/gift_request_model.dart';
-import 'package:taskora_provider/features/main/wallet/data/models/gift_response_model.dart';
+import 'package:taskora_provider/features/main/wallet/data/models/transfer_money_request_model.dart';
+import 'package:taskora_provider/features/main/wallet/data/models/transfer_money_response_model.dart';
 import 'package:taskora_provider/features/main/wallet/data/models/wallet_balance_response_model.dart';
 
 class WalletRepository {
@@ -12,20 +12,16 @@ class WalletRepository {
     return _apiClient.getWalletBalance();
   }
 
-  Future<GiftResponseModel> sendGift({
-    required String firstName,
-    required String lastName,
-    required String phone,
-    required String amount,
-    String? message,
+  Future<TransferMoneyResponseModel> transferMoney({
+    required String accountNumber,
+    required num amount,
+    String? notes,
   }) {
-    return _apiClient.sendGift(
-      GiftRequestModel(
-        firstName: firstName,
-        lastName: lastName,
-        phone: phone,
+    return _apiClient.transferMoney(
+      TransferMoneyRequestModel(
+        accountNumber: accountNumber,
         amount: amount,
-        message: message,
+        notes: notes,
       ),
     );
   }

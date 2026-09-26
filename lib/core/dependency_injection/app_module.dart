@@ -20,7 +20,7 @@ import 'package:taskora_provider/features/main/home/presentation/cubits/statisti
 import 'package:taskora_provider/features/main/orders/data/repositories/orders_repository.dart';
 import 'package:taskora_provider/features/main/orders/presentation/cubits/orders_cubit.dart';
 import 'package:taskora_provider/features/main/wallet/data/repositories/wallet_repository.dart';
-import 'package:taskora_provider/features/main/wallet/presentation/cubits/gift_cubit.dart';
+import 'package:taskora_provider/features/main/wallet/presentation/cubits/transfer_money_cubit.dart';
 import 'package:taskora_provider/features/main/wallet/presentation/cubits/wallet_cubit.dart';
 import 'package:taskora_provider/features/notifications/data/repositories/notifications_repository.dart';
 import 'package:taskora_provider/features/notifications/presentation/cubits/notifications_list_cubit.dart';
@@ -146,7 +146,8 @@ abstract class AppModule {
   WalletCubit get walletCubit => WalletCubit(di<WalletRepository>());
 
   @injectable
-  GiftCubit get giftCubit => GiftCubit(di<WalletRepository>());
+  TransferMoneyCubit get transferMoneyCubit =>
+      TransferMoneyCubit(di<WalletRepository>());
 
   /// <!------ Pages ------->
   @lazySingleton

@@ -111,6 +111,19 @@
   "areYouSureYouWantToCloseTheApp": "Are you sure you want to close the app?",
   "changePassword": "Change Password",
   "setANewPassword": "Set a new password",
+  "currentPassword": "Current Password",
+  "enterCurrentPassword": "Enter current password",
+  "newPassword": "New Password",
+  "enterNewPassword": "Enter new password",
+  "reEnterNewPassword": "Re-enter new password",
+  "currentPasswordIsRequired": "Current password is required",
+  "newPasswordIsRequired": "New password is required",
+  "please_enter_a_price": "Please enter a price",
+  "price_set_successfully": "Price set successfully",
+  "failed_to_set_price": "Failed to set price",
+  "service_price": "Service Price",
+  "enter_price": "Enter price",
+  "set_price": "Set Price",
   "pleaseEnterYourEmailAddress": "Please enter your email address",
   "pleaseEnterAValidEmailAddress": "Please enter a valid email address",
   "alreadyHaveAnAccountLogin": "Already have an account? <a>Login</a>",
@@ -759,5 +772,7 @@
   "added_value": "Additional Fees",
   "online_payment": "Online",
   "please_fill_all_fields": "Please fill in all fields",
-  "please_enter_valid_amount": "Please enter a valid amount"
+  "please_enter_valid_amount": "Please enter a valid amount",
+  "notes": "Notes (optional)",
+  "are_you_sure_you_want_to_logout": "Are you sure you want to logout?"
 }

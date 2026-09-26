@@ -65,8 +65,8 @@ import 'package:taskora_provider/features/main/orders/presentation/cubits/orders
     as _i663;
 import 'package:taskora_provider/features/main/wallet/data/repositories/wallet_repository.dart'
     as _i667;
-import 'package:taskora_provider/features/main/wallet/presentation/cubits/gift_cubit.dart'
-    as _i249;
+import 'package:taskora_provider/features/main/wallet/presentation/cubits/transfer_money_cubit.dart'
+    as _i988;
 import 'package:taskora_provider/features/main/wallet/presentation/cubits/wallet_cubit.dart'
     as _i907;
 import 'package:taskora_provider/features/notifications/data/repositories/fcm_token_repository.dart'
@@ -122,7 +122,7 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i850.NotificationsListCubit>(
       () => appModule.notificationsListCubit,
     );
-    gh.factory<_i249.GiftCubit>(() => appModule.giftCubit);
+    gh.factory<_i988.TransferMoneyCubit>(() => appModule.transferMoneyCubit);
     gh.factory<_i564.AboutCubit>(() => appModule.aboutCubit);
     gh.factory<_i599.PrivacyPolicyCubit>(() => appModule.privacyPolicyCubit);
     gh.factory<_i411.FaqCubit>(() => appModule.faqCubit);

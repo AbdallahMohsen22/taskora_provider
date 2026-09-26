@@ -32,7 +32,7 @@ StatisticsData _$StatisticsDataFromJson(Map<String, dynamic> json) =>
       reviews: json['reviews'] == null
           ? null
           : ReviewsStatistics.fromJson(json['reviews'] as Map<String, dynamic>),
-      balance: json['balance'] as String?,
+      balance: _stringFromJson(json['balance']),
     );
 
 Map<String, dynamic> _$StatisticsDataToJson(StatisticsData instance) =>

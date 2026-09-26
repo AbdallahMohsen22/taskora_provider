@@ -1,12 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:taskora_provider/core/extensions/context_extensions.dart';
 import 'package:taskora_provider/core/shared/widgets/gaps.dart';
 import 'package:taskora_provider/core/theme/app_colors.dart';
 import 'package:taskora_provider/core/theme/app_text_styles.dart';
 import 'package:taskora_provider/features/order_details/data/models/order_details_response_model.dart';
 import 'package:taskora_provider/features/order_details/presentation/cubits/order_details_cubit.dart';
+import 'package:taskora_provider/generated/assets.dart';
 
 class ServicePricingSection extends StatefulWidget {
   const ServicePricingSection({
@@ -36,7 +39,7 @@ class _ServicePricingSectionState extends State<ServicePricingSection> {
     final priceText = _priceController.text.trim();
     if (priceText.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Please enter a price')),
+        SnackBar(content: Text(context.tr.please_enter_a_price)),
       );
       return;
     }
@@ -54,12 +57,12 @@ class _ServicePricingSectionState extends State<ServicePricingSection> {
 
     if (success && mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Price set successfully')),
+        SnackBar(content: Text(context.tr.price_set_successfully)),
       );
       _priceController.clear();
     } else if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Failed to set price')),
+        SnackBar(content: Text(context.tr.failed_to_set_price)),
       );
     }
   }
@@ -102,12 +105,19 @@ class _ServicePricingSectionState extends State<ServicePricingSection> {
               FilteringTextInputFormatter.allow(RegExp(r'^\d+\.?\d{0,2}')),
             ],
             decoration: InputDecoration(
-              labelText: 'Service Price',
-              hintText: 'Enter price',
+              labelText: context.tr.service_price,
+              hintText: context.tr.enter_price,
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(8),
               ),
-              prefixIcon: const Icon(Icons.attach_money),
+              prefixIcon: Padding(
+                padding: const EdgeInsets.all(12.0),
+                child: SvgPicture.asset(
+                  Assets.svgsRiyal,
+                  height: 9.h,
+                  width: 9.w,
+                ),
+              ),
             ),
           ),
           hGap15,
@@ -121,7 +131,7 @@ class _ServicePricingSectionState extends State<ServicePricingSection> {
                       width: 20,
                       child: CircularProgressIndicator(strokeWidth: 2),
                     )
-                  : const Text('Set Price'),
+                  : Text(context.tr.set_price),
             ),
           ),
         ],

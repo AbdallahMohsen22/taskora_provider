@@ -6,30 +6,25 @@ import 'package:taskora_provider/core/extensions/context_extensions.dart';
 import 'package:taskora_provider/core/shared/widgets/gaps.dart';
 import 'package:taskora_provider/core/theme/app_colors.dart';
 import 'package:taskora_provider/core/theme/app_text_styles.dart';
-import 'package:taskora_provider/features/main/wallet/presentation/cubits/gift_cubit.dart';
+import 'package:taskora_provider/features/main/wallet/presentation/cubits/transfer_money_cubit.dart';
 import 'package:taskora_provider/features/main/wallet/presentation/cubits/wallet_cubit.dart';
 import 'package:taskora_provider/features/main/wallet/presentation/views/money_sent_to_client_dialog.dart';
 
 class SendMoneyDialog extends StatelessWidget {
   const SendMoneyDialog({
-    required this.firstName,
-    required this.lastName,
-    required this.phone,
+    required this.accountNumber,
     required this.amount,
-    this.message,
+    this.notes,
     super.key,
   });
 
-  final String firstName;
-  final String lastName;
-  final String phone;
-  final String amount;
-  final String? message;
+  final String accountNumber;
+  final num amount;
+  final String? notes;
 
   @override
   Widget build(BuildContext context) {
     final screenHeight = ScreenUtil().screenHeight;
-    final recipientName = '$firstName $lastName';
 
     return Dialog(
       insetPadding: EdgeInsets.symmetric(
@@ -71,7 +66,7 @@ class SendMoneyDialog extends StatelessWidget {
                   wGap10,
                   Expanded(
                     child: Text(
-                      '$recipientName ($phone)',
+                      accountNumber,
                       style: CustomTextStyle.kTextStyleF14.copyWith(
                         fontWeight: FontWeight.w500,
                         color: AppColors.grey,
@@ -81,9 +76,9 @@ class SendMoneyDialog extends StatelessWidget {
                 ],
               ),
               hGap25,
-              BlocConsumer<GiftCubit, GiftState>(
+              BlocConsumer<TransferMoneyCubit, TransferMoneyState>(
                 listener: (context, state) {
-                  if (state is GiftSuccess) {
+                  if (state is TransferMoneySuccess) {
                     // di<WalletCubit>() (a DI singleton, not context.read)
                     // because this dialog sits on a pushed route that is a
                     // sibling of the tab shell in the Navigator, not a
@@ -103,11 +98,14 @@ class SendMoneyDialog extends StatelessWidget {
                     showDialog(
                       context: navigator.context,
                       builder: (context) => MoneySentToClientDialog(
-                        amount: amount,
-                        recipientName: recipientName,
+                        amount:
+                            state.data.amount?.toString() ?? amount.toString(),
+                        recipientName:
+                            state.data.receiver?.name ?? accountNumber,
+                        message: state.message,
                       ),
                     );
-                  } else if (state is GiftError) {
+                  } else if (state is TransferMoneyError) {
                     context.defaultSnackBar(
                       title: context.tr.error,
                       description: state.message,
@@ -115,17 +113,15 @@ class SendMoneyDialog extends StatelessWidget {
                   }
                 },
                 builder: (context, state) {
-                  final isLoading = state is GiftLoading;
+                  final isLoading = state is TransferMoneyLoading;
                   return ElevatedButton(
                     onPressed: isLoading
                         ? null
                         : () {
-                            context.read<GiftCubit>().sendGift(
-                              firstName: firstName,
-                              lastName: lastName,
-                              phone: phone,
+                            context.read<TransferMoneyCubit>().transferMoney(
+                              accountNumber: accountNumber,
                               amount: amount,
-                              message: message,
+                              notes: notes,
                             );
                           },
                     child: isLoading

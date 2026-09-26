@@ -2,6 +2,12 @@ import 'package:json_annotation/json_annotation.dart';
 
 part 'location_updated_response_model.g.dart';
 
+// The backend returns this as a number on some endpoints (e.g.
+// update-location: `"balance": 1100`) and as a string on others
+// (e.g. `"balance": "1100.00"`); normalize to String either way since a
+// plain `as String?` cast throws when the backend sends a number.
+String? _balanceFromJson(dynamic value) => value?.toString();
+
 @JsonSerializable()
 class LocationUpdatedResponseModel {
   final bool? success;
@@ -42,6 +48,7 @@ class UserData {
   final int? status;
   @JsonKey(name: 'area_id')
   final int? areaId;
+  @JsonKey(fromJson: _balanceFromJson)
   final String? balance;
   final UserLocation? location;
   @JsonKey(name: 'created_at')

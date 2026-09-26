@@ -176,6 +176,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "are_you_sure_you_want_to_exit": MessageLookupByLibrary.simpleMessage(
       "هل انت متأكد انك تريد الخروج؟",
     ),
+    "are_you_sure_you_want_to_logout": MessageLookupByLibrary.simpleMessage(
+      "هل أنت متأكد أنك تريد تسجيل الخروج؟",
+    ),
     "aromaticScent": MessageLookupByLibrary.simpleMessage("رائحة عطرية"),
     "auction": MessageLookupByLibrary.simpleMessage("مزاد"),
     "auction_details": MessageLookupByLibrary.simpleMessage("تفاصيل المزاد"),
@@ -323,6 +326,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "coupon_code": MessageLookupByLibrary.simpleMessage("رمز القسيمة"),
     "createNewAccount": MessageLookupByLibrary.simpleMessage("إنشاء حساب جديد"),
     "currentOrders": MessageLookupByLibrary.simpleMessage("الطلبات الحالية"),
+    "currentPassword": MessageLookupByLibrary.simpleMessage(
+      "كلمة المرور الحالية",
+    ),
+    "currentPasswordIsRequired": MessageLookupByLibrary.simpleMessage(
+      "كلمة المرور الحالية مطلوبة",
+    ),
     "current_balance": MessageLookupByLibrary.simpleMessage("الرصيد الحالي"),
     "current_location": MessageLookupByLibrary.simpleMessage("الموقع الحالي"),
     "current_price": MessageLookupByLibrary.simpleMessage("السعر الحالى"),
@@ -382,6 +391,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "enterConfirmationCode": MessageLookupByLibrary.simpleMessage(
       "ادخل رمز التأكيد",
     ),
+    "enterCurrentPassword": MessageLookupByLibrary.simpleMessage(
+      "أدخل كلمة المرور الحالية",
+    ),
+    "enterNewPassword": MessageLookupByLibrary.simpleMessage(
+      "أدخل كلمة المرور الجديدة",
+    ),
     "enterTheShippingBalanceAmount": MessageLookupByLibrary.simpleMessage(
       "أدخل مبلغ رصيد الشحن",
     ),
@@ -389,6 +404,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "سجل رقم جوالتا لإرسال رمز التفعيل",
     ),
     "enter_otp": MessageLookupByLibrary.simpleMessage("ادخل رمز OTP"),
+    "enter_price": MessageLookupByLibrary.simpleMessage("أدخل السعر"),
     "enter_reason": MessageLookupByLibrary.simpleMessage("أدخل السبب"),
     "error": MessageLookupByLibrary.simpleMessage("خطأ"),
     "errorHandler_badGateway": MessageLookupByLibrary.simpleMessage(
@@ -495,6 +511,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "fabricSoftener": MessageLookupByLibrary.simpleMessage("منعم ملابس"),
     "failed_to_select_location": MessageLookupByLibrary.simpleMessage(
       "فشل تحديد الموقع",
+    ),
+    "failed_to_set_price": MessageLookupByLibrary.simpleMessage(
+      "فشل تحديد السعر",
     ),
     "failed_to_update_order": MessageLookupByLibrary.simpleMessage(
       "فشل تحديث الطلب",
@@ -669,6 +688,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "name": MessageLookupByLibrary.simpleMessage("الاسم"),
     "nearbyWashers": MessageLookupByLibrary.simpleMessage("المغسلات الاقرب"),
     "newItem": MessageLookupByLibrary.simpleMessage("جديد"),
+    "newPassword": MessageLookupByLibrary.simpleMessage("كلمة المرور الجديدة"),
+    "newPasswordIsRequired": MessageLookupByLibrary.simpleMessage(
+      "كلمة المرور الجديدة مطلوبة",
+    ),
     "next": MessageLookupByLibrary.simpleMessage("التالي"),
     "noAccount": MessageLookupByLibrary.simpleMessage("ليس لدى حساب"),
     "noGiftsAvailable": MessageLookupByLibrary.simpleMessage(
@@ -693,6 +716,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "no_saved_locations": MessageLookupByLibrary.simpleMessage(
       "لا يوجد مواقع محفوظة",
     ),
+    "notes": MessageLookupByLibrary.simpleMessage("ملاحظات (اختياري)"),
     "notifications": MessageLookupByLibrary.simpleMessage("الاشعارات"),
     "offerCode": MessageLookupByLibrary.simpleMessage("كود العرض"),
     "offer_description": MessageLookupByLibrary.simpleMessage(
@@ -822,6 +846,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "pleaseSelectTheWashType": MessageLookupByLibrary.simpleMessage(
       "الرجاء اختيار نوع الغسل",
     ),
+    "please_enter_a_price": MessageLookupByLibrary.simpleMessage(
+      "الرجاء إدخال السعر",
+    ),
     "please_enter_reason": MessageLookupByLibrary.simpleMessage(
       "الرجاء إدخال السبب",
     ),
@@ -866,6 +893,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "price_quality_ratio": MessageLookupByLibrary.simpleMessage(
       "السعر مقابل الجودة",
     ),
+    "price_set_successfully": MessageLookupByLibrary.simpleMessage(
+      "تم تحديد السعر بنجاح",
+    ),
     "price_vs_quality": MessageLookupByLibrary.simpleMessage(
       "السعر مقابل الجودة",
     ),
@@ -893,6 +923,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "quantityCount": MessageLookupByLibrary.simpleMessage("عدد القطع"),
     "raghwa_gifts": MessageLookupByLibrary.simpleMessage("هدايا رغوة"),
     "rate_service": MessageLookupByLibrary.simpleMessage("تقييم الخدمة"),
+    "reEnterNewPassword": MessageLookupByLibrary.simpleMessage(
+      "أعد إدخال كلمة المرور الجديدة",
+    ),
     "reason": MessageLookupByLibrary.simpleMessage("السبب"),
     "recleanSmartBag": MessageLookupByLibrary.simpleMessage(
       "شنطة ريكلين الذكية",
@@ -987,6 +1020,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "service_is_done": MessageLookupByLibrary.simpleMessage(
       "تم الانتهاء من الخدمة",
     ),
+    "service_price": MessageLookupByLibrary.simpleMessage("سعر الخدمة"),
     "service_pricing": MessageLookupByLibrary.simpleMessage("تسعير الخدمة"),
     "service_quality": MessageLookupByLibrary.simpleMessage("جودة الخدمة"),
     "service_review": MessageLookupByLibrary.simpleMessage("تقييم الخدمة"),
@@ -1001,6 +1035,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "setANewPassword": MessageLookupByLibrary.simpleMessage(
       "تعيين كلمة مرور جديدة",
     ),
+    "set_price": MessageLookupByLibrary.simpleMessage("تحديد السعر"),
     "settings": MessageLookupByLibrary.simpleMessage("الاعدادات"),
     "showYourInvoice": MessageLookupByLibrary.simpleMessage("اعرض فاتورتك"),
     "show_all": MessageLookupByLibrary.simpleMessage("عرض الكل"),

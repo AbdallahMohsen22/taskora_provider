@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:taskora_provider/core/extensions/context_extensions.dart';
-import 'package:taskora_provider/core/router/routes.dart';
 import 'package:taskora_provider/core/shared/widgets/gaps.dart';
 import 'package:taskora_provider/core/theme/app_colors.dart';
 import 'package:taskora_provider/core/theme/app_text_styles.dart';
@@ -12,11 +11,13 @@ class MoneySentToClientDialog extends StatelessWidget {
   const MoneySentToClientDialog({
     required this.amount,
     required this.recipientName,
+    this.message,
     super.key,
   });
 
   final String amount;
   final String recipientName;
+  final String? message;
 
   @override
   Widget build(BuildContext context) {
@@ -34,7 +35,8 @@ class MoneySentToClientDialog extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                context.tr.sent,
+                message ?? context.tr.sent,
+                textAlign: TextAlign.center,
                 style: CustomTextStyle.kTextStyleF16.copyWith(
                   fontWeight: FontWeight.bold,
                   color: AppColors.primaryBlue,
@@ -87,9 +89,24 @@ class MoneySentToClientDialog extends StatelessWidget {
                   // Return to the existing NavBar still underneath on the
                   // stack, rather than pushing a fresh one - that would
                   // recreate every tab's cubit and refetch all its data.
-                  Navigator.of(context).popUntil(
-                    (route) => route.settings.name == Routes.navBar,
-                  );
+                  //
+                  // Popping until route.settings.name == Routes.navBar is
+                  // NOT safe: when the user was already logged in at app
+                  // startup, MainView returns NavBar() directly as the
+                  // content of the app's root route (named "/" by
+                  // MaterialApp.home) - Routes.navBar is only ever used as
+                  // a route name via the login flow's
+                  // pushNamedAndRemoveUntil. In the startup case the
+                  // predicate never matches, so popUntil overshoots past
+                  // NavBar's own route and hits its
+                  // PopScope(canPop: false), which synchronously shows the
+                  // "close app?" dialog while the Navigator is still mid
+                  // popUntil - crashing with a '!_debugLocked' assertion.
+                  // isFirst is correct in both cases: NavBar's route is
+                  // always the bottom of the stack, whichever name it has.
+                  Navigator.of(
+                    context,
+                  ).popUntil((route) => route.isFirst);
                 },
                 child: Text(context.tr.come_back),
               ),

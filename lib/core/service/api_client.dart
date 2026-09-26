@@ -18,8 +18,8 @@ import 'package:taskora_provider/features/location/data/models/location_updated_
 import 'package:taskora_provider/features/main/home/data/statistics_response_model.dart';
 import 'package:taskora_provider/features/main/orders/data/models/get_all_orders_response_model.dart';
 import 'package:taskora_provider/features/main/orders/data/models/schedule_order_response_model.dart';
-import 'package:taskora_provider/features/main/wallet/data/models/gift_request_model.dart';
-import 'package:taskora_provider/features/main/wallet/data/models/gift_response_model.dart';
+import 'package:taskora_provider/features/main/wallet/data/models/transfer_money_request_model.dart';
+import 'package:taskora_provider/features/main/wallet/data/models/transfer_money_response_model.dart';
 import 'package:taskora_provider/features/main/wallet/data/models/wallet_balance_response_model.dart';
 import 'package:taskora_provider/features/notifications/data/models/notifications_response_model.dart';
 import 'package:taskora_provider/features/notifications/data/models/update_fcm_token_request_model.dart';
@@ -173,7 +173,10 @@ abstract class ApiClient {
   @GET(ApiConstants.walletBalanceEndPoint)
   Future<WalletBalanceResponseModel> getWalletBalance();
 
-  /// Gifts - send money from wallet balance to any phone number
-  @POST(ApiConstants.giftsEndPoint)
-  Future<GiftResponseModel> sendGift(@Body() GiftRequestModel body);
+  /// Submits a withdrawal/transfer request from the technician's wallet
+  /// balance; an admin sends it to the bank from the control panel.
+  @POST(ApiConstants.transferMoneyEndPoint)
+  Future<TransferMoneyResponseModel> transferMoney(
+    @Body() TransferMoneyRequestModel body,
+  );
 }

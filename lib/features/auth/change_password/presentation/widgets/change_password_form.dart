@@ -66,25 +66,31 @@ class _ChangePasswordFormState extends State<ChangePasswordForm> {
 
     // Validate current password
     if (currentPassword.isEmpty) {
-      _currentPasswordErrorController.add('Current password is required');
+      _currentPasswordErrorController.add(
+        context.tr.currentPasswordIsRequired,
+      );
     } else {
       _currentPasswordErrorController.add(null);
     }
 
     // Validate new password
     if (password.isEmpty) {
-      _passwordErrorController.add('New password is required');
+      _passwordErrorController.add(context.tr.newPasswordIsRequired);
     } else if (password.length < 8) {
-      _passwordErrorController.add('Password must be at least 8 characters');
+      _passwordErrorController.add(
+        context.tr.yourPasswordMustBeAtLeast8Characters,
+      );
     } else {
       _passwordErrorController.add(null);
     }
 
     // Validate confirmation
     if (passwordConfirmation.isEmpty) {
-      _passwordConfirmationErrorController.add('Confirm your new password');
+      _passwordConfirmationErrorController.add(
+        context.tr.pleaseConfirmYourPassword,
+      );
     } else if (passwordConfirmation != password) {
-      _passwordConfirmationErrorController.add('Passwords do not match');
+      _passwordConfirmationErrorController.add(context.tr.passwordsDoesntMatch);
     } else {
       _passwordConfirmationErrorController.add(null);
     }
@@ -114,13 +120,13 @@ class _ChangePasswordFormState extends State<ChangePasswordForm> {
           ),
         ),
         hGap35,
-        Text('Current Password'),
+        Text(context.tr.currentPassword),
         hGap10,
         CustomFormField(
           controller: _currentPasswordController,
           stream: _currentPasswordErrorController.stream,
           onChanged: (value) => _validateForm(),
-          label: 'Enter current password',
+          label: context.tr.enterCurrentPassword,
           isPassword: _isCurrentPasswordObscured,
           keyboardType: TextInputType.visiblePassword,
           nextAction: TextInputAction.next,
@@ -137,13 +143,13 @@ class _ChangePasswordFormState extends State<ChangePasswordForm> {
           ),
         ),
         hGap15,
-        Text('New Password'),
+        Text(context.tr.newPassword),
         hGap10,
         CustomFormField(
           controller: _passwordController,
           stream: _passwordErrorController.stream,
           onChanged: (value) => _validateForm(),
-          label: 'Enter new password',
+          label: context.tr.enterNewPassword,
           isPassword: _isPasswordObscured,
           keyboardType: TextInputType.visiblePassword,
           nextAction: TextInputAction.next,
@@ -166,7 +172,7 @@ class _ChangePasswordFormState extends State<ChangePasswordForm> {
           controller: _passwordConfirmationController,
           stream: _passwordConfirmationErrorController.stream,
           onChanged: (value) => _validateForm(),
-          label: 'Re-enter new password',
+          label: context.tr.reEnterNewPassword,
           isPassword: _isPasswordConfirmationObscured,
           keyboardType: TextInputType.visiblePassword,
           nextAction: TextInputAction.done,

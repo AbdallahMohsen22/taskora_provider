@@ -65,7 +65,11 @@ class UserModel {
       fcmDeviceToken: json['fcm_device_token'],
       status: json['status'],
       areaId: json['area_id'],
-      balance: json['balance'],
+      // The backend returns this as a number on some endpoints (e.g.
+      // update-location: `"balance": 1100`) and as a string on others
+      // (e.g. `"balance": "1100.00"`); normalize to String either way
+      // since assigning a raw int here throws at runtime.
+      balance: json['balance']?.toString(),
       location: locationMap,
     );
   }

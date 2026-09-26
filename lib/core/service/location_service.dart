@@ -4,6 +4,23 @@ import 'package:location/location.dart';
 
 class LocationService {
   Location location = Location();
+  bool _settingsApplied = false;
+
+  Future<void> _applySettingsOnce() async {
+    if (_settingsApplied) return;
+    _settingsApplied = true;
+    try {
+      // LocationAccuracy.high/navigation (the package default) hold out for
+      // a full GPS fix, which routinely takes well past 10s indoors or with
+      // a weak signal - exactly what was timing out here. balanced also
+      // uses network/cell positioning, so it resolves in a couple of
+      // seconds in those cases at the cost of some precision we don't need
+      // just to tag an order/profile location.
+      await location.changeSettings(accuracy: LocationAccuracy.balanced);
+    } catch (_) {
+      // Non-fatal: getLocation() below still works with default settings.
+    }
+  }
 
   Future<void> checkAndRequestLocationService() async {
     var isServiceEnabled = await location.serviceEnabled();
@@ -32,7 +49,8 @@ class LocationService {
     try {
       await checkAndRequestLocationService().timeout(const Duration(seconds: 5));
       await checkAndRequestLocationPermission().timeout(const Duration(seconds: 5));
-      return await location.getLocation().timeout(const Duration(seconds: 10));
+      await _applySettingsOnce();
+      return await location.getLocation().timeout(const Duration(seconds: 15));
     } catch (e) {
       debugPrint("LocationService: Failed to get location accurately: $e");
       // Return a dummy location or rethrow formatted error
@@ -43,7 +61,7 @@ class LocationService {
   Future<String> getReadableLocation() async {
     LocationData? locData;
     try {
-      locData = await getLocation().timeout(const Duration(seconds: 15));
+      locData = await getLocation().timeout(const Duration(seconds: 20));
     } catch (e) {
       debugPrint("LocationService: Error getting location: $e");
       return "Unknown location";

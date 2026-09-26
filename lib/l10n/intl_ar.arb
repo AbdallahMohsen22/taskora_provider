@@ -111,6 +111,19 @@
   "areYouSureYouWantToCloseTheApp": "هل انت متاكد انك تريد اغلاق التطبيق؟",
   "changePassword": "تغيير كلمة المرور",
   "setANewPassword": "تعيين كلمة مرور جديدة",
+  "currentPassword": "كلمة المرور الحالية",
+  "enterCurrentPassword": "أدخل كلمة المرور الحالية",
+  "newPassword": "كلمة المرور الجديدة",
+  "enterNewPassword": "أدخل كلمة المرور الجديدة",
+  "reEnterNewPassword": "أعد إدخال كلمة المرور الجديدة",
+  "currentPasswordIsRequired": "كلمة المرور الحالية مطلوبة",
+  "newPasswordIsRequired": "كلمة المرور الجديدة مطلوبة",
+  "please_enter_a_price": "الرجاء إدخال السعر",
+  "price_set_successfully": "تم تحديد السعر بنجاح",
+  "failed_to_set_price": "فشل تحديد السعر",
+  "service_price": "سعر الخدمة",
+  "enter_price": "أدخل السعر",
+  "set_price": "تحديد السعر",
   "pleaseEnterYourEmailAddress": "الرجاء إدخال عنوان البريد الإلكتروني",
   "pleaseEnterAValidEmailAddress": "الرجاء إدخال عنوان بريد إلكتروني صالح",
   "alreadyHaveAnAccountLogin": "هل لديك حساب بالفعل؟ <a>تسجيل الدخول</a>",
@@ -759,5 +772,7 @@
   "added_value": "رسوم إضافية",
   "online_payment": "دفع إلكتروني",
   "please_fill_all_fields": "الرجاء تعبئة جميع الحقول",
-  "please_enter_valid_amount": "الرجاء إدخال مبلغ صحيح"
+  "please_enter_valid_amount": "الرجاء إدخال مبلغ صحيح",
+  "notes": "ملاحظات (اختياري)",
+  "are_you_sure_you_want_to_logout": "هل أنت متأكد أنك تريد تسجيل الخروج؟"
 }

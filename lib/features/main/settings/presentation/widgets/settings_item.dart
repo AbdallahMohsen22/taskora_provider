@@ -28,7 +28,8 @@ class SettingsItem extends StatelessWidget {
         width: double.infinity,
         decoration: BoxDecoration(
           border: Border.all(
-            color: title == context.tr.logout
+            color:
+                title == context.tr.logout || title == context.tr.deleteAccount
                 ? AppColors.error
                 : AppColors.grey.shade400,
           ),
@@ -37,7 +38,8 @@ class SettingsItem extends StatelessWidget {
         child: Text(
           title,
           style: CustomTextStyle.kTextStyleF14.copyWith(
-            color: title == context.tr.logout
+            color:
+                title == context.tr.logout || title == context.tr.deleteAccount
                 ? AppColors.error
                 : AppColors.grey.shade300,
             fontWeight: FontWeight.w500,

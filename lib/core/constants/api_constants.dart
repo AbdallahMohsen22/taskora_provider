@@ -46,10 +46,10 @@ class ApiConstants {
   /// Wallet
   static const walletBalanceEndPoint = "v1/wallets/my-balance";
 
-  /// Gifts (send money from wallet balance to any phone number)
-  static const giftsEndPoint = "v1/gifts";
-  static const sentGiftsEndPoint = "v1/gifts/sended";
-  static const receivedGiftsEndPoint = "v1/gifts/received";
+  /// Submits a withdrawal/transfer request from the technician's wallet
+  /// balance; an admin reviews it in the control panel and sends the money
+  /// to the bank - this endpoint does not send money directly.
+  static const transferMoneyEndPoint = "v1/wallets/transfer";
 
   /// Orders
   static const getAllOrdersEndPoint = "v1/technicians/orders";

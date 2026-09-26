@@ -10,6 +10,8 @@ int? _intFromJson(dynamic value) {
   return null;
 }
 
+String? _stringFromJson(dynamic value) => value?.toString();
+
 @JsonSerializable()
 class StatisticsResponseModel {
   final bool? success;
@@ -32,6 +34,13 @@ class StatisticsResponseModel {
 class StatisticsData {
   final OrdersStatistics? orders;
   final ReviewsStatistics? reviews;
+
+  /// The backend sends this as a raw number (`"balance": 1050`) - a plain
+  /// `as String?` cast throws on that, which previously aborted parsing of
+  /// the whole StatisticsData object (including orders/pending/completed
+  /// counts) before any of those fields were ever read, so every tile fell
+  /// back to zero, not just balance.
+  @JsonKey(fromJson: _stringFromJson)
   final String? balance;
 
   StatisticsData({

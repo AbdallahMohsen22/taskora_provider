@@ -903,6 +903,126 @@ class S {
     );
   }
 
+  /// `Current Password`
+  String get currentPassword {
+    return Intl.message(
+      'Current Password',
+      name: 'currentPassword',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Enter current password`
+  String get enterCurrentPassword {
+    return Intl.message(
+      'Enter current password',
+      name: 'enterCurrentPassword',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `New Password`
+  String get newPassword {
+    return Intl.message(
+      'New Password',
+      name: 'newPassword',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Enter new password`
+  String get enterNewPassword {
+    return Intl.message(
+      'Enter new password',
+      name: 'enterNewPassword',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Re-enter new password`
+  String get reEnterNewPassword {
+    return Intl.message(
+      'Re-enter new password',
+      name: 'reEnterNewPassword',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Current password is required`
+  String get currentPasswordIsRequired {
+    return Intl.message(
+      'Current password is required',
+      name: 'currentPasswordIsRequired',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `New password is required`
+  String get newPasswordIsRequired {
+    return Intl.message(
+      'New password is required',
+      name: 'newPasswordIsRequired',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please enter a price`
+  String get please_enter_a_price {
+    return Intl.message(
+      'Please enter a price',
+      name: 'please_enter_a_price',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Price set successfully`
+  String get price_set_successfully {
+    return Intl.message(
+      'Price set successfully',
+      name: 'price_set_successfully',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Failed to set price`
+  String get failed_to_set_price {
+    return Intl.message(
+      'Failed to set price',
+      name: 'failed_to_set_price',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Service Price`
+  String get service_price {
+    return Intl.message(
+      'Service Price',
+      name: 'service_price',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Enter price`
+  String get enter_price {
+    return Intl.message('Enter price', name: 'enter_price', desc: '', args: []);
+  }
+
+  /// `Set Price`
+  String get set_price {
+    return Intl.message('Set Price', name: 'set_price', desc: '', args: []);
+  }
+
   /// `Please enter your email address`
   String get pleaseEnterYourEmailAddress {
     return Intl.message(
@@ -5864,6 +5984,21 @@ class S {
     return Intl.message(
       'Please enter a valid amount',
       name: 'please_enter_valid_amount',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Notes (optional)`
+  String get notes {
+    return Intl.message('Notes (optional)', name: 'notes', desc: '', args: []);
+  }
+
+  /// `Are you sure you want to logout?`
+  String get are_you_sure_you_want_to_logout {
+    return Intl.message(
+      'Are you sure you want to logout?',
+      name: 'are_you_sure_you_want_to_logout',
       desc: '',
       args: [],
     );

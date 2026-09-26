@@ -6,11 +6,11 @@ import 'package:taskora_provider/core/shared/widgets/gaps.dart';
 import 'package:taskora_provider/core/theme/app_colors.dart';
 import 'package:taskora_provider/core/theme/app_text_styles.dart';
 import 'package:taskora_provider/core/utils/dimensions.dart';
-import 'package:taskora_provider/generated/l10n.dart';
-import 'package:toastification/toastification.dart';
 import 'package:taskora_provider/features/auth/change_password/presentation/cubits/change_password_cubit.dart';
 import 'package:taskora_provider/features/auth/change_password/presentation/cubits/change_password_state.dart';
 import 'package:taskora_provider/features/auth/change_password/presentation/widgets/change_password_form.dart';
+import 'package:taskora_provider/generated/l10n.dart';
+import 'package:toastification/toastification.dart';
 
 class ChangePasswordView extends StatefulWidget {
   const ChangePasswordView({super.key});
@@ -77,19 +77,21 @@ class _ChangePasswordViewState extends State<ChangePasswordView> {
                         children: [
                           verticalSpace(20),
                           ChangePasswordForm(
-                            onFormChanged: ({
-                              required String currentPassword,
-                              required String password,
-                              required String passwordConfirmation,
-                              required bool isValid,
-                            }) {
-                              setState(() {
-                                _currentPassword = currentPassword;
-                                _password = password;
-                                _passwordConfirmation = passwordConfirmation;
-                                _isFormValid = isValid;
-                              });
-                            },
+                            onFormChanged:
+                                ({
+                                  required String currentPassword,
+                                  required String password,
+                                  required String passwordConfirmation,
+                                  required bool isValid,
+                                }) {
+                                  setState(() {
+                                    _currentPassword = currentPassword;
+                                    _password = password;
+                                    _passwordConfirmation =
+                                        passwordConfirmation;
+                                    _isFormValid = isValid;
+                                  });
+                                },
                           ),
                         ],
                       ),
@@ -99,13 +101,16 @@ class _ChangePasswordViewState extends State<ChangePasswordView> {
                   SizedBox(
                     width: double.infinity,
                     child: ElevatedButton(
-                      onPressed: _isFormValid &&
+                      onPressed:
+                          _isFormValid &&
                               !state.maybeWhen(
                                 loading: () => true,
                                 orElse: () => false,
                               )
                           ? () {
-                              context.read<ChangePasswordCubit>().changePassword(
+                              context
+                                  .read<ChangePasswordCubit>()
+                                  .changePassword(
                                     currentPassword: _currentPassword,
                                     password: _password,
                                     passwordConfirmation: _passwordConfirmation,
