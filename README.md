@@ -1,16 +1,25 @@
-# taskora_provider
+# Taskora — Provider App
 
-A new Flutter project.
+The provider side of the Taskora home-services marketplace: receive job requests, manage availability and jobs, and navigate to the client.
 
-## Getting Started
+Companion client app: https://github.com/AbdallahMohsen22/taskora_client
 
-This project is a starting point for a Flutter application.
+## Features
 
-A few resources to get you started if this is your first Flutter project:
+- Incoming job requests with accept / decline
+- Job management and status tracking
+- Google Maps navigation to the client location
+- In-app notifications (Firebase Cloud Messaging + local notifications)
+- Media attachments (image picker)
+- Offline-first caching with Hive
+- Multi-language support (intl)
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+## Tech stack
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+- Flutter / Dart
+- State management: BLoC/Cubit (flutter_bloc, hydrated_bloc)
+- Networking: Dio + Retrofit, HTTP/2, cache and smart-retry interceptors
+- Dependency injection: get_it + injectable
+- Immutable models: Freezed
+- Firebase: Cloud Messaging, Crashlytics
+- Local storage: Hive
